@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-25 每日早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-25 每日早报</h1>
+    </div>
+    <div class="sub">从 322 条内容中精选 18 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-25-daily.html" selected>2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 国际与要闻</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">伊朗称两天内 12 艘船只在霍尔木兹海峡以东触雷起火</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">伊朗方面称，过去两天在霍尔木兹海峡以东海域共有 12 艘船只触雷起火，其中周四至少有 3 艘油轮被水雷击中</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月24日 21:23</div>
+            <p class="summary">伊朗方面称，过去两天在霍尔木兹海峡以东海域共有 12 艘船只触雷起火，其中周四至少有 3 艘油轮被水雷击中。上述说法由伊朗军方提出，目前属单方表述，尚未获独立核实。</p><div class="blk"><span class="lbl">背景</span>霍尔木兹海峡承运全球超过四分之一的海运石油贸易和约五分之一的液化天然气贸易，是关键能源运输咽喉（tool-1-2、tool-1-3）。12 月 13 日，伊朗革命卫队海军已称有 5 艘油轮在海峡触雷起火，有报道提及美方说法与之不一致（tool-2-1）；另有报道称，周三晚至周四早再有 4 艘油轮在海峡东部起火（tool-2-2）。</div><div class="blk"><span class="lbl">影响</span>如果这一咽喉航道的安全威胁持续，那么经海峡的油气外运以及相关航运成本都会直接受到影响。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.eia.gov/todayinenergy/detail.php?id=65504" target="_blank" rel="noopener">Amid regional conflict, the Strait of Hormuz remains critical ...</a></li><li><a href="https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf" target="_blank" rel="noopener">Strait of Hormuz Disruptions - UNCTAD</a></li><li><a href="https://www.reuters.com/world/middle-east/iran-says-five-tankers-hit-naval-mines-strait-hormuz-2026-12-13/" target="_blank" rel="noopener">Iran says mines hit five tankers in Strait of Hormuz, US ...</a></li><li><a href="https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz" target="_blank" rel="noopener">Iran says four oil tankers hit sea mines and caught fire in ...</a></li></ul></div>
+            <div class="tags">#Strait of Hormuz, #Iran, #maritime security, #oil tankers, #shipping attacks</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVXlWWFJtTGFIbzJxNVhMdGp0SDQ4d0d0OGFwUmtfNmVzbnE3emlwempFdzRCWkJycl9SRG1Gc1hwZ2trQlBBWG1FUEs1VkxiQVM0VzdHVWJXb3VSOWZZd21YX3R3NGVBMnFFOUF0Uk9ISnpqalNzdFlyTlhCYjdkLVlWQ1hmUkZ0?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">美方称美中贸易休战延长六个月至 7 月 10 日，中方尚未确认</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国官员表示，美中贸易休战协议将延长至明年 7 月 10 日，以避免“给经济造成不必要的干扰”，此举暂时避开关税升级</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · BBC中文 · 12月24日 03:45</div>
+            <p class="summary">美国官员表示，美中贸易休战协议将延长至明年 7 月 10 日，以避免“给经济造成不必要的干扰”，此举暂时避开关税升级。中方尚未证实延期，但北京此前一直在推动延长该协议。与此同时，白宫正在权衡国会提出的晶片出口限制法案，中国扬言反制。</p><div class="blk"><span class="lbl">背景</span>这项休战源于特朗普与习近平去年在韩国釜山达成的贸易协议，该协议平息了 2025 年那场把双方关税推高至三位数、并导致中国稀土和磁材等关键矿物出货中断的贸易战(tool-1-1)。今年 11 月，美方曾警告中国须“立即”履行釜山协议条款，对其履约情况表达不满(tool-1-3)。</div><div class="blk"><span class="lbl">影响</span>中国商务部表示，若国会相关提案推进，将采取“反制措施”(tool-2-1)；该立法把三项独立法案合并，其中包括将对华人工智能晶片出口禁令延长 18 个月(tool-2-3)。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/" target="_blank" rel="noopener">US and China agree on 6-month extension of Busan trade pact</a></li><li><a href="https://www.ft.com/content/391bb785-0247-4c39-b53b-35007187d603?syn-25a6b1a6=1" target="_blank" rel="noopener">US warns China it must ‘immediately’ meet terms of Busan ...</a></li><li><a href="https://www.nytimes.com/2026/12/22/business/ai-chips-export-us-china-eu-japan.html" target="_blank" rel="noopener">U.S. Restrictions on A.I. Chips Draws Backlash From China ...</a></li><li><a href="https://nypost.com/2026/12/22/us-news/china-warns-us-of-countermeasures-after-congress-passes-new-ai-export-restrictions/" target="_blank" rel="noopener">China warns US of &#x27;countermeasures&#x27; after Congress passes new ...</a></li></ul></div>
+            <div class="tags">#US-China trade, #tariffs, #semiconductor export controls, #economic diplomacy, #US Congress</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.bbc.com/zhongwen/articles/cq999rnd4j7eo/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">特朗普称将在数周内决定是否对古巴采取军事行动</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普 12 月 24 日表示，美国将评估是否对古巴采取军事行动，并称将在几周内作出决定</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月24日 22:20</div>
+            <p class="summary">美国总统特朗普 12 月 24 日表示，美国将评估是否对古巴采取军事行动，并称将在几周内作出决定。目前尚无任何军事行动得到确认。</p><div class="blk"><span class="lbl">背景</span>据 NBC 报道，特朗普在接受电话采访时被问及军事介入的可能性，他称目前尚不清楚古巴是否正在制造武器，也无法确定美军介入是否会改变古巴政权。此前有报道称，美军正在制定对古巴动武的计划。</div><div class="blk"><span class="lbl">影响</span>巴西外交部已谴责美方相关言论，警告军事行动可能加剧古巴的人道主义困境，并称美军在古巴周边海域的演习构成对拉美和加勒比地区和平与安全的又一威胁。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.guancha.cn/GuoJi%C2%B7ZhanLue/2026_12_25_913882.shtml" target="_blank" rel="noopener">是否对古巴采取军事行动？特朗普：将在几周内决定</a></li><li><a href="https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%9C%8B%E9%9A%9B/60425668/%E7%89%B9%E6%9C%97%E6%99%AE-%E6%9C%AA%E4%BE%86%E5%B9%BE%E5%91%A8%E8%A9%95%E4%BC%B0%E6%98%AF%E5%90%A6%E5%B0%8D%E5%8F%A4%E5%B7%B4%E6%8E%A1%E5%8F%96%E8%BB%8D%E4%BA%8B%E8%A1%8C%E5%8B%95" target="_blank" rel="noopener">特朗普：未来几周评估是否对古巴采取军事行动</a></li><li><a href="https://agenciabrasil.ebc.com.br/en/internacional/noticia/2026-12/brazil-condemns-us-statements-against-cuba" target="_blank" rel="noopener">Brazil condemns US statements against Cuba - Agência Brasil</a></li><li><a href="https://www.cnnbrasil.com.br/internacional/brasil-repudia-ameacas-dos-eua-a-cuba-e-alerta-para-tragedia-humanitaria-em-caso-de-acao-militar/" target="_blank" rel="noopener">Brasil repudia ameaças dos EUA a Cuba e alerta para &quot;tragédia ...</a></li></ul></div>
+            <div class="tags">#US-Cuba relations, #military action, #US foreign policy, #Latin America</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXNEUzQkdwdjQzaW5WcHNaWHp6X28zVFFjdTk2Q293Y3kxelhsc2t3dTl6WElQdFI0SXo1ZXlpR1YwaVNNU2M5UGZaem10eFBIY1NJbjJpQ250RUtZWkJ4UjFZaG95Y295?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">美斡旋节日停火首日：俄乌均称境内未发生大规模空袭</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国斡旋的俄乌节日停火于 12 月 24 日进入第一天，乌克兰和俄罗斯均表示，本国境内未出现大规模空袭</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月24日 22:43</div>
+            <p class="summary">美国斡旋的俄乌节日停火于 12 月 24 日进入第一天，乌克兰和俄罗斯均表示，本国境内未出现大规模空袭。停火只是临时安排，双方同时相互指认对方有违反停火的行为。</p><div class="blk"><span class="lbl">背景</span>据美媒报道，俄乌此前同意由美国斡旋，在圣诞节和新年期间分三阶段实施每次 48 小时的停火（tool-1-1），第一阶段于周三晚间生效，定于周五圣诞节晚间结束（tool-1-2）。停火生效前，俄罗斯对基辅发动导弹和无人机袭击，造成人员伤亡，并迫使基辅一座关键桥梁关闭（tool-1-2）；报道称，首日停火似乎仍在维持（tool-1-3）。</div><div class="blk"><span class="lbl">影响</span>这次停火仅覆盖节日窗口且为期两天，双方围绕违反停火的指控使协议执行前景仍不稳定。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/" target="_blank" rel="noopener">Ukraine and Russia accuse each other of violating holiday truce</a></li><li><a href="https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482" target="_blank" rel="noopener">Ukrainians mark Christmas Eve as a 48-hour ceasefire with ...</a></li><li><a href="https://www.usatoday.com/story/news/world/2026/12/24/christmas-truce-ukraine/93370248007/" target="_blank" rel="noopener">Christmas truce takes effect in war-weary Ukraine - USA TODAY</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine war, #ceasefire, #US diplomacy, #Russia, #Ukraine</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijwJBVV95cUxNRXZHYVR5M3VkMlI2QWtzZEN1NS1rME9maHZwTTkzOTdaV0pXZHJKLVoyTFdHNjFBVDVBc0U5Sk0wazN3NnE5TjlBODJmWmNFcmVlWXFtNXFhbTFVR2NpbmJDaFNVQ3lvRDFGSVZVMGp1MWR4dHZSbkU4ZWZaU2I2UUlCb1RpNUxRMkl2WXU4SG9TTDFJUzQ3OTNzYzBqV1haeFhFYmhxZHI2ZHZXODlsMFQ5cmNtZ1pZZ2xVeDdVZjcwOGJOWXJENFBMT29kZTQyUVVPRk1xbmE4YVpRTWdNOVJuMzdCdkdiVTVjRjEwYnpOTjYtMGN0UWFtZl9yR2hNeHpVZWFtOGQwZjhsdkpv0gGSAkFVX3lxTE5yRUdOT2dTdmhiN2E1akE3WDlIenhsNV9TQ1VhZ0xCRUF2cjFzN2VhZERJbF9TQW1QT3VrdTlZTzNKZzVUTGVMdGRYZnVPY3JVbENIa2twYnU2eVg4Q0tqTGJwWTBFX3ZKblJnaVBsUDlnVHNMZlBWU3BXdXFoRmNPOUxZSG1YVTJFRHBvelNXQmNIODh0RW9UQmsxN1dFZ0FNc0U0QkNXaUxGRWhzZTYzV2VIMTVoeWJjUUktUjA3QzBhdEs0a0x5SjZYNUY1b09xZFRvWjkyN25lWG94MGw4V3ZleWZxS2toSERfU3hObnBySnRqYnoxQzY1RHA0VDZFSUJlTzFvRGl5YlZmblhsMUE?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与社会</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">中国确认中美贸易休战延长至明年 7 月</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">中国方面证实，中美贸易休战将延长至明年 7 月</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月24日 21:09</div>
+            <p class="summary">中国方面证实，中美贸易休战将延长至明年 7 月。中方同时表示，已就吉隆坡经贸磋商联合安排的延期与美方达成共识。</p><div class="blk"><span class="lbl">背景</span>美方先行宣布，将依据《釜山协议》达成的贸易休战延长六个月，至 2027 年 7 月 10 日，从而避开了原定 2027 年 1 月 10 日的关税上调节点。</div><div class="blk"><span class="lbl">影响</span>出口企业、进口商及金融市场由此获得更长的关税政策稳定窗口。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.sohu.com/a/1119053034_122743419" target="_blank" rel="noopener">贝森特正式声明，中美贸易休战延至7月！芯片稀土战，引线还没拆</a></li><li><a href="https://www.rfa.org/mandarin/xinwenkuaixun/2026/12/24/us-china-extend-trade-truce/" target="_blank" rel="noopener">美中贸易休战延至2027年7月 – 普通话主页</a></li></ul></div>
+            <div class="tags">#中美经贸, #贸易休战, #关税, #宏观政策</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMilAJBVV95cUxPMzZ5ZmMteENyeXBYZFpDYXlOTjZGczdBbTE2XzZIbEZRTkNITlgzTXNiQVdlLXFhZkpOZGJkZVVXaGRIUTl4Um5nb0FZQlpVd2xsczh3WWN3ZWw2X2NYQXdFb0lZLUhHdUhROHU5STlfRERXRFoxOEx2QVpMV3U5MjcwU3BsQmU3cXpibWxSeGkya2s0Um5LTmFBQ1BMSF96UlJfenIwYnNWUTBDNmF4ZnVDU2lxTUhFN0RZeUZSeHJ4S3lMN0luY0FITnFoVnVKZTVYNTZZV0ExQnpXVDNMUXpxcnExQzk5cTZkbFRrc0I2ZFdmUzNERDNEcmR2eERMNGRfLUlvdXpKcFNHaTFrOVJ2M0w?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">全国人大常委会 12 月 28 日至 31 日审议金融法草案等多项法律案</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">十四届全国人大常委会第二十六次会议将于 12 月 28 日至 31 日在北京举行…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月24日 11:04</div>
+            <p class="summary">十四届全国人大常委会第二十六次会议将于 12 月 28 日至 31 日在北京举行，会议拟审议金融法草案、银行业监督管理法修订草案、中国人民银行法修订草案、人工智能法草案和刑事诉讼法修正草案等。目前公布的是会议议程安排，不是表决结果。</p><div class="blk"><span class="lbl">背景</span>金融法草案已于 2026 年 6 月首次提请审议，并于 11 月 2 日进行二次审议，定位为金融领域的基础性、综合性、统领性法律；中国人民银行法修订草案也已于 6 月首次提请审议，现行法律则于 1995 年制定、2003 年修订。银行业监督管理法修订草案在 8 月进行二次审议后，此次拟作修改，包括完善数字化智能化监管和金融许可证管理。</div><div class="blk"><span class="lbl">影响</span>本轮审议涉及金融领域的基础性法律和中央银行的制度框架，直接关系到金融机构的监管规则和中央银行的职责边界。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="http://www.npc.gov.cn/npc/c1773/c1848/c21114/jrflf/jrflf003/202606/t20260625_455708.html" target="_blank" rel="noopener">金融法草案首次提请全国人大常委会会议审议_中国人大网</a></li><li><a href="http://www.npc.gov.cn/c2/c30834/202611/t20261102_458181.html" target="_blank" rel="noopener">金融法草案提请全国人大常委会会议二次审议_中国人大网</a></li><li><a href="http://www.npc.gov.cn/npc/c2/c30834/202606/t20260624_455624.html" target="_blank" rel="noopener">中国人民银行法修订草案已提请首次审议_中国人大网</a></li><li><a href="https://www.sfccn.com/2026/12-24/4MMDE0MDZfMjM0OTc4MA.html" target="_blank" rel="noopener">金融法草案、银监法修订草案、人民银行法修订草案将迎审议</a></li><li><a href="https://news.qq.com/rain/a/20261224A0FMX200" target="_blank" rel="noopener">金融法草案、银监法修订草案、人民银行法修订草案将迎审议</a></li><li><a href="https://www.sohu.com/a/1009024174_528351" target="_blank" rel="noopener">研究丨《金融法》草案的制度架构与实务影响——以&quot;1+N+X&quot;金融法律体系重...</a></li><li><a href="http://www.npc.gov.cn/npc/c2/c30834/202606/t20260624_455624.html" target="_blank" rel="noopener">中国人民银行法修订草案已提请首次审议_中国人大网</a></li></ul></div>
+            <div class="tags">#全国人大常委会, #金融立法, #人工智能法, #刑事诉讼法, #金融监管</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPZ1BLUjVPREI4U05TeDE2QzhWemcxbGdRZ2dsZm1MQ3pKZ2pVYWtvX1Y1RDNXUk9BRFBuQ0VLUjdrVFZCd3RPa2NuUDVhWFRYS0FPNXJJX1F6TU4zVmdPRThHWXNIWjZ5dDNrWTNXLUQzbUtObTA5cnhBeTV2anF2UkMtVmdJSklFMUlscA?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">特朗普拟签对华 AI 芯片出口管制法案 北京称将坚决反制</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据《联合早报》报道，特朗普计划签署一项收紧对华人工智能芯片出口管制的法案，北京方面警告将坚决予以反制</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月24日 22:12</div>
+            <p class="summary">据《联合早报》报道，特朗普计划签署一项收紧对华人工智能芯片出口管制的法案，北京方面警告将坚决予以反制。相关动向被认为可能给中美贸易休战增添变数。</p><div class="blk"><span class="lbl">背景</span>美方近年在半导体及先进计算芯片对华出口上持续加码管制，中方多次表示反对并称会采取反制措施。此次立法动向出现在中美贸易休战延后、双方关系处于相对稳定期的节点，因此外界关注其是否会打破这一稳定局面。</div><div class="blk"><span class="lbl">影响</span>若法案落地，中国 AI 及半导体产业链的芯片获取预期将受影响，美国芯片企业与依赖相关供应链的行业也面临市场不确定性。</div>
+            <div class="tags">#中美关系, #芯片出口管制, #AI芯片, #贸易政策, #北京反制</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMia0FVX3lxTFBRTE4zU2k1Wll0YTVXMHpvZURRc0YwM2xZX1hBQWVqblNiMThMMWxsZFZ2TEJTclRYQjc4SVh1WXRrOXBiTThpQ0FzMFR4NmFhaU5yT0d6SWRMVWt4T3FSZHdLV0tvUy1pMDhV?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">国资委部署央企 2027 年六大重点任务 改革任务须完成过半</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">国务院国资委召开中央企业负责人会议，明确 2027 年央企六大重点任务，并要求新一轮国资国企改革任务完成过半</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月24日 23:08</div>
+            <p class="summary">国务院国资委召开中央企业负责人会议，明确 2027 年央企六大重点任务，并要求新一轮国资国企改革任务完成过半；会议披露中央企业资产总额首次突破百万亿元。</p><div class="blk"><span class="lbl">背景</span>2027 年是新一轮国资国企改革方案实施第二年，目标为“时间过半、任务过半”。会议明确的六项重点任务覆盖提质增效稳增长、科技创新能力提升、产业转型发展、改革落地见效、重大战略支撑保障和全面从严治党，改革重点包括健全分类考核评价体系、深化战略性专业化重组整合、完善中国特色现代企业制度等。</div>
+            <div class="tags">#国资委, #中央企业, #国企改革, #国有经济, #宏观经济</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE9BWXNISmF1Z2ZJT3Y0ZDBSYXh2c2o5eUVRWXFmY3lMbXM5aUVmOEs5X3Z6QzI2WGpNdk9hN2lFTnFOV2lNUHFsUFRaTzhIXzYwTDZMTHMzclRGdlFlQkJjaQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">华发股份将 110 亿元股东借款转为永续债权</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">华发股份已与控股股东华发集团签署协议，将 110 亿元存量直接借款转换为永续债权</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月24日 14:35</div>
+            <p class="summary">华发股份已与控股股东华发集团签署协议，将 110 亿元存量直接借款转换为永续债权。</p><div class="blk"><span class="lbl">背景</span>永续债权通常没有固定到期日，并可在会计上计入权益，因此企业常借这类安排降低报表中的负债水平。</div><div class="blk"><span class="lbl">影响</span>对华发股份而言，这项关联交易可能压低其报表负债率并缓解短期偿债压力，但相关永续债权后续仍可能产生利息或分派支出。</div>
+            <div class="tags">#华发股份, #永续债权, #关联交易, #债务重组, #房地产融资</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5HcXduS1h2YnUwSW1Oc0tOTHVhMkNuUDNSdXhRQ2FsUTZmdkhhSjc4REhuVHpSUG1XZkcxQ0p0VVFsVHFxNE9FWFc4MHJlamNNeVVFa3p0djdWWEJOa093T2RVRjk?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">Imperial Brands 股价上涨 5%，称愿推荐 Altria 与日本烟草 385 亿美元收购方案</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Imperial Brands 股价上涨 5%，此前该公司表示，如果 Altria 与日本烟草提出正式收购要约…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · WSJ Markets · 12月24日 10:44</div>
+            <p class="summary">Imperial Brands 股价上涨 5%，此前该公司表示，如果 Altria 与日本烟草提出正式收购要约，它准备推荐对方最新提出的 385 亿美元方案。</p><div class="blk"><span class="lbl">背景</span>前一天，Altria 与日本烟草将联合现金报价提高至 300.6 亿英镑（约 383.7 亿美元），这是双方推动收购这家富时 100 指数成分股公司的最新一步。</div><div class="blk"><span class="lbl">影响</span>若交易完成，拥有 Davidoff 香烟和 Blu 电子烟的 Imperial Brands 将从伦敦证券交易所退市并离开富时 100 指数，成为又一家退出英国主要股指的大公司。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://money.usnews.com/investing/news/articles/2026-12-23/altria-japan-tobacco-launch-final-bid-for-imperial-brands-as-takeover-deadline-looms" target="_blank" rel="noopener">Altria, Japan Tobacco Launch Final Bid for Imperial Brands as ...</a></li><li><a href="https://www.bbc.com/news/articles/crpddvjpyx50o" target="_blank" rel="noopener">Imperial Brands: Tobacco firm to leave UK stock market after ...</a></li></ul></div>
+            <div class="tags">#M&amp;A, #tobacco, #FTSE 100, #Imperial Brands, #UK equities</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.wsj.com/business/imperial-brands-signals-support-for-altria-japan-tobaccos-38-5-billion-bid-proposal-2cf83c7e?mod=rss_markets_main" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">住建部部署 2027 年工作：稳楼市与基础制度落地并举</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">据 21 财经报道，住房城乡建设部部署 2027 年住房城乡建设重点工作，提出推进基础制度落地与稳定楼市并举…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月24日 11:30</div>
+            <p class="summary">据 21 财经报道，住房城乡建设部部署 2027 年住房城乡建设重点工作，提出推进基础制度落地与稳定楼市并举，并涉及“好房子”建设和智能建造。报道未披露具体政策条款、实施规模或时间表。</p><div class="blk"><span class="lbl">背景</span>全国住房城乡建设工作会议由住建部召开，用于部署下一年度重点工作；此次会议的相关报道以标题形式呈现，缺少可核实的细则与数据，因此政策力度尚不明确。</div>
+            <div class="tags">#房地产政策, #住建部, #稳楼市, #基础制度, #智能建造</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOWDRoVmlyRjVxOU91N2ZyY3dKeXd2Q3p2R1pndkhYX3BJUVVSQ2JFYmd1cERxR0JiVWdTZ2tZenE4Sm1DZkRaWUdiZEJqVU5KNVA1cEVIZjB5YlNxWkRCM1hJY29oT1BUckFTbjBtNEMyT3VyNWF1NzM4R0hoZENYak9vblRkTl9XWUlMSg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与科技</h2>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">Arm Hackintosh 搭配 AMD RDNA3 自定义 Metal 驱动</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Jeff Geerling 记录了一项基于 Arm 的 Hackintosh 实践…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · trollied · 12月24日 15:42 · <a href="https://news.ycombinator.com/item?id=51039008">社区讨论</a></div>
+            <p class="summary">Jeff Geerling 记录了一项基于 Arm 的 Hackintosh 实践，核心是为 AMD RDNA3 GPU 编写自定义 Metal 驱动。该工作让 macOS 能在 Arm 架构的非 Apple 硬件上使用 AMD GPU，主要面向关注 macOS 平台、GPU 驱动和系统移植的工程师。</p><div class="blk"><span class="lbl">背景</span>传统 Hackintosh 依赖非官方引导和补丁在非 Apple 硬件上运行 macOS；Apple 转向自研 Arm 芯片并停止 Intel 支持后，这类项目需要重新解决平台启动与 GPU 驱动问题。Jeff Geerling 的测试平台是搭载 Ampere Altra Max 128 核 CPU 的 System76 Thelio Astra，并能让 macOS 27 原生启动；相关配置仍不受 Apple 支持。</div><div class="blk"><span class="lbl">影响</span>对于为 macOS 编写非 Apple GPU 驱动的开发者，这类项目需要把一致性验证纳入开发流程；metal2vulkan 的 Metal 一致性套件用同一组用例同时测试原生 Metal 与 Vulkan 运行时，可帮助定位实现与 Metal 行为的差异。</div><div class="blk"><span class="lbl">社区讨论</span>评论者 steelbrain 指出 Metal 缺少面向驱动作者的公开规范，并建议用其 metal2vulkan 一致性套件验证该驱动；matthewfcarlson 和 orthogonal_cube 则讨论了 Apple 转向 Arm 并停止 Intel 支持后 Hackintosh 是否还能延续、成本是否更高。georgeburdell 提出相反看法，认为瓶颈在 macOS 而非 Apple 硬件。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/" target="_blank" rel="noopener">An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs</a></li><li><a href="https://tldr.tech/story/83d2e3af-6922-44c4-a731-9175986872bf" target="_blank" rel="noopener">Jeff Geerling runs macOS 27 on Arm hardware via native Metal ...</a></li><li><a href="https://github.com/steelbrain/metal2vulkan/tree/master/crates/metal2vulkan-conformance" target="_blank" rel="noopener">metal2vulkan/crates/metal2vulkan-conformance at master ...</a></li></ul></div>
+            <div class="tags">#hackintosh, #arm, #metal, #gpu-drivers, #amd-rdna3</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">上游 anacron 被植入后门，影响 2.3-46 至 2.3-53</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">上游 anacron 被曝自 2025 年 12 月起含有后门，受影响版本为 2.3-46 至 2.3-53…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · amlweems · 12月24日 19:48 · <a href="https://news.ycombinator.com/item?id=51041924">社区讨论</a></div>
+            <p class="summary">上游 anacron 被曝自 2025 年 12 月起含有后门，受影响版本为 2.3-46 至 2.3-53，Ubuntu、Kali 和 Debian testing/sid 的部分软件包受波及。该披露未给出所有受影响发行版的修复时间表，运行这些软件包的主机需要按发行版公告核对版本并处置。</p><div class="blk"><span class="lbl">背景</span>anacron 是用于补跑周期性系统任务的工具，在这起事件中受影响版本会以 root 权限默认运行。根据 CVE 描述，只要本地用户能在 /tmp 创建匹配特定 SHA-256 哈希的内容，就可能触发本地代码执行；研究者测试确认，替换哈希后可让 anacron 以 root 运行指定命令。该后门由 Google 安全团队在审计 Debian 软件包时发现，并于 2026 年 12 月 23 日通知 Debian、24 日公开。</div><div class="blk"><span class="lbl">影响</span>Debian unstable 已于 2026 年 12 月 24 日上传 2.3-53.1 作为非维护者上传修复，而当时 Debian testing、Kali 和 Ubuntu 26.10 仍落后；Ubuntu 26.10 桌面和 27.04 每日构建桌面默认携带受影响版本。触发后文件会因追加邮件头、Message-ID 和载荷而增长到约 4300 字节，排查时应把 /tmp/anacron-* 下这一尺寸的文件纳入检查，并尽快升级到修复版本。</div><div class="blk"><span class="lbl">社区讨论</span>有评论者质疑，为何一个老旧且稳定的软件包会合入无明显价值的巨大改动，怀疑维护流程只是形式审查；也有人不解后门为何只做到本地权限提升。另有用户报告，按 4096 字节搜索 /tmp 会漏掉已执行的后门，因为 anacron 会追加邮件头使文件增至约 4300 字节，并用基于 Message-ID 的 grep 命令演示了检查方法。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://app.opencve.io/cve/CVE-2026-159651" target="_blank" rel="noopener">CVE-2026-159651 - Vulnerability Details - OpenCVE</a></li><li><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">oss-security - backdoor in upstream anacron since Dec 2025</a></li><li><a href="https://hol.org/blog/debian-anacron-backdoor" target="_blank" rel="noopener">Debian anacron backdoor in 2.3-46 to 2.3-53 runs payloads as root</a></li><li><a href="https://hol.org/blog/debian-anacron-backdoor" target="_blank" rel="noopener">Debian anacron backdoor in 2.3-46 to 2.3-53 runs payloads as root</a></li><li><a href="https://x.com/DFIR_Radar/status/2136236169180406220" target="_blank" rel="noopener">DFIR Radar on X: &quot;A backdoor has been in upstream anacron ...</a></li></ul></div>
+            <div class="tags">#security, #supply-chain, #open-source, #linux, #backdoor</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">荷兰法院下令 Meta 停售智能眼镜</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">荷兰一家法院裁定，Meta 未能实施保护他人隐私的保障措施…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · jacquesm · 12月24日 11:23 · <a href="https://news.ycombinator.com/item?id=51036098">社区讨论</a></div>
+            <p class="summary">荷兰一家法院裁定，Meta 未能实施保护他人隐私的保障措施，并在处理摄像头拍摄内容时违反欧盟《通用数据保护条例》（GDPR），因此命令其立即停止在荷兰销售智能眼镜。法院还要求 Meta 停止处理荷兰居民的录像，也不得将其用于训练 AI 模型，合规截止日期为 1 月 18 日。若逾期未遵守，报道称每日罚金约 10.7 万美元，累计上限为 1000 万欧元。</p><div class="blk"><span class="lbl">背景</span>根据阿姆斯特丹法院公布的信息，这项临时禁令源于 Offlimits、Firewall 基金会和荷兰消费者协会（Consumentenbond）针对 Meta 与 Luxottica 提起的两起案件。此前，欧洲监管机构和立法者已对带摄像头眼镜的隐蔽拍摄和 GDPR 合规问题加强审视。</div><div class="blk"><span class="lbl">影响</span>对荷兰消费者和零售商而言，裁决至少在禁令有效期内切断了通过当地渠道购买该产品的途径；而已售设备是否需要停用或召回，现有报道并未说明。Meta 还须在 1 月 18 日前把荷兰居民的录像排除出处理和 AI 训练流程，否则将面临按日计罚。</div><div class="blk"><span class="lbl">社区讨论</span>评论者围绕禁令的合理性与可执行性存在分歧：有人赞同法院关于普通外观眼镜会让旁观者难以判断是否被拍摄的担忧，也有人认为在手机和商店摄像头随处可见的情况下单独禁用智能眼镜并不一致。另有评论指出，荷兰刑法第 139a–b 和 441b 条本就禁止隐蔽拍摄陌生人，因此争论焦点在于该禁令是否超出了既有法律。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.politico.eu/article/new-privacy-frontier-europe-eyes-crackdown-smart-glasses/" target="_blank" rel="noopener">New privacy frontier: Europe eyes crackdown on smart glasses</a></li><li><a href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden" target="_blank" rel="noopener">Verkoop Meta-bril in Nederland verboden | Rechtspraak</a></li></ul></div>
+            <div class="tags">#smart glasses, #privacy, #tech policy, #Meta, #wearable hardware</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">FCC 追溯禁用九家 DJI 白标厂商产品</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">美国联邦通信委员会（FCC）已追溯撤销九家被其称为“DJI 白标实体”的公司此前获准上市的产品批准…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · The Verge · 12月24日 11:27</div>
+            <p class="summary">美国联邦通信委员会（FCC）已追溯撤销九家被其称为“DJI 白标实体”的公司此前获准上市的产品批准，涉及 Xtra 摄像头和 Skyrover 无人机等。相关公司及其他零售商有 60 天时间遵守这一决定。这些产品在 DJI 于 2025 年底被禁止进入美国市场后出现，报道认为它们与 DJI 产品高度相似，被视为规避进口和销售限制的途径。</p><div class="blk"><span class="lbl">背景</span>据 Digital Photography Review 今年 7 月的报道，FCC 当时已对八家公司展开调查，并提议处以 25,000 美元罚款，指其无视有关其销售与 DJI 有关设备的询问。PCMag 同月的报道称，FCC 计划追溯撤销 Skyrover、Xtra 等品牌的设备批准，并考虑将其产品列入 Covered List。</div><div class="blk"><span class="lbl">影响</span>对销售这些产品的公司和其他零售商而言，最直接的后果是必须在 60 天内停止相关销售并处理库存；报道未说明消费者已经购买的设备是否会因此无法使用或失去支持。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.dpreview.com/news/retroactive-ban-could-wipe-xtra-and-other-suspected-dji-clones-from-us-shelves/" target="_blank" rel="noopener">US retroactive ban could wipe Xtra and other suspected DJI ...</a></li><li><a href="https://www.pcmag.com/news/fcc-ramps-up-drone-ban-9-companies-making-dji-clones-who-will-feel-it" target="_blank" rel="noopener">FCC Ramps Up Its Drone Ban, Targets 9 Companies Making DJI ...</a></li></ul></div>
+            <div class="tags">#FCC regulation, #DJI, #drones, #cameras, #technology policy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">Roblox 与得州达成 7500 万美元儿童安全诉讼和解</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Roblox 同意支付 7500 万美元，以和解得克萨斯州就其平台儿童安全问题提起的诉讼</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · PocketGamer.biz · 12月24日 10:15</div>
+            <p class="summary">Roblox 同意支付 7500 万美元，以和解得克萨斯州就其平台儿童安全问题提起的诉讼。根据最终判决，款项将分五年、每年 1500 万美元支付，首期须在 2027 年 2 月 3 日前支付，其中 1000 万美元用于得州总检察长的法律及调查费用。</p><div class="blk"><span class="lbl">背景</span>得州总检察长肯·帕克斯顿于 2025 年 11 月起诉 Roblox，指控其涉嫌让儿童接触色情内容并遭受剥削；相关报道还提到，和解将伴随新的儿童安全措施。</div><div class="blk"><span class="lbl">影响</span>这笔和解凸显大型游戏平台在儿童保护方面的法律责任正变得更具体，也可能推动平台加强年龄验证和内容审核。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.texastribune.org/2025/11/07/texas-roblox-lawsuit-ken-paxton/" target="_blank" rel="noopener">Texas sues Roblox over child safety claims - The Texas Tribune</a></li><li><a href="https://www.yahoo.com/news/us/articles/child-plays-roblox-texas-just-120711542.html?fr=sycsrp_catchall" target="_blank" rel="noopener">If Your Child Plays Roblox, Texas Just Won $75 Million and ...</a></li></ul></div>
+            <div class="tags">#Roblox, #child safety, #legal settlement, #platform regulation, #Texas</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.pocketgamer.biz/roblox-agrees-to-pay-texas-75m-to-settle-child-safety-lawsuit/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">停更四年后，Dani 承认 400 万销量的《Megabonk》出自自己之手</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 18 日，停更四年多的 YouTuber Dani 发布 41 分钟视频…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 游研社 · 12月24日 16:00</div>
+            <p class="summary">12 月 18 日，停更四年多的 YouTuber Dani 发布 41 分钟视频，承认自己是 Steam 肉鸽游戏《Megabonk》的开发者“Vedinad”，该作总销量已突破 400 万份。为隐藏身份，他曾注册全新账号、全程使用变声器，并在获得 TGA 最佳独立游戏处女作提名后主动退出评选。</p><div class="blk"><span class="lbl">背景</span>Dani 在 YouTube 拥有约 370 万粉丝，以记录自己从零开始制作游戏的视频闻名，代表作包括《Muck》和《螃蟹游戏》，其主频道自 2022 年 1 月后便停止更新。</div><div class="blk"><span class="lbl">影响</span>这次身份揭晓，也让“顶级游戏博主脱离原有流量后，还能否凭游戏本身成功”的讨论受到关注；按其视频披露，《Megabonk》于 2025 年 9 月 18 日发售，两周售出 100 万份，全部销量数字均为 Dani 本人的说法。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.youtube.com/watch?v=E2nf5jOQd4c" target="_blank" rel="noopener">How Dani Secretly Sold 4M Steam Copies Under a Fake NameMegabonk Was Secretly Made by a YouTuber — 4 Million CopiesDani Hid His 3.74M-Subscriber Name and Megabonk Still Sold 4 ...YouTuber Dani returns after four years to reveal he made ...Megabonk Developer&#x27;s Secret Identity Revealed as ... - IGN[Video] YouTuber Dani Returns After Four Years to Reveal He ...Megabonk&#x27;s Mystery Solo Dev Was Vanished YouTuber DaniDev All ...</a></li><li><a href="https://www.watchpreviously.com/news/dani-megabonk-vedinad-4-million-copies-december-19/" target="_blank" rel="noopener">Dani Hid His 3.74M-Subscriber Name and Megabonk Still Sold 4 ...YouTuber Dani returns after four years to reveal he made ...Megabonk Developer&#x27;s Secret Identity Revealed as ... - IGN[Video] YouTuber Dani Returns After Four Years to Reveal He ...Megabonk&#x27;s Mystery Solo Dev Was Vanished YouTuber DaniDev All ...</a></li></ul></div>
+            <div class="tags">#Dani, #Megabonk, #Steam, #独立游戏, #YouTube游戏博主</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.yystv.cn/p/14809" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">《空洞骑士：丝之歌》第二款 DLC“钢铁杀手”定档 2027 年</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Team Cherry 公开《空洞骑士：丝之歌》的第二个扩展内容“钢铁杀手”，计划于 2027 年推出</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月24日 01:20</div>
+            <p class="summary">Team Cherry 公开《空洞骑士：丝之歌》的第二个扩展内容“钢铁杀手”，计划于 2027 年推出。该扩展将带来三名致命刺客对手与新头目战、扩充武器库的新工具，以及 Christopher Larkin 创作的新配乐。</p><div class="blk"><span class="lbl">背景</span>“钢铁杀手”是 Team Cherry 为《空洞骑士：丝之歌》公布的第二个扩展内容，官方以“沉睡的利刃已经苏醒”形容其刺客主题。</div><div class="blk"><span class="lbl">影响</span>这意味着本体之后仍有持续的内容更新；据 GameSensor 估算，本作 2026 年 11 月在 Steam 仍售出约 30 万份、毛收入约 530 万美元，新扩展有望承接这部分延续中的热度。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://gamesensor.info/app/1030300" target="_blank" rel="noopener">Hollow Knight: Silksong: Steam sales estimates | GameSensor</a></li></ul></div>
+            <div class="tags">#Hollow Knight: Silksong, #Team Cherry, #DLC, #Game Announcement, #Christopher Larkin</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/223920" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
