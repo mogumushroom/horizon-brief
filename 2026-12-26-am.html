@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-26 早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-26 早报</h1>
+    </div>
+    <div class="sub">从 219 条内容中精选 15 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-26-am.html" selected>2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 国际与要闻</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">俄乌互指圣诞停火被破坏</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">据美国之音报道，俄罗斯与乌克兰在节日停火期间互相指责对方破坏停火</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 16:35</div>
+            <p class="summary">据美国之音报道，俄罗斯与乌克兰在节日停火期间互相指责对方破坏停火。乌方称泽连斯基表示俄军发动六轮导弹袭击，基辅传出爆炸声，多地基础设施受损；俄国防部则宣布 24 日至 26 日在特别军事行动全线实施临时停火。有报道同时称，停火首日双方均表示境内未发生大规模空袭。</p><div class="blk"><span class="lbl">背景</span>此次停火由美国斡旋，于周三深夜生效，为期 48 小时，是三场计划中的停火中的第一场（tool-1-1）。停火生效前，俄方导弹与无人机袭击造成 17 人死亡、多人受伤（tool-1-2）。停火开始后，俄方称正在遵守休战并指责基辅方面违规，乌方则呼吁延长停火（tool-1-3）。</div><div class="blk"><span class="lbl">影响</span>据基辅邮报报道，乌克兰总参谋部称停火期间记录到 101 次战斗冲突、4033 架俄方自杀式无人机和 655 次炮击，仅扎波罗热地区就有 47 个定居点遭 516 次打击、4 人受伤（tool-2-3）； europnews 亦报道称，停火第二天双方前线攻击仍造成平民死伤（tool-2-2）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.euronews.com/2026/12/25/russia-and-ukraine-accuse-each-other-of-breaching-fragile-christmas-ceasefire-putin-says-i" target="_blank" rel="noopener">Russian attack kills 2 amid accusations of Christmas truce ...</a></li><li><a href="https://www.kyivpost.com/post/93909" target="_blank" rel="noopener">Russia Launches 101 Assaults, Over 4,000 Drones Despite ...</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine war, #ceasefire, #missile strikes, #international security, #US diplomacy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQZDVOY1hobU4wUTZ3enJaVzFOZmdIdFFfV29URkFSa0tKcTJvd0F6UTM4NTRfbkkzdnRXcnNQQnUwZWprelpkeE9kRkpDWW5VSUtLWVFsTUxlYzhGbGxmOElpUEJLSU9oTUtFZUJXWDJKdnp4TWVEYndNZUVVcE00T1lHVUzSAYcBQVVfeXFMTlZfdnRvWVltMW5waElmNTNIYURneWVvWW5CRTFCUHR6SzZCb2lPVFZIRHR4VnotdVhBbWdjdUJ6c05ydU9udS0zaHNMaUJTNXg5ZmctZU9ac3p3dTFRSnc3SlVIRXU2Vm5VQTdJTDJhN3pNVnJtZ1htYW9GcmJHQWpPYUFMQ2pz?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">伊朗称两艘油轮在霍尔木兹海峡以东海域起火</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">伊朗方面称，两艘油轮在霍尔木兹海峡以东海域起火</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 21:02</div>
+            <p class="summary">伊朗方面称，两艘油轮在霍尔木兹海峡以东海域起火。相关中文报道还称，过去两天有 12 艘船在该海域触雷起火。上述说法均来自伊朗一方，尚未获得独立证实。</p><div class="blk"><span class="lbl">背景</span>霍尔木兹海峡是全球能源运输的关键咽喉要道，新年临近之际中东局势仍被报道为持续紧张。此次起火和触雷说法出现前，该海域安全形势已受到关注。</div><div class="blk"><span class="lbl">影响</span>美国国会研究服务处的分析指出，霍尔木兹海峡一带的中断可能影响全球石油供应，并可能导致原油和成品油价格快速上涨。</div>
+            <div class="tags">#Iran, #Strait of Hormuz, #oil tankers, #maritime security, #Middle East</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SQTNodk03cFM1SGc2WWdrUTdsd3FFdGY0V0pTQ05uR2FBWFNpdEJBUmt6b0RSOV9qc2FmRmFYZ0JoZ0UzN01CWGYyMUNwSGF4ZW1IVG1hdlg5TUhNVFE?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">芬兰称很可能击落一枚携带爆炸物的俄罗斯巡航导弹</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">芬兰方面表示，日前击落的一枚飞行物很可能是一枚携带爆炸物的俄罗斯巡航导弹，并已就此召见俄罗斯大使</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Al Jazeera · 12月25日 15:10</div>
+            <p class="summary">芬兰方面表示，日前击落的一枚飞行物很可能是一枚携带爆炸物的俄罗斯巡航导弹，并已就此召见俄罗斯大使。芬兰总统同时表示，目前没有证据显示芬兰是被蓄意针对的目标。</p><div class="blk"><span class="lbl">背景</span>芬兰是北约成员国，与俄罗斯接壤。此次事件发生在芬兰领空出现侵犯飞行物之后，涉事飞行物的性质由芬方事后判定。</div><div class="blk"><span class="lbl">影响</span>芬兰已通过召见俄罗斯大使提出交涉，这一事件可能加剧芬兰与俄罗斯之间的紧张关系。</div>
+            <div class="tags">#Finland, #Russia, #NATO, #military incident, #diplomacy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">普京签署总统令 征兵 28.6 万人</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">俄罗斯总统普京签署总统令，征召约 28.6 万名 18 至 30 岁俄罗斯公民服义务兵役</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 22:24</div>
+            <p class="summary">俄罗斯总统普京签署总统令，征召约 28.6 万名 18 至 30 岁俄罗斯公民服义务兵役。多家中文媒体报道称，这是俄罗斯近年来规模最大的征兵之一。</p><div class="blk"><span class="lbl">背景</span>总统令已在俄法律信息网站公布，并自签署之日起生效，要求俄政府、各联邦主体执行机关和征兵委员会在 2027 年全年完成征召，同时为服役期满的士兵、中士和军士长办理退役；相关报道据此提到 2027 年（tool-1-2）。2027 年的征召指标比 2026 年目标约多 2.5 万人，增幅接近 10%（tool-2-3），属于全年征兵安排的一部分（tool-2-1）。</div><div class="blk"><span class="lbl">影响</span>此次指标高于 2026 年 26.1 万人的全年征召目标（tool-3-3），而俄方在持续扩编的同时，仍承诺不将义务兵派往乌克兰作战（tool-3-2）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="http://www2.xinhuanet.com/20261226/c1acae842d964f62be65002450a0fb45/c.html" target="_blank" rel="noopener">普京签署总统令征兵28.6万人-新华网 - xinhuanet.com</a></li><li><a href="https://www.pravda.com.ua/eng/news/2026/12/25/8069435/" target="_blank" rel="noopener">Russia to draft 286,000 people in year-round 2027 call-up ...</a></li><li><a href="https://www.kyivpost.com/post/93955" target="_blank" rel="noopener">Putin Orders Conscription of 286,000 Recruits in 2027 - KyivPost</a></li><li><a href="https://defence24.com/defence-policy/russia-sends-120000-conscripts-to-units-the-promise-is-not-the-whole-story" target="_blank" rel="noopener">Russia sends 120,000 conscripts to units. The promise is not ...</a></li><li><a href="https://united24media.com/latest-news/putin-signs-decree-for-continuous-conscription-in-2026-draft-target-set-at-261000-14635" target="_blank" rel="noopener">Putin Signs Decree for Continuous Conscription in 2026, Draft ...</a></li></ul></div>
+            <div class="tags">#Russia, #military conscription, #Vladimir Putin, #Russia-Ukraine war, #European security</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GUTdUZmFkUk1rWUsxN0lUNWVXX25Tdkk2cUlVdlVsdWZzaDNkaEhNSVplT2tkS1VnYmRBdXVoMHRHcXVhYjJ3MkhfX2k1cEtzalFwdzhnM3RPQQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与社会</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">中央农村工作会议召开 习近平强调重农、爱农、强农</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">中央农村工作会议 12 月 17 日至 18 日在北京召开</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月25日 13:47</div>
+            <p class="summary">中央农村工作会议 12 月 17 日至 18 日在北京召开。习近平总书记对做好“三农”工作作出重要指示，要求强化重农意识、厚植爱农情怀、提高强农本领，不断推动农业农村现代化迈出坚实步伐。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 中央农村工作会议是年度最高层级的“三农”工作部署会议。2026 年是“十五五”开局之年，做好“三农”工作至关重要（tool-1-2）。
+「直接影响」 会议部署的 2026 年重点任务包括加力实施新一轮千亿斤粮食产能提升行动、统筹建立常态化防止返贫机制等，直接关系到种粮农户、脱贫地区和涉农产业的年度安排（tool-2-2）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gov.cn/zhengce/202512/content_7053285.htm" target="_blank" rel="noopener">以加快农业农村现代化更好推进中国式现代化建设——从中央农村工作会议...</a></li><li><a href="https://www.moa.gov.cn/ztzl/2025zyncgzh/mtbd_30120/wz/202601/t20260105_6480386.htm" target="_blank" rel="noopener">中央农村工作会议划定2026年“三农”重点任务</a></li></ul></div>
+            <div class="tags">#三农工作, #中央农村工作会议, #农业农村现代化, #高层动态</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-25/10755050.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">中共中央政治局召开民主生活会 习近平主持会议并讲话</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月25日 11:08</div>
+            <p class="summary">中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。公开报道目前只给出标题和一句导语，具体议题和讲话内容尚待公布。</p><div class="blk"><span class="lbl">影响</span>「会议背景」 据新华社报道，此次民主生活会于 12 月 24 日至 25 日举行。会议内容包括全面贯彻习近平新时代中国特色社会主义思想、深入学习贯彻习近平党建思想、贯彻落实党的二十届五中全会精神，以及巩固拓展树立和践行正确政绩观学习教育成果。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gov.cn/home/toutu/202612/content_7089747.htm" target="_blank" rel="noopener">中共中央政治局召开民主生活会 中共中央总书记习近平主持会议并发表重...</a></li><li><a href="https://www.theorychina.org.cn/c/2026-12-25/1558065.shtml" target="_blank" rel="noopener">中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话</a></li><li><a href="https://politics.people.com.cn/BIG5/n1/2026/1225/c1024-40858140.html" target="_blank" rel="noopener">中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话</a></li></ul></div>
+            <div class="tags">#中共中央政治局, #民主生活会, #习近平, #高层政治, #国内时政</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-25/10754938.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">中缅泰联合清剿妙瓦底电诈园区 抓获 478 名涉诈嫌疑人</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据公安部消息，近日在国际打击电信网络诈骗联盟框架下，中国与缅甸、泰国警方开展执法合作，持续清剿缅甸妙瓦底地区电诈园区…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月25日 12:35</div>
+            <p class="summary">据公安部消息，近日在国际打击电信网络诈骗联盟框架下，中国与缅甸、泰国警方开展执法合作，持续清剿缅甸妙瓦底地区电诈园区，抓获 478 名涉诈犯罪嫌疑人，并解救多名失联人员。公安部已组织江西、广西公安机关将相关犯罪嫌疑人押解回国。</p><div class="blk"><span class="lbl">背景</span>妙瓦底地区长期存在针对中国公民的电信网络诈骗园区。此次行动由中缅泰三方在国际打击电信网络诈骗联盟框架下推进，属于对当地电诈园区的持续清剿。</div><div class="blk"><span class="lbl">影响</span>据新华社报道，自 2 月 20 日中缅泰联合开展妙瓦底地区涉电诈犯罪嫌疑人遣返押解工作以来，已有 6600 余名中国籍涉电诈犯罪嫌疑人被押解回国（tool-2-3）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.news.cn/20251208/36f2805ef5e9421f80d87d6f4ca878c2/c.html" target="_blank" rel="noopener">1178名缅甸妙瓦底地区的涉电诈犯罪嫌疑人被分批押解回国</a></li></ul></div>
+            <div class="tags">#电信诈骗, #跨境执法合作, #缅甸妙瓦底, #公共安全, #中缅泰</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE8zUS05a0taaWlRcDhhVHJzVkJ1eDB6SGF5ZXZHcGtaV1JfVXh1RkV0cWM0b3BSTGFNSlNWdkNYekRRSUJrSkhaZk1Dc1RibGU1UTBob1g3WUFxYkp6?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">多用途预付卡新规将于 2027 年 6 月 1 日施行</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据上观报道，多用途预付卡新规将于明年（2027 年）6 月 1 日起施行</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月25日 22:17</div>
+            <p class="summary">据上观报道，多用途预付卡新规将于明年（2027 年）6 月 1 日起施行。这篇报道未披露发布机关和具体监管条款。</p><div class="blk"><span class="lbl">影响</span>「央行发文」 中国人民银行 12 月 25 日公布《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》，用于规范非银行支付机构的储值账户运营Ⅱ类业务，并废止旧规。该办法自 2027 年 6 月 1 日起施行。
+「主要影响」 该办法延续此前对预付卡业务监管的总体要求：单张记名预付卡资金限额不超过 5000 元，单张不记名预付卡资金限额不超过 1000 元，且购卡人不得使用信用卡购买预付卡。这些规定直接影响持卡消费者和预付卡发行机构。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www3.xinhuanet.com/20261225/95eab4a37a6240a6988d09864241c3af/c.html" target="_blank" rel="noopener">多用途预付卡新规明年6月1日起施行-新华网</a></li><li><a href="https://www.mpaypass.com.cn/news/202612/25183826.html" target="_blank" rel="noopener">事关预付卡监管！央行发布第34号文，2027年6月1日起施行</a></li><li><a href="https://www.thepaper.cn/newsDetail_forward_34788843" target="_blank" rel="noopener">多用途预付卡新规明年6月1日起施行，单张记名预付卡资金限额不超过500...</a></li></ul></div>
+            <div class="tags">#预付卡, #金融监管, #消费者权益, #支付行业</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5pNHZRbmZPbG16eUM0VW5FYUVmaFdwRlVqNnpGY3pXWlZubWgtWHZpdWtWekpvMGlLbm1paU9oNnVIZEVNNWw1aS1Jby1RUXMwYzc3eFNSc0gydw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">央行提出推动货币政策操作框架改革完善</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">中国人民银行表示，将推动货币政策操作框架改革完善，继续实施适度宽松的货币政策，完善资本市场稳市机制并提供充足流动性保障…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 17:41</div>
+            <p class="summary">中国人民银行表示，将推动货币政策操作框架改革完善，继续实施适度宽松的货币政策，完善资本市场稳市机制并提供充足流动性保障，同时加强对科技创新、“六张网”建设、民营和中小微企业、服务消费等领域的金融支持。上述内容均为政策取向的表态，报道未披露具体工具、力度或时间表。</p><div class="blk"><span class="lbl">背景</span>“适度宽松”的货币政策基调从 2025 年开始实施，这是该基调时隔 14 年再次出现（tool-1-3）；在此前的 2026 年第三季度货币政策委员会例会上，央行已经提出要加强对科技创新、中小微企业、“六张网”建设等重点领域的金融支持（tool-2-2）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="http://lianghui.people.com.cn/2025/n1/2025/0307/c460142-40433658.html" target="_blank" rel="noopener">从“适度宽松”看货币政策暖意之中含新意——两会经济观察之二--2025年全...</a></li><li><a href="https://www.cls.cn/detail/2492432" target="_blank" rel="noopener">央行：加强对扩大内需、科技创新、中小微企业、“六张网”建设等重点领...</a></li></ul></div>
+            <div class="tags">#货币政策, #中国人民银行, #资本市场, #流动性, #金融支持</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1wOVc5TWtaREhCMk5iblhWTng3WkFlSDJhanNBZ0YzMFdUcWM0VVVBYzRReVBJUE9iTGlPdGlNeXE1LTBYb3BQOWJnODZTOGRGOEM4bndhYWU5VkpLaG5jajZWUmp1SEVob1pr?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">证监会拟加强资信评级机构备案管理并建立退出机制</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">证监会 12 月 25 日就《加强资信评级机构从事证券评级业务备案管理的规定（征求意见稿）》公开征求意见…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 13:22</div>
+            <p class="summary">证监会 12 月 25 日就《加强资信评级机构从事证券评级业务备案管理的规定（征求意见稿）》公开征求意见，拟建立评级机构“有进有出”的动态退出机制，并明确评级虚高等 11 类情形可能被注销备案。</p><div class="blk"><span class="lbl">背景</span>这份征求意见稿拟在建立评级机构退出机制、强化备案规范要求、加强日常备案管理等方面，对现行备案要求作出细化和完善。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://bond.eastmoney.com/a/202612263964703170.html" target="_blank" rel="noopener">证监会拟加强资信评级机构备案管理 对现行要求进行细化和完善证监会拟...</a></li><li><a href="https://fund.eastmoney.com/a/202612253964506998.html" target="_blank" rel="noopener">11类情形将注销！证监会强化评级监管 建立证券评级机构退出机制</a></li></ul></div>
+            <div class="tags">#证监会, #资信评级, #备案管理, #债券市场, #监管政策</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE92Z3hpU1RZREVKYy10N192MWVVSVFNbWhLMTJmc0ppSXI4QUllTVBKMTlGV19ENXhOWTlRWnpGRFdTNTBGZTFKamZrd2RyUDdKY0pvc0xLSFpqb0dhSW95LTJzVDNxR3A2YnhkQXpBNnFVYTZYWDVV?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">日本防卫预算连续 15 年创新高</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">据央视网报道，日本防卫预算连续第 15 年创下历史新高，报道中还提到日本主张发展“新型作战方式”</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 13:43</div>
+            <p class="summary">据央视网报道，日本防卫预算连续第 15 年创下历史新高，报道中还提到日本主张发展“新型作战方式”。该报道未给出防卫预算的具体金额，但同一批标题提到，日本内阁会议通过的 2027 财年预算案总额超过 151 万亿日元，是高市早苗政府首次全面编制的预算案。</p><div class="blk"><span class="lbl">背景</span>“连续 15 年创新高”指的是在上一年度已创纪录的基础上，日本防卫预算再次增加；央视网该条目只是标题汇总，没有正文，也没有提供往年数额或比较基准。</div><div class="blk"><span class="lbl">影响</span>预算草案为无人机研发与量产安排 4000 亿日元（约合 25 亿美元），用于侦察、目标指示和攻击用途，相关无人机制造商和防务承包商将随之获得采购订单。</div>
+            <div class="tags">#Japan defense budget, #fiscal policy, #government budget, #defense spending, #national security</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBoMVNPbVA3RjNEcnR1ekpFVzdXTGoyMEV1MjQ2bElHQnJJcTBHU0dTTVNOdmJkaDVKYmVMTFR2bGQtb2o3cks0QW02dHZMLXlBZFQ1Q3hiYVBWb0VQaW8yQzViYlJZdmFiV3l3OUU4cjV1OUlsT29vYw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">绿地控股第二大股东上海地产增持 3500 万股</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">12 月 25 日，绿地控股第二大股东上海地产增持公司 3500 万股</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 12:18</div>
+            <p class="summary">12 月 25 日，绿地控股第二大股东上海地产增持公司 3500 万股；同日第一大股东格林兰累计增持 2500 万股，持股比例升至 26.06%。</p><div class="blk"><span class="lbl">背景</span>此前绿地控股股价跌破 1 元，第一大股东格林兰、第二大股东上海地产及第三大股东上海城投自 12 月 24 日起实施增持计划，公司同期推进部分债券展期。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261225A0IPTC00" target="_blank" rel="noopener">股东出资增持、债券同步展期 绿地控股密集出招“保壳”_腾讯新闻</a></li><li><a href="https://www.sohu.com/a/1119914713_115362" target="_blank" rel="noopener">绿地控股，保壳战打响！第一大股东增持后股价却大跌近7%，第二大股东...</a></li></ul></div>
+            <div class="tags">#绿地控股, #股东增持, #股份回购, #房地产, #退市风险</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeTN6OG9CZEdQbVd1SnhRMWNVVFhKYVZVbS0yYThfQUhEUzRMcHB3ZTRPSDRYV1EtYXcwcnpjTVZXTEJIT19zX0pfN3FqQmM5ODE2bHh4bnJrSDFOZ1JOZV82OHhpaVliVUxpaGxuMUhkb0xXc0VvUENFbXJqOXdzeEc3VkVSd2l1?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与科技</h2>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">Freenet 1.0 发布，Rust/WebAssembly 平台成形</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Freenet 达到 1.0 版本，条目将其描述为基于 Rust 与 WebAssembly 的去中心化平台</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · theanonymousone · 12月25日 18:01 · <a href="https://news.ycombinator.com/item?id=51052051">社区讨论</a></div>
+            <p class="summary">Freenet 达到 1.0 版本，条目将其描述为基于 Rust 与 WebAssembly 的去中心化平台。当前条目没有提供发布公告正文，因此 1.0 的具体新功能、支持平台、升级要求和兼容性范围均未说明。</p><div class="blk"><span class="lbl">背景</span>现行 Freenet 是 2023 年重启后的项目：Ian Clarke 决定将 Locutus 更名为 Freenet，并把原名下的旧网络分拆为 Hyphanet，以集中资源开发新架构。新版本用 Rust 从零重写为去中心化应用平台，其核心抽象是定义应用公共状态及副本合并规则的 WebAssembly 合约。</div><div class="blk"><span class="lbl">影响</span>对于想评估或采用 Freenet 1.0 的开发者，首先需要按新平台而非旧 Freenet/Hyphanet 来理解其模型；评论指出旧项目使用 Java，而现行 Freenet 是 Rust 重写，二者不能当作同一代码库或部署来对待。</div><div class="blk"><span class="lbl">社区讨论</span>有评论认为，若 Freenet 不能提供强匿名性，它相对现有互联网就没有实质独特价值，并强调匿名既可能承载有害内容也支撑言论自由；这是评论者的价值判断。另有开发者认可其 WebAssembly 路线，但指出各 Wasm 宿主采用不同 ABI，使工具链难以自动提供类型良好且有文档的接口。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://freenet.org/about/history/" target="_blank" rel="noopener">Freenet&#x27;s History</a></li><li><a href="https://freenet.org/pdf/freenet-whitepaper.pdf" target="_blank" rel="noopener">Freenet A Peer-to-Peer Platform for Real-Time Decentralized ...</a></li><li><a href="https://freenet.org/about/people/ian-clarke/" target="_blank" rel="noopener">Ian Clarke | Freenet</a></li></ul></div>
+            <div class="tags">#Freenet, #decentralized systems, #privacy, #WebAssembly, #Rust</div>
+            <div class="actions">
+              <a class="btn-link" href="https://freenet.org/about/news/freenet-1-0/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">《Grug Brained Developer》在 Hacker News 被重新分享</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">2022 年发表的《The Grug Brained Developer》在 Hacker News 被重新分享…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · tosh · 12月25日 13:35 · <a href="https://news.ycombinator.com/item?id=51049398">社区讨论</a></div>
+            <p class="summary">2022 年发表的《The Grug Brained Developer》在 Hacker News 被重新分享，获得 542 分和 180 条评论；讨论对象是软件开发者，核心话题是如何控制软件复杂度、偏好简单设计和渐进式修改。该条目是对既有文章的重新传播，而不是新的产品发布或实测结果。</p><div class="blk"><span class="lbl">背景</span>《The Grug Brained Developer》以自嘲的“grug brain developer”口吻整理软件开发经验，主张把复杂度保持在低水平、在系统成形前推迟抽象、偏好小改动，并重视调试友好性和集成测试。文章托管在 grugbrain.dev，是开发者社区反复引用和讨论的编程随笔。</div><div class="blk"><span class="lbl">社区讨论</span>评论者 vnorilo 提出不同看法，认为许多“意大利面条式”代码来自过多简单、渐进的小改动叠加，而非抽象过多，因此缺少抽象和架构才是问题。另有评论者 sean_the_geek 强调应替未来维护者着想，在毫秒级性能不关键时牺牲部分效率换取简洁；vanyle 则认为这是初级程序员入职时最该读的材料之一。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://grugbrain.dev/" target="_blank" rel="noopener">The Grug Brained Developer</a></li><li><a href="https://tldr.tech/story/33bad2fd-6b49-42c5-a1e8-f07d8cac7603" target="_blank" rel="noopener">The Grug Brained Developer - TLDR</a></li></ul></div>
+            <div class="tags">#software complexity, #software engineering, #programming philosophy, #simplicity, #developer culture</div>
+            <div class="actions">
+              <a class="btn-link" href="https://grugbrain.dev/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">任天堂 2.1 亿日元增持 PUX，持股将升至 70%</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">任天堂宣布已与 Morpho 签署股份转让协议…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月25日 10:22</div>
+            <p class="summary">任天堂宣布已与 Morpho 签署股份转让协议，计划于 2027 年 4 月 1 日以 2.1 亿日元收购后者持有的全部 374 股 PUX 股份。交易完成后，任天堂对 PUX 的持股比例将从 49.22%升至 70%，PUX 将成为合并报表子公司，松下控股保留 30%股份。</p><div class="blk"><span class="lbl">背景</span>PUX 是一家总部位于大阪的图像识别技术公司，长期负责任天堂游戏开发相关系统的开发与验证。</div><div class="blk"><span class="lbl">影响</span>交易完成后，任天堂将把 PUX 纳入合并报表，以强化软件研发能力与图像识别技术布局。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/" target="_blank" rel="noopener">Nintendo Buys Morpho&#x27;s PUX Stake, Taking 70% of the Firm That ...</a></li><li><a href="https://www.gamemeca.com/en/view.php?gid=1786357" target="_blank" rel="noopener">Nintendo acquires AI image recognition firm PUX as ...</a></li><li><a href="https://nintendopress.com/news/nintendo-to-acquire-majority-stake-in-pux-corporation-for-%C2%A5210-million/" target="_blank" rel="noopener">Nintendo to acquire 70% stake in PUX Corporation</a></li></ul></div>
+            <div class="tags">#Nintendo, #AI, #acquisitions, #PUX, #game development technology</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/223984" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
