@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-25 晚报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-25 晚报</h1>
+    </div>
+    <div class="sub">从 390 条内容中精选 18 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-25-pm.html" selected>2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 国际与要闻</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">联合国任命圭亚那外交官波拉德为代理秘书长</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">联合国任命圭亚那外交官凯瑟琳·波拉德（Catherine Pollard）为代理秘书长</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 07:44</div>
+            <p class="summary">联合国任命圭亚那外交官凯瑟琳·波拉德（Catherine Pollard）为代理秘书长。据多家中文媒体报道，这一任命以鼓掌方式通过，使她成为联合国成立 81 年来首位女性领导人。</p><div class="blk"><span class="lbl">背景</span>现任秘书长安东尼奥·古特雷斯即将卸任，联合国成员国正在遴选其继任者。</div><div class="blk"><span class="lbl">影响</span>「影响与安排」 据媒体报道，波拉德为看守/代理性质，任期自 2027 年 1 月 1 日起，共两个月，至 2 月 28 日结束，成员国在此期间继续遴选古特雷斯的继任者，她本人不具备出任正式秘书长的资格。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://time.com/article/2026/12/24/united-nations-appoints-first-female-leader-only-temporarily/" target="_blank" rel="noopener">‘We Have Made History’: The United Nations Finally Appoints ...</a></li><li><a href="https://newsroom.gy/2026/12/23/un-general-assembly-appoints-guyanas-catherine-pollard-as-caretaker-secretary-general/" target="_blank" rel="noopener">UN General Assembly appoints Guyana&#x27;s Catherine Pollard as ...</a></li><li><a href="https://www.un.org/en/desa-en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general" target="_blank" rel="noopener">UN General Assembly appoints Catherine Pollard as Caretaker ...</a></li></ul></div>
+            <div class="tags">#United Nations, #Secretary-General, #leadership change, #Guyana, #women in leadership</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5CWFY5bXFhcDdPNEpvYWJjVHF0YXJPb21Wa09FQW9KbnlzUTZGdjAzbFJ1TzlPQ1lWQmNkWXAtOU1LUlozeHduYXNDa2FpeW1rbEVYUkVFOVJtVnM5STA0QkRoLXVhQk9tZVRDeHBJal8?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">俄罗斯在圣诞停火前对乌克兰发动大规模空袭</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">俄罗斯在计划中的圣诞停火生效前对乌克兰发动大规模空袭，目标包括基辅及其他多座城市</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Al Jazeera · 12月25日 07:26</div>
+            <p class="summary">俄罗斯在计划中的圣诞停火生效前对乌克兰发动大规模空袭，目标包括基辅及其他多座城市；莫斯科同时表示自己在战争中占据优势。</p><div class="blk"><span class="lbl">背景</span>此前数日，俄军已向基辅和扎波罗热等城市发射弹道导弹，据报造成至少 14 人死亡，袭击发生在停火开始前数小时（tool-1-1）。这项临时圣诞停火在俄方发动战争以来最猛烈袭击之一后开始生效，并大体得到维持，但双方互相指责对方有违反停火的行为（tool-1-2、tool-1-3）。</div><div class="blk"><span class="lbl">影响</span>最新一轮空袭发生在停火前夕，使该停火安排能否持续面临不确定性，并波及乌克兰多地平民。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire" target="_blank" rel="noopener">Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ...</a></li><li><a href="https://www.cnn.com/2026/12/23/europe/russia-ukraine-attacks-christmas-ceasefire-intl" target="_blank" rel="noopener">Christmas ceasefire takes hold in Ukraine after deadly ... - CNN</a></li><li><a href="https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes" target="_blank" rel="noopener">Ukraine and Russia accuse each other of violating Christmas ...</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine war, #ceasefire, #air strikes, #international security, #Kyiv</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.aljazeera.com/news/2026/12/25/russia-launches-blitz-on-ukraine-before-ceasefire-insists-it-is-winning?traffic_source=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">乌克兰前线部队在节日停火期间保持战斗警戒</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">BBC 报道，在美方斡旋的节日临时停火期间，乌克兰苏梅附近的前线部队人员表示，只要俄军显露出准备发动攻击的迹象…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 06:12</div>
+            <p class="summary">BBC 报道，在美方斡旋的节日临时停火期间，乌克兰苏梅附近的前线部队人员表示，只要俄军显露出准备发动攻击的迹象，他们将毫不犹豫地采取行动。</p><div class="blk"><span class="lbl">背景</span>据俄方消息，俄国防部宣布 24 日至 26 日在特别军事行动全线实施临时停火；乌方与俄方均称首日境内未发生大规模空袭。泽连斯基与欧洲领导人呼吁延长停火期限，克里姆林宫则表示未讨论过此事；另有报道称泽连斯基提及俄方导弹袭击及基辅爆炸声、多地基础设施受损。</div><div class="blk"><span class="lbl">影响</span>停火仅限数日且没有延长共识，前线部队与当地居民只能在警戒与不安中度过节日。</div>
+            <div class="tags">#Ukraine, #Russia, #ceasefire, #US diplomacy, #frontline</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xZEdUTFVBUi1neG42Q21sWk9JTjROQVYtX1pnZmsydW5QQ0syNm1ZYlJhV3VZWG83c29USjl5akp3Z2w4NkdfTVA5aTJQSHl3VFBCbk02a3FmOFU4Wk5JQnp1NnV6TmfSAWxBVV95cUxOY2NHZFVCVUN1d1VfY09vSnpVN2ZZY0oyU3M5MGY3Ul84NjludERwc1hIWUMtMEQ3aEJ6QllrWUtERU1ocXZseE9FMExHcVl6RGlmMl9MRTRNXzZIeE5iRjRidHoxSEx0NG1xYXQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">中国外交部反对美方以武力威胁古巴</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">中国外交部表示，坚决反对在国际关系中以武力相威胁，并称将继续坚定支持古巴维护国家主权、反对外来干涉</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 07:58</div>
+            <p class="summary">中国外交部表示，坚决反对在国际关系中以武力相威胁，并称将继续坚定支持古巴维护国家主权、反对外来干涉。此前有报道称，美国总统特朗普将在未来几周内决定是否对古巴采取军事行动，巴西外交部也谴责了相关威胁。</p><div class="blk"><span class="lbl">背景</span>据媒体报道，中方此前已就美国新一轮对古巴制裁提出抗议，并警告美方不要对哈瓦那动武。中国外交部发言人郭嘉昆还呼吁美方停止以武力相威胁以及各类封锁和制裁。</div><div class="blk"><span class="lbl">影响</span>在美方施压升级之际，古巴关塔那摩在警报和物资短缺中加强备战。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.aljazeera.com/news/2026/12/22/china-warns-the-us-over-threats-to-cuba-what-can-it-do" target="_blank" rel="noopener">China warns the US over threats to Cuba. What can it do?</a></li><li><a href="https://www.freemalaysiatoday.com/category/world/2026/12/25/china-says-us-should-cease-threats-of-force-against-cuba" target="_blank" rel="noopener">China says US should ‘cease threats of force’ against Cuba</a></li><li><a href="https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action" target="_blank" rel="noopener">China urges US to &#x27;cease threats of force&#x27; against Cuba as ...</a></li></ul></div>
+            <div class="tags">#Cuba, #U.S. foreign policy, #military threat, #China diplomacy, #Latin America</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1xNDkyRDZnWnN1VTF6ZzFLYm1PeUxFcHkyYWxKM1dmenZZQVpzeG5ja3JGZ2RNY2ZOZWQ4Z08yN3FhdVE4YnRDOXVwdTM5U1JBdGJqWENYY1JPQnRQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与社会</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">多部门印发行动计划：2030 年县城黑臭水体基本消除</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">生态环境部联合住房城乡建设部、水利部、农业农村部等部门近日印发《县城黑臭水体治理攻坚行动计划》…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月25日 09:31</div>
+            <p class="summary">生态环境部联合住房城乡建设部、水利部、农业农村部等部门近日印发《县城黑臭水体治理攻坚行动计划》，提出到 2030 年实现县城黑臭水体基本消除。</p><div class="blk"><span class="lbl">背景</span>行动计划指导各地从“查、治、管”三个方面依法推进治理，并由国家发展改革委、财政部会签。官方表述称，加强县城黑臭水体治理关乎民生福祉。</div><div class="blk"><span class="lbl">影响</span>这一目标直接关系县城居民的生活环境和县域水环境质量的改善。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.thepaper.cn/newsDetail_forward_34786840" target="_blank" rel="noopener">生态环境部等部门联合印发《县城黑臭水体治理攻坚行动计划》_澎湃号·...</a></li><li><a href="https://mobile.bjd.com.cn/pages/article/detail?id=s6b2e3803e4b0e42f8f049a6e" target="_blank" rel="noopener">多部门联合印发行动计划 到2030年实现县城黑臭水体基本消除｜北京日报...</a></li></ul></div>
+            <div class="tags">#生态环境, #水污染治理, #县城建设, #公共政策, #民生</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNTGxqOUZhVVNrZG96aWt4ZWhNck9KRWo5T2M1M1BaRXIxZFgtR1lBZ29TM1JPYU5uZHFkMUZ3VWlqdy1OUER0NmpjbkJEdldBdVJ5UUV3aFk3a0ludl95aW5LVGtHUWVRbmk5OU5kSGMyNUJxSXlaaTNBd0FIVzlNa3F4a3g0dnMtOTV5M1ZublRUeGZBYTcyanlFWUNmdVFoV0pzZGlteEdzNVdKMHc?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">中国汽车业监管转向：新车拟须“两冬一夏”验证，价格与账期规则同步收紧</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">界面新闻回顾 2026 年中国汽车产业监管转向：年初工信部、国家发改委、市场监管总局召集 17 家重点车企座谈…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月25日 09:27</div>
+            <p class="summary">界面新闻回顾 2026 年中国汽车产业监管转向：年初工信部、国家发改委、市场监管总局召集 17 家重点车企座谈，要求抵制无序价格战、加强成本调查和价格监测；10 月 10 日四部门就新车验证征求意见，拟要求环境适应性验证不少于 1 年、按次序完成“两冬一夏”全工况试验、可靠性验证里程不低于 3 万公里。同时，全隐藏式电子门把手在申报新车上被禁用，动力电池安全国标升级。背景是市场收缩：1 至 11 月国内乘用车零售 1670 万辆，同比下降 22.4%，前 10 个月规模以上汽车制造业利润率降至 3.2%。</p><div class="blk"><span class="lbl">影响</span>若新规落地，车企研发与验证费用将前置，新车上市节奏放缓；电池企业则已面临更严门槛——7 月 1 日起实施的动力电池安全新国标首次将“不起火、不爆炸”列为强制要求。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.miit.gov.cn/xwfb/mtbd/wzbd/art/2026/art_0235344fc3904e31ae57b3ac2f6b312f.html" target="_blank" rel="noopener">明确汽车设计、可靠性验证试验管理 四部门划清汽车安全底线</a></li><li><a href="https://news.qq.com/rain/a/20261012A060FM00" target="_blank" rel="noopener">四部门划红线：「两冬一夏」和 3 万公里，是用时间给造车设下限</a></li><li><a href="https://news.qq.com/rain/a/20261012A08W2100" target="_blank" rel="noopener">汽车研发测试拟设准入硬要求：至少3万公里、“两冬一夏”，问题未解决不...</a></li><li><a href="https://news.qq.com/rain/a/20260706A07FLC00" target="_blank" rel="noopener">两大电动汽车新国标正式实施，电池“不起火不爆炸”成强制要求，对市场...</a></li><li><a href="https://news.qq.com/rain/a/20260708A0AQJ600" target="_blank" rel="noopener">史上最严电池新国标落地，哪些车企无惧质量体系实力大考？</a></li></ul></div>
+            <div class="tags">#汽车产业, #监管政策, #新能源汽车, #反内卷与价格战, #汽车安全标准</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4916998.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">分娩镇痛全面纳入医保</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">国家医保局 12 月 18 日发布“分娩镇痛全面纳入医保”动态，并公布 2026 年前三季度相关医保结算和基金支出情况</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月25日 04:07</div>
+            <p class="summary">国家医保局 12 月 18 日发布“分娩镇痛全面纳入医保”动态，并公布 2026 年前三季度相关医保结算和基金支出情况。文章围绕这一政策，梳理了分娩疼痛、椎管内镇痛技术及该技术在国内普及缓慢的原因。</p><div class="blk"><span class="lbl">背景</span>国家医保局数据显示，2026 年前三季度全国分娩镇痛项目医保结算达 163.10 万人次，医保基金支出 11.18 亿元；2026 年 8 月 1 日起青海将该项目纳入医保后，全国分娩镇痛医保布局完成。此前，国内自 2018 年起推进分娩镇痛试点，深圳于 2021 年率先将椎管内分娩镇痛费用纳入生育保险全额支付，各地随后逐步跟进。</div><div class="blk"><span class="lbl">影响</span>参保产妇在定点医疗机构接受分娩镇痛，可按当地政策规定报销，家庭生育医疗负担有望减轻。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.nhsa.gov.cn/art/2026/12/18/art_14_23691.html" target="_blank" rel="noopener">国家医疗保障局 医保动态 生育支持政策“上新”，分娩镇痛全面纳入医保</a></li><li><a href="https://www.news.cn/politics/20261219/15d8974ad7fb4fa6b8950fc6e946ca61/c.html" target="_blank" rel="noopener">2026年前三季度分娩镇痛医保基金支出超11亿元-新华网</a></li><li><a href="https://www.chinanews.com.cn/jk/2026/12-18/10750901.shtml" target="_blank" rel="noopener">国家医保局：2026年前三季度全国分娩镇痛项目医保结算达163.10万人次</a></li><li><a href="https://www.nhsa.gov.cn/art/2026/12/18/art_14_23691.html" target="_blank" rel="noopener">国家医疗保障局 医保动态 生育支持政策“上新”，分娩镇痛全面纳入医保</a></li></ul></div>
+            <div class="tags">#分娩镇痛, #医保, #生育健康, #公共政策, #医疗科普</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4916886.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">国家医保局落地创新药首发价格机制</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">国家医保局 12 月 21 日印发通知，建立创新药等新上市药品首发价格形成机制，自 2027 年 1 月 1 日起试行</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月25日 00:32</div>
+            <p class="summary">国家医保局 12 月 21 日印发通知，建立创新药等新上市药品首发价格形成机制，自 2027 年 1 月 1 日起试行。企业按满分 150 分的自评量表分档，新药需达到 90 分才能获得最大程度的定价自主权。</p><div class="blk"><span class="lbl">背景</span>该机制酝酿近三年，2024 年 2 月已有征求意见稿；正式版将覆盖范围从化学药品扩展至生物药品，并同步配套企业自评量表和挂网操作指引。</div><div class="blk"><span class="lbl">影响</span>按评分划分高水平创新药、改良新药、通用名药等档次并匹配差异化价格政策，高分新药可获 3 至 6 年价格稳定期及“一省办理、全国通行”，中低档产品的申报要求则趋严。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.cnpharm.com/c/2026-12-22/1113080.shtml" target="_blank" rel="noopener">新药首发价格形成机制出台 量化评估创新层次 整体提升挂网效率</a></li><li><a href="https://www.huxiu.com/article/4916794.html" target="_blank" rel="noopener">新药首发定价新规明年1月实施：满分150，企业怎么拿更高分？更高分能...</a></li><li><a href="https://www.nhsa.gov.cn/art/2026/12/21/art_105_23720.html" target="_blank" rel="noopener">国家医疗保障局 政策解读 《关于建立创新药等新上市药品首发价格形成...</a></li></ul></div>
+            <div class="tags">#医保政策, #创新药, #药品定价, #医药产业, #国家医保局</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4916802.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">日本 2027 年度预算案总额超 151 万亿日元，防卫费逾 13 万亿日元</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据共同网报道，日本 2027 年度预算案将防卫费提高至 13 万亿日元以上，预算总额超过 151 万亿日元，创历史新高</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 06:35</div>
+            <p class="summary">据共同网报道，日本 2027 年度预算案将防卫费提高至 13 万亿日元以上，预算总额超过 151 万亿日元，创历史新高。</p><div class="blk"><span class="lbl">背景</span>日本内阁于 12 月 25 日批准该预算案，总额为 151.66 万亿日元，约合 9400 亿美元；防卫省预算预计超过 13 万亿日元，其中包括驻日美军整编相关费用。</div>
+            <div class="tags">#Japan, #fiscal policy, #defense spending, #national budget, #government bonds</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBBM2NaaUxVeTgxcUxTdm1EZTZkZDlIZk1FRTVmRWdmSUZPWUJEVHVPeXBHWWZFNVhJVm5mN3BfRk96MW5tYTFXRjJISEpINml3TWdObEJNZw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">东京 12 月物价同比涨 3.1% 日本央行料继续加息</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据财联社报道，东京 12 月物价同比上涨 3.1%，服务业价格涨幅仍处高位，市场因此认为日本央行将继续沿加息轨道前行</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 00:09</div>
+            <p class="summary">据财联社报道，东京 12 月物价同比上涨 3.1%，服务业价格涨幅仍处高位，市场因此认为日本央行将继续沿加息轨道前行。报道同时提到，日本核心 CPI 已连续 63 个月上涨。</p><div class="blk"><span class="lbl">背景</span>此前一周，日本央行已将政策利率从 1.25%上调至 1.5%，为 31 年来最高水平，并表示仍有进一步加息空间，以防通胀超过 2%的目标。</div><div class="blk"><span class="lbl">影响</span>若日本央行继续加息，日本持有浮动利率房贷的家庭和借贷企业的利息负担将相应加重。</div>
+            <div class="tags">#Japan inflation, #Bank of Japan, #monetary policy, #Tokyo CPI, #services inflation</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE9GdHZmRUpZRXNRNFREbVJCc1haRFdUQWlmTUFZcExxRG9uVzhPb0xMN1hveGNfU3FQN0RJOXJBS05KV05YVUp6Uw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">好想来母公司及三名责任人拟被罚 530 万元，董事长、财务总监辞任</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">观察者网报道，好想来母公司及三名责任人拟被罚款 530 万元，同时公司董事长和财务总监辞任</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 07:23</div>
+            <p class="summary">观察者网报道，好想来母公司及三名责任人拟被罚款 530 万元，同时公司董事长和财务总监辞任。</p><div class="blk"><span class="lbl">背景</span>据公告，万辰集团于 12 月 24 日收到福建证监局下发的《行政处罚事先告知书》（拟处罚前的事先告知），涉嫌未按规定披露 1.3 亿元超额关联交易和 7000 万元额外收益。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.ifeng.com/c/8z92LrXJxTv" target="_blank" rel="noopener">好想来母公司及三名责任人拟被罚530万，董事长、财务总监辞任</a></li><li><a href="https://stock.10jqka.com.cn/20261224/c683249054.shtml" target="_blank" rel="noopener">“好想来”母公司被罚！1.3亿超额关联交易、7000万额外收益未披露</a></li></ul></div>
+            <div class="tags">#监管处罚, #公司治理, #高管辞任, #消费零售</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1UMHcteDhGeGJfa0RTSTlCRjlXQlh6b3Y4WVVCSHVFZjNtUjhOZkI3aDhvc0NTR0RrenluaG1ubmdBMVlRRi1EX2lwbTJSRWNRWU1hbWhhNUNBRkItbnFza3dCZUk?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">珂玛科技拟收购沈阳晶润 66.69%股权，25 日复牌</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">珂玛科技拟收购沈阳晶润半导体材料 66.69%股权，公司股票于 25 日复牌</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 02:23</div>
+            <p class="summary">珂玛科技拟收购沈阳晶润半导体材料 66.69%股权，公司股票于 25 日复牌。</p><div class="blk"><span class="lbl">背景</span>珂玛科技（301611）为 A 股上市公司，交易日此前处于停牌状态；标的沈阳晶润主营半导体设备用石英零部件，复牌后交易将继续进行。</div><div class="blk"><span class="lbl">影响</span>据交易预案，对价将以发行股份、可转换公司债券及支付现金方式支付，这意味着现有股东可能面临股本摊薄；复牌首日公司股价收跌 18.16%至 64.18 元，总市值 279.83 亿元。</div>
+            <div class="tags">#M&amp;A, #semiconductor equipment, #A-share company, #trading resumption, #corporate announcement</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9pSEd2LTRPOGxOdkxscE9nTFQ3Y1RPOW0wSllkQnllUy14QWtjUDBEMFlQSjQwbmU5c2c2Wl91V2oyZjJ3MlZJdVdjWHNBaURBRjViN3dGb0N3VUltT2tYQUx1MnYtVTFSUzB1Y1lNdw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与科技</h2>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">calif.io 披露从 TLS 漏洞出发的完整零点击 AirDrop 攻击链</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">calif.io 发布的一篇安全研究文章描述了一条完整的零点击 AirDrop 攻击链，起点是一个 TLS 漏洞…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · tech234a · 12月24日 21:42 · <a href="https://news.ycombinator.com/item?id=51043148">社区讨论</a></div>
+            <p class="summary">calif.io 发布的一篇安全研究文章描述了一条完整的零点击 AirDrop 攻击链，起点是一个 TLS 漏洞，因此可在用户不点击任何内容的情况下触发。该文在 Hacker News 上引发了围绕 iOS 漏洞、PDF 漏洞利用和补丁处理方式的实质讨论。现有材料未提供文章正文，因此具体触发条件、受影响版本和修复状态仍需以原文为准。</p><div class="blk"><span class="lbl">背景</span>据 calif.io 研究页面介绍，该页面除这条从 TLS 漏洞出发的完整零点击 AirDrop 链外，还描述了另一种利用被盗设备凭证的攻击。据 TheCyberSecGuru 报道，Calif 研究员 Stefan Esser 在 12 月 24 日公布的这条链路，起点是 Apple 已经修复的漏洞 CVE-2026-114015；该修复随 iOS 27.3.1 作为常规的证书校验问题发布，而一般人可能只把它理解成“网络上的攻击者也许能窃听”一类的问题。</div><div class="blk"><span class="lbl">影响</span>据 The Hacker News 报道，Calif 利用这一现已修复的 iOS 证书缺陷，使设为“仅限联系人”的 iPhone 无需点击就通过 AirDrop 打开一份 PDF，这意味着该接收设置本身挡不住此类文件送达；startuphub.ai 则称该链是在 iOS 27.3 上构建的。CyberPress 报道指出，要真正控制设备还需再串联针对 PDF 查看器、其沙箱和内核的三个额外漏洞，研究者并未公开这些漏洞，因此整条链的实际危害上限取决于这三项未披露的细节。</div><div class="blk"><span class="lbl">社区讨论</span>评论者 xyzmrm 称，27.3.1 的补丁只是把 i == 0 的情况变为致命错误，对 i &gt; 0 的畸形证书仍会静默跳过；这是其个人观察，未经独立核实。cromka 则质疑为何 iOS 的 PDF 查看器反复成为这类漏洞的入口，并追问为何没有对它加沙箱；londons_explore 谈的是假设情形，即若被用于蠕虫式传播，感染可能扩散得多快。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">AirDrop Me If You Can - calif.io</a></li><li><a href="https://calif.io/research" target="_blank" rel="noopener">Calif Research and Art</a></li><li><a href="https://thecybersecguru.com/news/airdrop-zero-click-exploit-cve-2026-114015/" target="_blank" rel="noopener">AirDrop Zero-Click Exploit: CVE-2026-114015 Explained | The ...</a></li><li><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">iOS Certificate Flaw Could Let Nearby Attackers Force iPhones ...</a></li><li><a href="https://www.startuphub.ai/ai-news/artificial-intelligence/2026/calif-builds-a-0-click-airdrop-chain-on-ios-27-3" target="_blank" rel="noopener">Calif builds a 0-click AirDrop chain on iOS 27.3 - startuphub.ai</a></li><li><a href="https://cyberpress.org/apple-airdrop-vulnerability/" target="_blank" rel="noopener">Apple AirDrop Vulnerability Forces iPhones to Open Malicious ...</a></li></ul></div>
+            <div class="tags">#security, #iOS, #AirDrop, #TLS, #exploit-chain</div>
+            <div class="actions">
+              <a class="btn-link" href="https://calif.io/research/airdrop" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">ZeroTier 披露安全事件：托管控制器密钥可能被访问</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">ZeroTier 在状态页面披露一起安全事件：调查认定威胁行为者可能已访问 ZeroTier 托管的控制器密钥…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · deepspace · 12月25日 02:49 · <a href="https://news.ycombinator.com/item?id=51045551">社区讨论</a></div>
+            <p class="summary">ZeroTier 在状态页面披露一起安全事件：调查认定威胁行为者可能已访问 ZeroTier 托管的控制器密钥，借助这些密钥的高级对手能够修改用户的网络配置，包括向用户的 ZeroTier 网络中添加未授权设备。ZeroTier 表示目前没有证据表明此类篡改已经发生，具体细节仍以公司后续说明为准。事件涉及的是 ZeroTier 托管的控制器，自托管控制器的用户不受同一路径影响。</p><div class="blk"><span class="lbl">背景</span>在 ZeroTier 架构中，网络控制器负责判定哪些设备属于某个网络以及相应的配置，托管控制器密钥因此成为授权加入设备的凭据。据外部报道，ZeroTier 在披露该事件时建议用户重建其网络，这也成为评论者讨论自托管控制器的直接起因。</div><div class="blk"><span class="lbl">影响</span>依赖 ZeroTier 托管控制器的管理员需要假定可能存在未授权设备加入的情况，并据此核查成员列表或重建网络。相比之下，Tailscale 的 Tailnet Lock 机制要求由网络内受信任节点签署新节点，官方文档称即便 Tailscale 基础设施被入侵，攻击者也无法让节点收发流量；ZeroTier 托管控制器用户缺少同等的独立审批环节。</div><div class="blk"><span class="lbl">社区讨论</span>有评论者认为这是其长期使用 ZeroTier 以来首次重大安全事件，同时推荐自托管 ZeroTier 网络控制器（如 ztnet），理由是控制器与用于会合的系统分离，客户端无需自定义配置；另一位评论者则指出 ZeroTier 缺少类似 Tailscale Tailnet Lock 的、需由网络中已有设备批准新设备的机制。这些属于用户个人经验与观点。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://tailscale.com/docs/features/tailnet-lock" target="_blank" rel="noopener">Tailnet Lock - Tailscale Docs</a></li></ul></div>
+            <div class="tags">#cybersecurity, #networking, #ZeroTier, #incident-response, #self-hosting</div>
+            <div class="actions">
+              <a class="btn-link" href="https://status.zerotier.com/posts/details/PEAUZTB" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">Ruby 4.1 新特性综述引发社区讨论</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">一篇题为《What&#x27;s New in Ruby 4.1》的文章于 2026 年 12 月 25 日发布…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · nithinbekal · 12月25日 02:58 · <a href="https://news.ycombinator.com/item?id=51045612">社区讨论</a></div>
+            <p class="summary">一篇题为《What&amp;#x27;s New in Ruby 4.1》的文章于 2026 年 12 月 25 日发布，旨在概述 Ruby 4.1 的变化；分析摘要称这是一份增量式版本概览，而非重大突破。所提供的材料中没有文章正文，因此无法核实具体新增特性、性能数据、兼容性条件或发布状态。文章在 Hacker News 引发的讨论主要围绕 Ruby 的性能、生态系统实验以及 AI 辅助开发下的语言方向，而不是逐项讨论版本变更。</p><div class="blk"><span class="lbl">背景</span>Ruby 的版本更新通常由社区文章或官方发布说明向开发者介绍语言、运行时和工具链的变化，“What&amp;#x27;s New”类文章的作用是帮助开发者判断是否需要升级。要评估 Ruby 4.1 的具体影响，仍需查看文章正文或官方发布说明中的变更清单和适用条件。</div><div class="blk"><span class="lbl">影响</span>在缺少正文的情况下，计划升级的 Ruby 开发者无法从现有材料确认 Ruby 4.1 的具体变更、兼容性条件或迁移成本，应查阅原文和官方发布说明后再作判断。</div><div class="blk"><span class="lbl">社区讨论</span>评论区围绕 Ruby 在 AI 辅助开发时代的方向展开争论：有评论者认为 Ruby 正在失去以人为中心、尽量减少干扰的身份，也有人认为语言需要更大幅度的革新，并提到 Spinel、ZRuby 和 Emery 等编译或实验项目。另有评论者推测，若 Rails 能运行在 Ractor 下，LLM 或可分析并重写 gem 调用为 Ractor 兼容代码，但该说法只是个人设想。</div>
+            <div class="tags">#Ruby, #programming languages, #open source, #software releases, #developer tools</div>
+            <div class="actions">
+              <a class="btn-link" href="https://nithinbekal.com/posts/ruby-4-1/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">《神鬼寓言》可与任意 NPC 结婚，出轨离婚或损失一半金币</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Playground Games 在 Game Informer 采访中透露，新作《神鬼寓言》允许玩家与所有 NPC 结婚…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月25日 05:51</div>
+            <p class="summary">Playground Games 在 Game Informer 采访中透露，新作《神鬼寓言》允许玩家与所有 NPC 结婚，但一旦伴侣发现玩家不忠，就会提出离婚并拿走玩家一半金币；若旁人察觉玩家同时维持两段婚姻，还可能借机敲诈，灵感来自《神鬼寓言 2》的任务《Blackmail!》。游戏将于 2 月 23 日发售，内含超过 1000 名由团队逐一设计的 NPC，各有性格、住处与作息。</p><div class="blk"><span class="lbl">背景</span>本作由 Playground Games 开发、Xbox Game Studios 发行，是《神鬼寓言》系列第四部正传；多家外部媒体报道的发售日为 2027 年 2 月 23 日。</div><div class="blk"><span class="lbl">影响</span>开发团队称同时交往的人数不受限制，但让所有人都愿意结婚并不容易——NPC 会因主角的名声产生不同态度；由于耗时过长，工作室测试团队至今未能与全部 NPC 结婚，这一挑战被留给玩家。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/Fable_%282027_video_game%29" target="_blank" rel="noopener">Fable (2027 video game) - Wikipedia</a></li><li><a href="https://fandomwire.com/fable-marriage-system-gta-6-rival-2027/" target="_blank" rel="noopener">Fable’s Revolutionary Marriage System Makes It an Official ...</a></li></ul></div>
+            <div class="tags">#Fable, #Playground Games, #RPG, #Game mechanics, #NPC systems</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/223995" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">白金工作室暂停 Project G.G.开发，并重组开发线</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">白金工作室在圆桌采访中确认，Project G.G.的开发已正式暂停，但该项目未来仍有可能重启</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月25日 01:00</div>
+            <p class="summary">白金工作室在圆桌采访中确认，Project G.G.的开发已正式暂停，但该项目未来仍有可能重启；副总裁山根隆雄表示，目前没有推进计划。社长稻叶敦志称，该作此前仍按过时流程开发，大型项目叠加多项新挑战后暴露出基础脆弱性，公司因此决定从根本上重新思考游戏制作方式，并重组开发线。</p><div class="blk"><span class="lbl">背景</span>Project G.G.于 2020 年 2 月首次公布，被定位为与《红侠乔伊》《神奇 101》主题相似的全新 IP，但在项目公布约一年后就没有新的消息。</div><div class="blk"><span class="lbl">影响</span>山根隆雄透露，同期出现了另一个公司更想优先推进的项目，但暂不能披露细节；该作尚未被宣布彻底取消，但玩家短期内不宜期待新进展。</div>
+            <div class="tags">#PlatinumGames, #Project G.G., #game development, #studio restructuring, #industry news</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/223953" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">《牧场物语 来吧！风之繁华集市》全球出货量突破 100 万套</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Marvelous 宣布，《牧场物语 来吧</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月25日 00:30</div>
+            <p class="summary">Marvelous 宣布，《牧场物语 来吧！风之繁华集市》全球累计出货量正式突破 100 万套。本作改编自 2008 年的《牧场物语 欢迎来到风之集市》，在画面、角色和整体体验上全面升级。</p><div class="blk"><span class="lbl">背景</span>《牧场物语》是 Marvelous 旗下历史悠久的生活模拟系列，而本作的原作在该系列中相对冷门，官方统计的 100 万套包含 Switch 平台的累计出货量（tool-2-3、tool-2-1）。</div><div class="blk"><span class="lbl">影响</span>一款冷门旧作的重制版实现百万销量，也间接证明“把收获带到集市售卖”的核心玩法仍受玩家认可。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://game8.co/articles/latest/story-of-seasons-grand-bazaar-hits-1-million-sales-despite-originals-obscurity" target="_blank" rel="noopener">Story of Seasons: Grand Bazaar Hits 1 Million Sales Despite ...</a></li><li><a href="https://www.nintendolife.com/news/2026/12/story-of-seasons-grand-bazaar-sales-surpass-1-million" target="_blank" rel="noopener">Story Of Seasons: Grand Bazaar Sales Surpass 1 Million</a></li></ul></div>
+            <div class="tags">#sales milestone, #Story of Seasons, #Marvelous, #life simulation, #remake</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/223958" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
