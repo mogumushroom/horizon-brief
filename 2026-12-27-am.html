@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-27 早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-27 早报</h1>
+    </div>
+    <div class="sub">从 172 条内容中精选 18 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-27-am.html" selected>2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 国际与要闻</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">圣诞停火结束后俄军袭击基辅等地 至少 11 人受伤</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据 RFI 报道，圣诞停火结束后，俄罗斯对基辅、文尼察等地发动导弹和无人机袭击，已知至少 11 人受伤</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月26日 11:38</div>
+            <p class="summary">据 RFI 报道，圣诞停火结束后，俄罗斯对基辅、文尼察等地发动导弹和无人机袭击，已知至少 11 人受伤。各媒体报道的伤亡数字并不一致，死亡人数尚未确认。</p><div class="blk"><span class="lbl">背景</span>这是乌克兰和俄罗斯经美方斡旋达成的三项 48 小时停火中的第一项，自 12 月 23 日起生效（tool-1-1）。普京此前同意在新年及东正教圣诞节期间停火，莫斯科随后予以确认（tool-1-2、tool-1-3）。</div><div class="blk"><span class="lbl">影响</span>基辅一栋居民楼在弹道导弹袭击中受损（tool-3-1）。乌克兰方面称，俄方在 48 小时停火期间违反停火超过 7,380 次，造成 1 名平民死亡（tool-3-2）；此次停火被视为停滞的和平谈判中一个初步进展迹象（tool-3-3）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/2026%E2%80%932027_Christmas/New_Year_Russo-Ukrainian_ceasefires" target="_blank" rel="noopener">2026–2027 Christmas/New Year Russo-Ukrainian ceasefires</a></li><li><a href="https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call" target="_blank" rel="noopener">Ukraine war briefing: Putin agrees to holiday ceasefire and ...</a></li><li><a href="https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/" target="_blank" rel="noopener">Russia&#x27;s Putin agrees to a holiday ceasefire in Ukraine</a></li><li><a href="https://www.politico.com/news/2026/12/26/russia-targets-kyiv-after-christmas-truce-ends" target="_blank" rel="noopener">Russia targets Kyiv after Christmas truce ends - POLITICO</a></li><li><a href="https://www.euronews.com/2026/12/26/russian-missiles-target-kyiv-after-christmas-truce-ends" target="_blank" rel="noopener">Russian missiles target Kyiv after Christmas truce ends</a></li><li><a href="https://www.telegraph.co.uk/world-news/2026/12/26/russia-attack-ukraine-kyiv-after-christmas-ceasefire-ends/" target="_blank" rel="noopener">Russia bombards Ukraine an hour after Christmas ceasefire ends</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine war, #missile strikes, #ceasefire, #Kyiv, #civilian casualties</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMitANBVV95cUxQWGRjTWgwQk1aWkp4SDh4X242ZUU5cUotV1JtY2N3ald0NkF1SzZ2WEhFejRXYmhBUEZBd1NoeDNrX2xvb093UlpYOERraWdfMHZaSWRUN29zeTZHamFnRUhkbUJ4UFNNZ2xiMXBlVE9kRWdSdnhFWEZKVkk4MUJVaklXcEQ2WTM4aDMzUWFhNkNsaFVwM1pkMHViZWZuby1jUEZoTHFDMVRjNThGTGhfellwSzBVVXM1aGMxMXdzbWlGSThvS2E0UDR0YUZ0TktfRmFaMUtmVjUzeG5JLWNnY3R2d2stR0N5UFdTalhUZWhwMHh1VURPQVg5bEFoUE5OM1Y3WXdWZmFXc2xyeTZvQlNVRF9iaTJtU2NjS0R4OGJmQmZkcFpLd0l4UkQtRG9JQ2xZZlBPbUhsYVVCYUZWVEFkVXBYVXEtX242d2RFMHg0eWF3MmpyNVZmSTA2V2ZPTnNmazgtd3doTEZFVjRIekRub1pWaHpGdnV0aXFQeDB2UlFrVFVOcEJWZEhZalZzcmlQRXFseWVJbXVaNzZUNUxDbi1PVGJtd1lIWFpBQUNQcXY1?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">以色列称在黎巴嫩打击真主党总参谋长</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">以色列表示已在黎巴嫩对真主党总参谋长实施了打击</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Al Jazeera · 12月26日 21:37</div>
+            <p class="summary">以色列表示已在黎巴嫩对真主党总参谋长实施了打击。以方未说明打击结果或人员伤亡情况。</p><div class="blk"><span class="lbl">背景</span>以色列军方称，此次空袭的目标是比拉勒·阿布·伊萨（Bilal Abu Issa），并称其可能已被击毙；真主党暂未回应。一名以色列官员称，美方事先获得了通知。</div><div class="blk"><span class="lbl">影响</span>报道称，这是自 6 月停火以来以色列首次在贝鲁特附近发动空袭，被视为对停火安排的一次严重冲击。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.nytimes.com/2026/12/26/world/middleeast/israel-hezbollah-lebanon.html" target="_blank" rel="noopener">Israel Targets Senior Hezbollah Leader in Lebanon - The New ...</a></li><li><a href="https://www.timesofisrael.com/idf-strikes-hezbollahs-latest-military-chief-in-lebanon-believes-he-was-likely-killed/" target="_blank" rel="noopener">IDF strikes Hezbollah’s latest military chief in Lebanon ...</a></li><li><a href="https://www.jpost.com/israel-news/defense-news/article-919420" target="_blank" rel="noopener">IDF strikes Hezbollah chief of staff near Beirut, fate ...</a></li><li><a href="https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire" target="_blank" rel="noopener">Israel hits ‘military target’ near Beirut in worst breach of ...</a></li></ul></div>
+            <div class="tags">#Israel-Hezbollah, #Lebanon, #Middle East conflict, #targeted strike, #security escalation</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.aljazeera.com/video/newsfeed/2026/12/26/israel-says-it-targeted-hezbollahs-chief-of-staff-in-lebanon?traffic_source=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">乌克兰指俄用朝鲜导弹袭击基辅电厂</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">乌克兰指控俄罗斯使用朝鲜制造的导弹袭击基辅一座发电厂</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Al Jazeera · 12月26日 18:44</div>
+            <p class="summary">乌克兰指控俄罗斯使用朝鲜制造的导弹袭击基辅一座发电厂。乌克兰总统泽连斯基同时警告，莫斯科正在囤积导弹，计划在年底前发动新一轮“大规模”打击。</p><div class="blk"><span class="lbl">背景</span>此前，圣诞节期间的短暂停火已经结束。据媒体报道，12 月 26 日的袭击使用了 11 枚弹道导弹和数十架无人机，导致基辅约 3000 套公寓失去供暖，这些报道还提到，泽连斯基指这些导弹由朝鲜制造。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.dailymail.com/news/article-16395309/Volodymyr-Zelensky-Russia-ballistics-North-Korea-Vladimir-Putin-missiles-new-massive-attack.html" target="_blank" rel="noopener">Volodymyr Zelensky accuses Russia of using ballistics from ...</a></li></ul></div>
+            <div class="tags">#Ukraine, #Russia, #North Korea, #Missile strikes, #Energy infrastructure</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant?traffic_source=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">伊朗称一艘油轮在霍尔木兹海峡触雷起火</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">伊朗海军称，一艘油轮在霍尔木兹海峡撞上水雷后起火</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Al Jazeera · 12月26日 16:55</div>
+            <p class="summary">伊朗海军称，一艘油轮在霍尔木兹海峡撞上水雷后起火。目前该说法未获独立证实，伊方也未公布船只名称、船籍、船员情况或伤亡信息。</p><div class="blk"><span class="lbl">背景</span>霍尔木兹海峡是全球最重要的海上咽喉要道之一，承担约四分之一的全球海运石油贸易，以及大量液化天然气和化肥运输，该地区此前的军事升级已对航运造成干扰。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://unctad.org/system/files/official-document/osgttinf2026d1_en.pdf" target="_blank" rel="noopener">Strait of Hormuz Disruptions - UNCTAD</a></li><li><a href="https://unctad.org/publication/strait-hormuz-disruptions-implications-global-trade-and-development" target="_blank" rel="noopener">Strait of Hormuz disruptions: Implications for global trade ...</a></li></ul></div>
+            <div class="tags">#Strait of Hormuz, #Iran, #maritime security, #oil shipping, #energy supply</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与社会</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">子弹库帛书三卷全部回归 流失海外八十年终合璧</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据 12 月 26 日发布会消息，从海外回归的子弹库战国帛书第一、二、三卷均已入藏湖南省博物馆</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月26日 22:29</div>
+            <p class="summary">据 12 月 26 日发布会消息，从海外回归的子弹库战国帛书第一、二、三卷均已入藏湖南省博物馆。湖南省博物馆馆长段晓明表示，第一卷回归标志着帛书保护研究进入三卷统筹、整体推进的新阶段。</p><div class="blk"><span class="lbl">背景</span>子弹库战国帛书 1942 年出土于湖南长沙子弹库楚墓，分《四时令》《五行令》《攻守占》三卷，是迄今发现的中国最早帛书。2025 年 10 月 13 日，第二、三卷《五行令》与《攻守占》划拨入藏湖南省博物馆，当时已流失海外 79 年。</div><div class="blk"><span class="lbl">影响</span>2026 年 11 月，国家文物局在中国驻纽约总领馆接收美国亚瑟·M·赛克勒基金会无偿赠与的第一卷，流失美国约八十载的三卷至此全部回归，研究者与公众可对这份“国之瑰宝”作整体观览与研究。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="http://www.ncha.gov.cn/art/2026/12/25/art_722_206617.html" target="_blank" rel="noopener">子弹库战国帛书（第一卷）回归祖国新闻发布会在京召开</a></li><li><a href="https://news.bjd.com.cn/2026/12/26/12082216.shtml" target="_blank" rel="noopener">国家文物局宣布：子弹库战国帛书（第一卷）回归祖国</a></li><li><a href="https://news.cctv.com/2026/12/26/ARTI1WLv8FEjJvofdEiE9cPE261226.shtml" target="_blank" rel="noopener">流失海外80载 “国之瑰宝”子弹库帛书第一卷回归祖国_新闻频道_央视网 (...</a></li></ul></div>
+            <div class="tags">#文物回归, #子弹库帛书, #文化遗产, #文物追索, #考古发现</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sUkJXRTc2VDZ2Y2ZhSzdXZFBIM01OdTltekxjbXU0TXUzRHhENHR2YkQ2SmRsa0ZFZ0tiblZzWXRRd0I3SElNWm4zcV9qaTRSZGRtWTlBUGpldw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">国家数据局：我国日均词元调用量超 1200 万亿，半年增长一倍多</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">国家数据局披露，截至 2026 年 11 月底，我国日均词元（Token）调用量已超过 1200 万亿…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月26日 19:09</div>
+            <p class="summary">国家数据局披露，截至 2026 年 11 月底，我国日均词元（Token）调用量已超过 1200 万亿，较今年 6 月的 500 万亿在近半年内增长一倍多。该局同时表示将研究出台相关政策促进词元生产供给，并部署 2027 年深化全国一体化数据市场建设、深入实施城市数字更新行动。</p><div class="blk"><span class="lbl">背景</span>据新华社从国家数据局获悉，这一数字从 2024 年初的 1000 亿起步，到 2026 年 6 月升至 500 万亿，近半年又翻了一倍多；上述信息出自日前在北京举行的 2027 年全国数据工作会议。</div><div class="blk"><span class="lbl">影响</span>词元调用规模的持续放大直接对应推理算力需求，AI 模型服务商及算力、数据中心等相关产业链将最先受到影响；国家数据局此前也指出，今年以来智能体等应用的爆发带动了词元消耗量显著增长。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261226A0CG7P00" target="_blank" rel="noopener">我国日均词元调用量超 1200 万亿，近半年时间增长一倍多</a></li><li><a href="https://www.xinhuanet.com/politics/20261226/757871f1949b402e9e4d46aff1f66fbf/c.html" target="_blank" rel="noopener">我国日均词元调用量超1200万亿 - 新华网</a></li><li><a href="https://www.thepaper.cn/newsDetail_forward_34793197" target="_blank" rel="noopener">国家数据局：我国日均词元（Token）调用量超1200万亿，半年增长1倍多_...</a></li><li><a href="https://www.nda.gov.cn/sjj/swdt/mtsy/0404/20260404154023260604626_pc.html" target="_blank" rel="noopener">140万亿日均词元调用量意味着什么？-国家数据局</a></li></ul></div>
+            <div class="tags">#人工智能, #国家数据局, #词元调用量, #数字经济, #数据要素市场</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9XamdQY2ZfM3A1WEpKNHhXbGpnTzRpN3F0SUU1SHBYUWtnRnUtd2hoSjl1aDJTZTZuZFNkcjVKbjB6TU1wOFMtTEl0X1lEUWdES2pEdXFhLXhPcGhRcml2ODhJTjlJamJFUWlhcGJMdE9wVFBmUnhGUg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">陪诊需求大但订单少：持证陪诊师难接单</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">中新网调查显示，全国 60 岁及以上人口已达 3.2338 亿，占总人口的 23%，陪诊正成为填补家庭照护缺口的选择</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网社会 · 12月26日 22:07</div>
+            <p class="summary">中新网调查显示，全国 60 岁及以上人口已达 3.2338 亿，占总人口的 23%，陪诊正成为填补家庭照护缺口的选择。但与此同时，持证陪诊师却普遍等不到稳定订单，行业呈现“需求大、订单少”的矛盾。</p><div class="blk"><span class="lbl">影响</span>「行业背景」 中国社会福利与养老服务协会 2025 年发布的《陪诊服务发展研究报告(2025)》显示，88.54%的社区老年人存在家人无法陪同就医的情况，全国陪诊师需求缺口约 83 万。另有行业报道指出，2025 年全国陪诊服务人次超过 740 万，专业人才缺口在 83 万至 220 万之间。
+「直接影响」 行动不便的老人及其分身乏术的子女是陪诊的主要需求方，而持证陪诊师则面临订单不足的现实。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://baike.baidu.com/item/%E9%99%AA%E8%AF%8A%E6%9C%8D%E5%8A%A1%E5%8F%91%E5%B1%95%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A%282025%29/65713710" target="_blank" rel="noopener">陪诊服务发展研究报告 (2025) - 百度百科</a></li><li><a href="https://caijing.chinadaily.com.cn/a/202608/18/WS6a83cb3ca3105d3d7a27b730.html" target="_blank" rel="noopener">陪诊行业迈入国标时代：规范化提速下的市场分化与人才变局</a></li></ul></div>
+            <div class="tags">#人口老龄化, #陪诊行业, #老年人就医, #社会民生</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/sh/2026/12-27/10755430.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">京冀首条跨省地铁开通 燕郊至北京副中心约 11 分钟</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">12 月 26 日首班车起，京冀首条跨省域城市轨道交通线路——北京地铁 22 号线（红庙—平谷）开通试运营</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网社会 · 12月26日 11:31</div>
+            <p class="summary">12 月 26 日首班车起，京冀首条跨省域城市轨道交通线路——北京地铁 22 号线（红庙—平谷）开通试运营。河北燕郊至北京城市副中心约 11 分钟，至朝阳 CBD 核心区红庙站约 37 分钟。</p><div class="blk"><span class="lbl">背景</span>22 号线又称平谷线，是京津冀协同发展在轨道交通领域的首条示范线。线路全长约 78 公里，设 20 座车站，串联北京 CBD 核心区、城市副中心、河北燕郊及平谷新城。</div><div class="blk"><span class="lbl">影响</span>燕郊与通州仅一河之隔，不少在北京的上班族居住于此；此前进京主要依靠跨省公交，单程耗时可超过 2 小时，地铁开通将直接改善跨省通勤条件。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://baike.baidu.com/item/%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF/15718900" target="_blank" rel="noopener">北京地铁22号线_百度百科</a></li><li><a href="https://news.cctv.cn/2026/12/26/ARTIefklhnFbOnW7ViSuqskV261226.shtml" target="_blank" rel="noopener">京冀首条跨省域地铁正式通车_新闻频道_央视网 (cctv.com)</a></li><li><a href="https://m.jiemian.com/article/8333779.html" target="_blank" rel="noopener">北京地铁22号线全线获批，燕郊将可地铁进京 | 界面新闻</a></li></ul></div>
+            <div class="tags">#京津冀协同发展, #北京地铁22号线, #跨省轨道交通, #通勤, #区域交通</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/sh/2026/12-26/10755341.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">国家数据局：我国日均词元调用量超 1200 万亿，近半年增长一倍多</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">国家数据局 12 月 26 日表示，截至今年 11 月底，我国日均词元（Token…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月26日 19:09</div>
+            <p class="summary">国家数据局 12 月 26 日表示，截至今年 11 月底，我国日均词元（Token，AI 模型处理文本的基本计量单位）调用量已超过 1200 万亿，近半年增长一倍多。</p><div class="blk"><span class="lbl">背景</span>据国家数据局，这一数字 2024 年初为 1000 亿，今年 6 月增至 500 万亿；相关数据在 2027 年全国数据工作会议期间披露，会上还提出将研究出台促进词元生产供给的相关政策。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.thepaper.cn/newsDetail_forward_34793183" target="_blank" rel="noopener">国家数据局：我国日均词元（Token）调用量超1200万亿，半年增长1倍多_...</a></li></ul></div>
+            <div class="tags">#AI算力, #数据要素, #产业政策, #数字经济, #中国科技</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9XamdQY2ZfM3A1WEpKNHhXbGpnTzRpN3F0SUU1SHBYUWtnRnUtd2hoSjl1aDJTZTZuZFNkcjVKbjB6TU1wOFMtTEl0X1lEUWdES2pEdXFhLXhPcGhRcml2ODhJTjlJamJFUWlhcGJMdE9wVFBmUnhGUg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">工信部 2027 任务：调控光伏锂电池产能，多次提及“人工智能+”</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">据 21 财经报道，工业和信息化部在部署 2027 年重点任务时提出，要综合整治“无序非理性竞争”…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月26日 12:53</div>
+            <p class="summary">据 21 财经报道，工业和信息化部在部署 2027 年重点任务时提出，要综合整治“无序非理性竞争”，并做好光伏、锂电池等行业的产能调控；任务清单还多次提及“人工智能+”，并提出建设零碳工厂。报道未披露产能调控的具体措施或数量目标。</p><div class="blk"><span class="lbl">背景</span>这些部署出自 12 月 25 日至 26 日在北京召开的全国工业和信息化工作会议，该会议在总结 2026 年工作的同时明确 2027 年的重点任务。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261226A0BWI100" target="_blank" rel="noopener">工信部部署2027年重点任务 整治光伏锂电池无序竞争_腾讯新闻</a></li><li><a href="https://www.sohu.com/a/1120103752_122014422" target="_blank" rel="noopener">工信部：2027年综合整治无序非理性竞争 做好光伏、锂电池等的产能调控</a></li><li><a href="https://finance.sina.com.cn/tech/digi/2026-12-26/doc-inkfmyis0370066.shtml" target="_blank" rel="noopener">工信部：综合整治无序非理性竞争，做好光伏、锂电池等的产能调控_新浪...</a></li></ul></div>
+            <div class="tags">#China industrial policy, #solar manufacturing, #lithium batteries, #AI, #overcapacity</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNWk16Z1AxbnZZS2hTSDhmZUF5Y3pweURJX29OT3JTSEpGV3dGelEwY2N3V2d4cjNPQy1RU2lEUzZ0MGV1SEw3RnVRN3JYdUV6cnFoRnBJRVZXaTFKTjhjS0VQc2pxT1dWajJWTExKVE11TmhJOFh6dXVrU2NGR1ZxaWtPSF9GeUVBTXMzcQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">茅台将 2027 年非标产品代售佣金最高档提至 8%</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">据搜狐网、凤凰网财经等多家中国媒体报道，贵州茅台将 2027 年非标产品的代售佣金最高档提高至 8%…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月26日 11:51</div>
+            <p class="summary">据搜狐网、凤凰网财经等多家中国媒体报道，贵州茅台将 2027 年非标产品的代售佣金最高档提高至 8%，并把经销商的赚钱方式从赚取买进卖出的差价改为按销量收取服务费。</p><div class="blk"><span class="lbl">背景</span>非标产品指飞天茅台之外的产品，如生肖酒、年份酒等。据虎嗅网报道，在代售模式下，经销商不再赚取进销差价，而转为按约 5%收取服务费，佣金高低与实际销售情况挂钩。</div>
+            <div class="tags">#Kweichow Moutai, #China liquor sector, #distribution channel reform, #dealer commissions, #corporate policy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMihgFBVV95cUxPdXdTZDBrU1BoXzAtVTVocUdHOW91cXdnOTdveWNMTWpiamw4bGpMZ1Q0bFd0Yk5xV0x4VHo3TXpCVGFQWXU2NzJFWHZtSjJ3NDN2elNGbzJlelA5aTFhTHFZbTdkUG9sSEQ0X2JwRExnbW1XblhOODROUjB5S1FIWmNXMkpiZw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与科技</h2>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">生物学的苦涩教训：算力未必获胜</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">这篇 Substack 文章主张，生物学对象边界不清、数据高度非标准化且充满上下文依赖…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · JohnHammersley · 12月26日 14:51 · <a href="https://news.ycombinator.com/item?id=51061657">社区讨论</a></div>
+            <p class="summary">这篇 Substack 文章主张，生物学对象边界不清、数据高度非标准化且充满上下文依赖，因此单纯堆算力和通用 AI 方法未必能像在计算领域那样取胜。文章属于观点性分析，而非新的实验结果或已交付技术。它在 Hacker News 引发了生物学、时间生物学和 AI 从业者对数据质量、建模约束以及“苦涩教训”适用边界的具体讨论。</p><div class="blk"><span class="lbl">背景</span>“苦涩教训”（The Bitter Lesson）通常指这样一种论点：在长期竞争中，利用持续增长的算力、依赖通用方法往往比嵌入领域知识更有效。生物系统则由物理分子、动态调控和实验采样条件共同决定，很难像软件接口那样被干净地抽象，这正是文章质疑该论点可迁移性的出发点。</div><div class="blk"><span class="lbl">影响</span>对构建生物医学 AI 模型的研究者来说，一个具体启示是：除扩大算力外，还可把自然系统中的结构先验作为可检验的替代方向。Tarr 于 2026 年 12 月 22 日提交的 arXiv 论文讨论了自然系统中的归纳偏置，包括模块化组织、压缩并编码行为相关信号的感觉通路，以及局部与长程连接等，并分析其对人工系统的含义。</div><div class="blk"><span class="lbl">社区讨论</span>有合成生物学从业者称作者“说得很对”，并用生物学没有清晰“API”边界、RNA 有时充当酶、蛋白质功能受多种因素影响来说明标准化之难；一位时间生物学背景的评论者补充说，多数研究默认单时间点采样，会把细胞昼夜节律中的相位和时间结构抹成“噪声”，并认为没有 AI 能直接补救。另一位评论者引用 Tarr 关于自然系统归纳偏置的新论文支持这一方向，而 theptip 则质疑把每种药 10 亿美元算力视作高门槛的比较，认为行业正在投入数千亿美元建设算力，所谓苦涩教训就是继续加算力。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://arxiv.org/abs/2612.36167" target="_blank" rel="noopener">[2612.36167] Inductive Biases in Natural Systems - arXiv.org</a></li><li><a href="https://arxiv.org/pdf/2612.36167" target="_blank" rel="noopener">Inductive Biases in Natural Systems - arXiv.org</a></li><li><a href="https://papers.cool/arxiv/2612.36167" target="_blank" rel="noopener">Inductive Biases in Natural Systems | Cool Papers - Immersive ...</a></li></ul></div>
+            <div class="tags">#AI, #computational biology, #systems thinking, #scientific data, #technology critique</div>
+            <div class="actions">
+              <a class="btn-link" href="https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">Proxmox VE spiceterm 漏洞致容器控制台用户获主机 root</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Proxmox VE 的 spiceterm 控制台组件存在漏洞…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · acossta · 12月26日 17:35 · <a href="https://news.ycombinator.com/item?id=51063954">社区讨论</a></div>
+            <p class="summary">Proxmox VE 的 spiceterm 控制台组件存在漏洞，使仅有某个容器控制台访问权限的用户能够在宿主机上以 root 身份执行命令。由于该组件在主机上以 root 权限运行，容器控制台与宿主机之间的隔离边界被突破。所提供的摘录未给出利用手法、受影响版本或修复方案的细节。</p><div class="blk"><span class="lbl">背景</span>spiceterm 是 Proxmox VE 使用的组件之一；有披露指出其堆溢出可让拥有 VM.Console 权限的攻击者通过 SPICE 控制台发送特制的 monitor 配置消息，从而在宿主机上以 root 身份运行命令。安全研究者的复现是在两台 Proxmox VE 9.3 主机上，从一个仅限打开单个容器控制台的账户取得主机 root。据汇总，该缺陷在 spiceterm 3.4.3 和 vncterm 1.9.3 中得到修复。</div><div class="blk"><span class="lbl">影响</span>能够打开任一容器控制台的账户即可在 Proxmox VE 主机上获得 root 代码执行，因此运营方应把 VM.Console 权限限制在受信任管理员范围内，并将 spiceterm 升级至 3.4.3（对应 Proxmox VE 9）。据 StepSecurity 的博客，Proxmox VE 8 已于 2026 年 8 月结束支持，截至 2026 年 12 月 24 日在 pve-no-subscription 仓库中未找到针对该版本的修复包。</div><div class="blk"><span class="lbl">社区讨论</span>评论者 thayne 质疑为何 spiceterm 要以 root 在宿主机上运行，认为它应当以更低权限执行；prateevk 表示自己在 Proxmox 上用虚拟机托管恶意软件沙箱，并称用容器做沙箱一直有风险、若不了解要运行的样本内容则不建议采用。lousken 则认为生产中少见 LXC 容器，它更适合家庭实验室或一般测试环境。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://app.opencve.io/cve/CVE-2026-157312" target="_blank" rel="noopener">CVE-2026-157312 - Vulnerability Details - OpenCVE</a></li><li><a href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root" target="_blank" rel="noopener">Proxmox VE CVE-2026-157312: Console Flaw Lets Container Users ...</a></li><li><a href="https://cve.now/CVE-2026-157312" target="_blank" rel="noopener">CVE-2026-157312: Proxmox Server Solutions spiceterm remote…</a></li></ul></div>
+            <div class="tags">#security, #virtualization, #proxmox, #privilege-escalation, #containers</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">Epoch AI：笔电级开源模型约 11 个月接近前沿</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">Epoch AI 的数据分析称，能在笔记本电脑上运行的开源模型，在能力上平均比前沿模型滞后约 11 个月</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · ksec · 12月26日 16:19 · <a href="https://news.ycombinator.com/item?id=51062875">社区讨论</a></div>
+            <p class="summary">Epoch AI 的数据分析称，能在笔记本电脑上运行的开源模型，在能力上平均比前沿模型滞后约 11 个月。该结论衡量的是聚合基准上的能力接近，而非实际任务中的全面替代。分析摘要与评论均指出，这一比较依赖聚合基准，可能掩盖小模型在上下文处理、工具调用和可靠性等方面的实际差距。</p><div class="blk"><span class="lbl">背景</span>Epoch Capabilities Index（ECI）将多项基准的分数合并为单一“通用能力”标尺，使跨期比较那些单一基准已趋于饱和的模型成为可能。Unite.ai 对 Epoch AI 分析的报道指出，这一平均滞后值掩盖了前沿模型进步快于小模型纪录所造成的差距扩大，并称代理式编码的滞后远小于仍受模型规模制约的事实回忆。</div><div class="blk"><span class="lbl">影响</span>考虑用本地开源小模型替代云端前沿模型的团队，应把“滞后约 11 个月”视为能力筛选信号而非部署验证，并针对自身工作负载单独测试长上下文、函数调用和失败恢复。</div><div class="blk"><span class="lbl">社区讨论</span>评论者 bastawhiz 认为，ECI 作为多项基准的聚合值会掩盖实际差距，并称 Qwen 3.8 27B 相比 GPT-5 上下文更小、更易发生上下文崩溃，函数调用和循环控制也不可靠；SwellJoe 则认为 30B 左右的规模由现有笔记本和 GPU 内存决定，更大内存的设备可承载更强模型并缩短滞后。另有 mjorgers 报告在 128GB M3 Max 上用 omlx 运行 Mistral 5 Nano 的体验接近甚至超过 GPT-6 Luna，但提示处理是 M5 之前 Mac 的主要瓶颈；inventor7777 则用一个实际漏洞利用任务质疑小模型与前沿模型的差距。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.unite.ai/epoch-ai-estimates-average-11-month-frontier-lag-for-small-open-models/" target="_blank" rel="noopener">Epoch AI Estimates Average 11-Month Frontier Lag for Small ...</a></li><li><a href="https://epoch.ai/eci" target="_blank" rel="noopener">Epoch Capabilities Index | Epoch AI</a></li></ul></div>
+            <div class="tags">#open-source AI, #small language models, #benchmarking, #AI hardware, #model evaluation</div>
+            <div class="actions">
+              <a class="btn-link" href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">Tell HN 讨论：人人都在造软件，却没人使用</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">一位 Hacker News 用户发布 Tell HN 帖…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · thelamer · 12月26日 15:10</div>
+            <p class="summary">一位 Hacker News 用户发布 Tell HN 帖，认为软件行业出现供需失衡：每天有数千个并非“用完即弃的垃圾”的项目发布，却很少有人安装和使用。作者称，原本属于小众社区受众的人也在忙于为自己的社区造工具，而社区成员同样不会尝试它们；他认为编程智能体缺乏方向，建议让智能体先给用户提供可选择的 token 投向清单，并由较大组织定义任务。该帖是个人观察和讨论引子，没有提供采用率数据、调查方法或可验证的解决方案。</p><div class="blk"><span class="lbl">背景</span>Tell HN 是 Hacker News 上供用户提出开放式话题、再由社区跟帖讨论的帖子类型，因此这类帖子通常以个人观察而非可验证的数据或产品发布为基础。帖中讨论的背景是，编程智能体降低了个人和小团队生成并发布软件的门槛，使社区成员更容易同时成为生产者。</div><div class="blk"><span class="lbl">社区讨论</span>评论者并未形成共识：有人以早期留声机录音多为“测试 123”作比，认为智能体目前仍处在人们借新技术表达自我的新奇阶段；也有人表示只为自己写软件本身就很有乐趣，并认为定制软件才是目的，不需要“适合所有人”的软件标准。另有自称有 20 年经验的评论者称，自己投递了约 1000 个岗位、仅获得约两次面试，同时过去一年产出的代码量超过此前职业生涯总和，却没有换来市场关注，借此质疑软件行业的就业前景。</div>
+            <div class="tags">#ai-coding, #software-industry, #developer-productivity, #open-source, #community-discussion</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.ycombinator.com/item?id=51061881" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">《逃离塔科夫》第二赛季“UNTAR”之手推出，竞技场 0.7.0 同步更新</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Battlestate Games 上线《逃离塔科夫》第二赛季“UNTAR”之手…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月26日 11:12</div>
+            <p class="summary">Battlestate Games 上线《逃离塔科夫》第二赛季“UNTAR”之手，新增地图“尽头”、Boss“Povodyr”、FAMAS 与 G3 步枪，并调整 UN 武装、经济与撤离规则；《逃离塔科夫：竞技场》0.7.0 跨年版本同步推出。竞技场新增“登机口”与“52 层”两张地图，并带来 RenderStack 光照升级及七款武器的任务与涂装。</p><div class="blk"><span class="lbl">影响</span>「版本背景」 据外部报道，本次《塔科夫》更新对应 1.4.0.0 版本，于 2026 年 12 月 26 日上线，赛季英文名为“UNTAR Control”；竞技场 0.7.0 的官方说明也确认“52 层”为双层完整地图，并接入与本体共享的 RenderStack 技术平台。
+「玩家影响」 UN 巡逻队与商人库存限制将明显抬高早期生存和搜刮难度，新地图与机制改动则扩充了中后期目标；竞技场方面，光照与超分优化主要改善画面表现和竞技体验。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.keengamer.com/articles/news/escape-from-tarkov-season-2-untar-control-launches-with-new-map-boss-and-weapons/" target="_blank" rel="noopener">Escape from Tarkov Season 2: UNTAR Control Launches With New ...Escape from Tarkov Kicks Off Season 2 With Massive Update 1.4 ...Nikita Buyanov showed a new boss, map, and warned about the ...Escape from Tarkov Season 2: UNTAR Control patch notesStronger UN forces arrive, Escape from Tarkov Season 2 ...Tarkov 1.4 Patch Notes Open the New Map to PvE but ... - ESTNNUNTAR Control: Tarkov Season 2 Dates, Rewards, and Modifiers</a></li><li><a href="https://arena.tarkov.com/news/patch-0700" target="_blank" rel="noopener">Patch 0.7.0.0 — News — Escape from Tarkov: Arena</a></li><li><a href="https://www.asgaming.co.uk/tarkov-arena-0-7-update" target="_blank" rel="noopener">Tarkov Arena Update 0.7 Adds Gate, Floor 52 and a Shared ...</a></li></ul></div>
+            <div class="tags">#逃离塔科夫, #Battlestate Games, #游戏更新, #新赛季, #逃离塔科夫竞技场</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/224044" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">核周报 12.26：光环电影与魔兽剧集官宣，《丝之歌》免费 DLC 来袭</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">GCORES《核周报》12.26 期汇总本周要闻…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月26日 15:00</div>
+            <p class="summary">GCORES《核周报》12.26 期汇总本周要闻，涵盖《2026 年中国游戏产业报告》发布、《命运：群星》定于 2027 年 2 月 22 日停服，以及《空洞骑士：丝之歌》第二弹免费 DLC「Steelslayer」官宣。节目同时提到 Xbox 与 Skydance 扩大合作推出《光环》电影和《魔兽争霸》剧集、《塞尔达传说》真人电影首支预告公开，以及白金工作室 Project G.G.开发暂停。</p><div class="blk"><span class="lbl">背景</span>据 Xbox 与 Skydance 公告，双方此次合作将推出首部《光环》长片电影与《魔兽争霸》剧集；白金工作室则称 Project G.G.在内部评估后暂停开发，该作于 2020 年 2 月公布、原由神谷英树执导。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/" target="_blank" rel="noopener">Expanding the Worlds of Halo and Warcraft with Skydance</a></li></ul></div>
+            <div class="tags">#weekly news roundup, #podcast, #Halo film / Warcraft series, #live-action Zelda film, #PlatinumGames</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/radios/223718" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">Bulkhead CEO 谈脱离腾讯回归独立：年终盘点重推专访</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">GamesIndustry.biz 借 2026 年终盘点之机…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · GamesIndustry.biz · 12月26日 11:55</div>
+            <p class="summary">GamesIndustry.biz 借 2026 年终盘点之机，重新推出对 Wardogs 开发商 Bulkhead 首席执行官 Joe Brammer 的专访，主题是工作室从腾讯手中买回独立身份。该文被列入编辑选出的年度精选专题，而非新发生的突发消息。</p><div class="blk"><span class="lbl">背景</span>腾讯在 2025 年 12 月将《Battalion》开发商 Bulkhead 出售给由 Team17 所有者支持的新财团。Brammer 今年 3 月对 GamesIndustry.biz 表示，独立后 Wardogs 的开发条件随之改变，“我们可以去梦想规模现实的目标”；他并称腾讯当时“全力投入”的投资标准要求项目预算超过 5000 万英镑。</div><div class="blk"><span class="lbl">影响</span>Bulkhead 于 2022 年随 Splash Damage 归入腾讯体系，后在 HIRO Capital 协助下于 2025 年 12 月独立；如今 Wardogs 由 Team17 发行，2026 年 8 月 22 日进入封闭测试、9 月 10 日在 Windows 开启抢先体验，主机版排期至 2028 年。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gamesindustry.biz/joe-brammer-ceo-of-wardogs-studio-bulkhead-on-going-independent-from-tencent-best-of-2026" target="_blank" rel="noopener">Joe Brammer, CEO of Wardogs studio Bulkhead, on going ...</a></li><li><a href="https://axlnews.com/article/bulkhead-ceo-joe-brammer-details-split-from-tencent-following-clashes-over-wardogs-budget-and-corporate-strategy" target="_blank" rel="noopener">Bulkhead CEO on Tencent Split and Wardogs Budget | AXL Media</a></li><li><a href="https://www.gamesindustry.biz/tencent-sells-battalion-maker-bulkhead-to-newly-formed-consortium-backed-by-team-17-owner" target="_blank" rel="noopener">Tencent sells Battalion maker Bulkhead to newly-formed ...</a></li><li><a href="https://en.wikipedia.org/wiki/Bulkhead_%28company%29" target="_blank" rel="noopener">Bulkhead (company) - Wikipedia</a></li><li><a href="https://en.wikipedia.org/wiki/Wardogs_%28video_game%29" target="_blank" rel="noopener">Wardogs - Wikipedia</a></li></ul></div>
+            <div class="tags">#Bulkhead, #Tencent, #studio independence, #games industry business, #developer interview</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gamesindustry.biz/joe-brammer-ceo-of-wardogs-studio-bulkhead-on-going-independent-from-tencent-best-of-2026" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
