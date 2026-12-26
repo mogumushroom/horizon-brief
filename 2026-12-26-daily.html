@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-26 每日早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-26 每日早报</h1>
+    </div>
+    <div class="sub">从 277 条内容中精选 18 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-26-daily.html" selected>2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 国际与要闻</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">美国欧洲司令部称俄乌圣诞停火仍在维持</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国欧洲司令部表示，俄罗斯与乌克兰之间的圣诞停火在过去 24 小时内仍在维持</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 14:36</div>
+            <p class="summary">美国欧洲司令部表示，俄罗斯与乌克兰之间的圣诞停火在过去 24 小时内仍在维持。乌克兰方面同时报告遭到导弹和无人机袭击，俄方则指责乌方多次违反停火。</p><div class="blk"><span class="lbl">背景</span>此次圣诞停火在美方斡旋下达成，是未来两周内三轮为期两天的停火安排中的第一轮。停火首日双方均称未发生大规模空袭，但随后相互指责违反停火。</div><div class="blk"><span class="lbl">影响</span>相关安排还包括一项涉及 3,404 人的换俘计划，若得以推进，将直接涉及被扣押人员及其家庭。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.euronews.com/2026/12/25/russia-and-ukraine-accuse-each-other-of-breaching-fragile-christmas-ceasefire-putin-says-i" target="_blank" rel="noopener">Russia and Ukraine accuse each other of breaching fragile ...</a></li><li><a href="https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold" target="_blank" rel="noopener">Russia, Ukraine agree holiday ceasefire: Will it hold?</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine war, #ceasefire, #US diplomacy, #Ukraine, #security</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SVnhXM0dUWWVJVDh3YmhreS0yYUtMVmt1STNNT0pITVBXbFlGamNidmZlSVYxMGhoYXEteFc1TURzZFdXbjJqeEYwQUZzS0pDQmdCSjJUVlRVUmZLNm5zLW1HTFFwdw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">伊朗称两艘油轮在霍尔木兹海峡以东海域起火</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">伊朗方面称，两艘油轮在霍尔木兹海峡以东海域起火</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 21:02</div>
+            <p class="summary">伊朗方面称，两艘油轮在霍尔木兹海峡以东海域起火；相关报道提及这些船只触雷并发生爆炸。公开信息目前主要来自伊朗的单方面说法和标题级报道，具体细节尚未得到独立核实。</p><div class="blk"><span class="lbl">背景</span>近月来，该海域已多次出现类似通报：12 月 17 日，伊朗革命卫队海军称两艘油轮在输油作业过程中触雷爆炸，12 月 21 日和 23 日又分别通报一艘和三艘油轮起火。伊朗方面称，涉事船只关闭了导航或雷达系统，进入了限制区域。</div><div class="blk"><span class="lbl">影响</span>霍尔木兹海峡是全球能源运输的关键通道，接连出现的船只触雷通报使外界关注航运和原油运输风险。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www3.xinhuanet.com/world/20261223/6cdd9b70d3d5459eb85fc50cd08290f2/c.html" target="_blank" rel="noopener">伊朗称三艘油轮在霍尔木兹海峡触雷起火-新华网</a></li><li><a href="https://news.qq.com/rain/a/20261221A04CKG00" target="_blank" rel="noopener">伊朗称一艘油轮在霍尔木兹海峡以东触雷起火_腾讯新闻</a></li><li><a href="https://www.reuters.com/world/iran-says-two-tankers-hit-mines-during-oil-transfers-part-new-hormuz-management-2026-12-17/" target="_blank" rel="noopener">Iran says two tankers hit mines during oil transfers as part ...</a></li><li><a href="https://news.qq.com/rain/a/20261126A09JDX00" target="_blank" rel="noopener">霍尔木兹海峡再起波澜，两艘油轮遇袭，油价风险上升_腾讯新闻</a></li></ul></div>
+            <div class="tags">#霍尔木兹海峡, #油轮火灾, #伊朗, #中东局势, #能源安全</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SQTNodk03cFM1SGc2WWdrUTdsd3FFdGY0V0pTQ05uR2FBWFNpdEJBUmt6b0RSOV9qc2FmRmFYZ0JoZ0UzN01CWGYyMUNwSGF4ZW1IVG1hdlg5TUhNVFE?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">中国外交部呼吁美国停止对古巴武力威胁</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">中国外交部 12 月 25 日呼吁美国立即停止对古巴的武力威胁</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 08:22</div>
+            <p class="summary">中国外交部 12 月 25 日呼吁美国立即停止对古巴的武力威胁。此前有报道称，美国总统特朗普将在一两周内决定是否对古巴采取军事行动，中方表示坚决反对。</p><div class="blk"><span class="lbl">背景</span>中国外交部发言人郭嘉昆在例行记者会上表示，在国际关系中使用武力或以武力相威胁严重违反联合国宪章，严重危及世界和地区和平与安全；他同时要求美方停止对古巴任何形式的封锁和制裁。相关表态出现在美方计划在古巴领土周边举行军事演习的背景下。</div><div class="blk"><span class="lbl">影响</span>在美方作出决定前，古巴已在能源和经济封锁之外，又面临周边军事演习带来的压力；中方称这对其国家主权构成又一威胁。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://cu.china-embassy.gov.cn/chn/yw/zggx/202612/t20261225_12086621.htm" target="_blank" rel="noopener">美方武力威胁古巴，外交部表态_中华人民共和国驻古巴共和国大使馆</a></li></ul></div>
+            <div class="tags">#US-Cuba relations, #China diplomacy, #military tensions, #Cuba, #United States</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE56YmNzN0ZzeFduYXpNVDJ1VmEtb2x4a2lQbTlWbzljVlU3ZmlQcjl5S1JiV1FpZnhTX2tjUy1ibURielBMZ2dvQktZTW9OT3pGOEREZTh3N0VjR2ZQcS1mazhYbjF1SU4xWWdn?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">刚果（金）首都强降雨引发洪灾，至少 115 人死亡</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">刚果（金）首都金沙萨遭遇强降雨，引发洪水和山体滑坡，造成至少 115 人死亡</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月25日 01:45</div>
+            <p class="summary">刚果（金）首都金沙萨遭遇强降雨，引发洪水和山体滑坡，造成至少 115 人死亡。天气网、新浪网、焦点新闻、RFI 及香港电台等多家媒体的报道均提及这一数字。</p><div class="blk"><span class="lbl">背景</span>报道将此次灾情归因于强降雨引发的洪涝与山体滑坡。各媒体通报的遇难人数一致为至少 115 人，目前尚无更新的官方数字或伤亡明细。</div><div class="blk"><span class="lbl">影响</span>这场灾害发生在该国首都，是当地近期伤亡最严重的极端天气事件之一，可能加重当地的救援和安置负担。</div>
+            <div class="tags">#DRC, #Kinshasa, #flooding, #natural disaster, #extreme weather</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE85LVdsQ2FJemZPOVkxZnctb0ZrUmV0dU43eERnRGtYM2pFWUhxdUdGTEV5Qk9TRkNGMTVkZThzSTVESjY5NEI3amNhaTBnc1dIMmxqZWR5Y1ZjZFdx?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与社会</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">中央农村工作会议召开 强调重农爱农强农</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">中央农村工作会议 12 月 17 日至 18 日在北京召开</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月25日 13:47</div>
+            <p class="summary">中央农村工作会议 12 月 17 日至 18 日在北京召开。习近平总书记对做好“三农”工作作出重要指示，强调“强化重农意识、厚植爱农情怀、提高强农本领”，推动农业农村现代化迈出坚实步伐。</p><div class="blk"><span class="lbl">影响</span>「会议背景」 本次会议在分析当前“三农”工作形势的基础上，对 2027 年“三农”工作作出部署。会议同时要求持续筑牢农业农村发展基础，扎实推进乡村全面振兴。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089290.htm" target="_blank" rel="noopener">中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示</a></li><li><a href="https://www.gov.cn/zhengce/202612/content_7089365.htm" target="_blank" rel="noopener">2027年“三农”工作怎么干 中央农村工作会议划出重点</a></li></ul></div>
+            <div class="tags">#中央农村工作会议, #三农工作, #农业农村现代化, #高层政策部署</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-25/10755050.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月25日 13:30</div>
+            <p class="summary">中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。目前公开的报道仍只有标题式信息，未披露会议的具体议题与讲话要点。</p><div class="blk"><span class="lbl">背景</span>中共中央政治局一般在年底前后召开民主生活会，在认真学习基础上进行自我检视和党性分析。2024 年 12 月的会议围绕巩固深化党纪学习教育成果展开，把学习贯彻纪律处分条例、落实中央八项规定情况作为检查的重要内容。2025 年 12 月 25 日至 26 日也召开了同类会议。本次会议提出，持之以恒推进全面从严治党，以实际行动迎接党的二十一大胜利召开，并强调深入学习贯彻习近平党建思想。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gov.cn/yaowen/liebiao/202412/content_6994883.htm" target="_blank" rel="noopener">中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话</a></li><li><a href="https://www.gov.cn/yaowen/liebiao/202512/content_7052839.htm" target="_blank" rel="noopener">中共中央政治局召开民主生活会 中共中央总书记习近平主持会议并发表重...</a></li><li><a href="https://www.12371.cn/2026/12/25/ARTI1798196561398132.shtml" target="_blank" rel="noopener">中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话</a></li></ul></div>
+            <div class="tags">#中共中央政治局, #民主生活会, #习近平, #党内政治生活, #高层会议</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-25/10755021.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">央行四季度例会释放多重信号：推动货币政策操作框架改革完善</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">中国人民银行货币政策委员会四季度例会提出，推动货币政策操作框架改革完善…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月25日 17:41</div>
+            <p class="summary">中国人民银行货币政策委员会四季度例会提出，推动货币政策操作框架改革完善，维护金融市场稳定运行、完善资本市场稳市机制并提供充足流动性保障；同时加强对科技创新、“六张网”建设、民营和中小微企业、服务消费等领域的金融支持，并密切关注债市主要投资者的非理性交易行为。公开报道未披露具体措施细节。</p><div class="blk"><span class="lbl">背景</span>据媒体报道，本次为中国人民银行货币政策委员会 2026 年第四季度例会，于 12 月 19 日召开，12 月 25 日对外披露，是 2026 年最后一次例会，会议研究了下阶段货币政策思路。</div><div class="blk"><span class="lbl">影响</span>政策信号涉及流动性安排、资本市场稳定机制与重点领域信贷投向，债市投资者、科技创新企业、民营和中小微企业及服务消费相关行业均在其中。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.sina.com.cn/roll/2026-12-25/doc-inkfknhx6355548.shtml" target="_blank" rel="noopener">关于债市，央行例会提及密切关注主要投资者的非理性交易行为！释放什...</a></li><li><a href="https://news.qq.com/rain/a/20261225A0IY2G00" target="_blank" rel="noopener">央行例会催生降准预期，紧盯债市非理性交易、完善资本市场稳市机制首...</a></li></ul></div>
+            <div class="tags">#货币政策, #中国人民银行, #金融市场, #债券市场, #民营经济</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1wOVc5TWtaREhCMk5iblhWTng3WkFlSDJhanNBZ0YzMFdUcWM0VVVBYzRReVBJUE9iTGlPdGlNeXE1LTBYb3BQOWJnODZTOGRGOEM4bndhYWU5VkpLaG5jajZWUmp1SEVob1pr?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">中缅泰联合行动在缅甸妙瓦底抓获 478 名涉诈嫌疑人</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">中国公安部 12 月 25 日通报，在国际打击电信网络诈骗联盟框架下…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网社会 · 12月25日 14:16</div>
+            <p class="summary">中国公安部 12 月 25 日通报，在国际打击电信网络诈骗联盟框架下，中国、缅甸、泰国警方近日联合清剿缅甸妙瓦底地区电诈园区，抓获 478 名涉诈犯罪嫌疑人。公安部组织江西、广西公安机关将相关犯罪嫌疑人押解回国。</p><div class="blk"><span class="lbl">背景</span>2025 年以来，中缅泰三国警方对妙瓦底地区电诈园区开展多轮集中打击，KK 园区、亚太新城数百栋涉诈建筑被拆除。近期当地电诈犯罪有所抬头；2025 年 12 月，三国警方工作组首次共赴 KK、亚太新城等大型赌诈园区，联合督导清剿工作。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.mps.gov.cn/n2253534/n2253535/c10711189/content.html" target="_blank" rel="noopener">中缅泰联合打击电诈犯罪取得新战果 在缅甸妙瓦底抓获478名涉诈犯罪嫌...</a></li><li><a href="https://www.news.cn/20251225/bb692854a6b048d09b2bde3e9e23051d/c.html" target="_blank" rel="noopener">中缅泰联合开展清剿缅甸妙瓦底地区赌诈园区行动-新华网</a></li></ul></div>
+            <div class="tags">#电信诈骗, #跨境执法合作, #缅甸妙瓦底, #公安部, #公共安全</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/sh/2026/12-25/10755069.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">农行完成 A 股定增募资 1600 亿元 与工行合计 2600 亿元补充核心一级资本</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">中国农业银行完成向特定对象发行 A 股股票，募集资金总额 1600 亿元，扣除发行费用后全部用于补充核心一级资本</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 03:05</div>
+            <p class="summary">中国农业银行完成向特定对象发行 A 股股票，募集资金总额 1600 亿元，扣除发行费用后全部用于补充核心一级资本；中国工商银行同日完成 1000 亿元 A 股定向增发，两家合计募资 2600 亿元。</p><div class="blk"><span class="lbl">背景</span>两家银行在 12 月 24 日发布公告，发行对象为财政部、中国烟草总公司及相关子公司，其中财政部出资 2000 亿元；核心一级资本是银行用来吸收损失、支撑放贷的资本基础。两家银行表示，此举有助于增强资本实力、服务实体经济。</div><div class="blk"><span class="lbl">影响</span>资本补充后，两家银行可投放的信贷空间可能扩大，进而影响企业与居民的融资条件；但同花顺财经的评论认为，在对公信贷需求未回暖的情况下，这笔注资未必能带动信贷扩张。</div>
+            <div class="tags">#China banking, #capital raising, #Agricultural Bank of China, #ICBC, #core tier-one capital</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1YeXJRVDEzQ2tBZEtySGk2U2p5ZElnRTB3Y05UaEJiUEVlTHNpNUhnREh3enRkV2E4TVVVV2dzYjV0emZBQjZXT2tkNlJoSC0wQXY3a0d2RGJ2TklJT1BpdS10STFoSi1KWjdUUUFn?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">京东拟向追觅科技注资 20 亿元，俞浩公开致谢</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据虎嗅网等报道，京东拟按约 50 亿元投前估值向智能清洁电器企业追觅科技注资 20 亿至 30 亿元</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 09:30</div>
+            <p class="summary">据虎嗅网等报道，京东拟按约 50 亿元投前估值向智能清洁电器企业追觅科技注资 20 亿至 30 亿元；追觅创始人俞浩在公开回应中感谢京东，并称会“深刻反思自己”。</p><div class="blk"><span class="lbl">背景</span>据 21 财经报道，几乎在京东宣布注资的同时，世界银行旗下的国际金融公司（IFC）已于 12 月 18 日批准向追觅提供 6000 万美元（约合 4 亿元人民币）贷款，目前尚待正式签约。</div><div class="blk"><span class="lbl">影响</span>对追觅的供应商与销售渠道来说，京东在声明中表示，此次注资意在帮助该公司“恢复经营的连续性”，因此这笔资金能否到位将影响回款与供货节奏。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://m.21jingji.com/article/20261224/herald/8410a3a3e35660220f8987672b8d5934.html" target="_blank" rel="noopener">追觅科技6000万美元贷款获IFC批准 - 21财经</a></li><li><a href="https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkezefv8220576.shtml" target="_blank" rel="noopener">京东集团决定向追觅科技注资_新浪科技_新浪网</a></li></ul></div>
+            <div class="tags">#京东, #追觅科技, #融资, #估值, #智能硬件</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1PcGRMRVFqSXhVSWZUZEdKY1F2WlI4M0tTc2dPRzlQNGlHcjBwblRhQlkwck5ULU1RNVQzZ2JfZFpCUDBpWnVyTm5FSS1La1pjcUJ0LTNQR21PWGVUSXA3TQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">中信证券出具蓝帆医疗权益变动核查意见</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">中信证券就蓝帆医疗（002382）详式权益变动报告书出具财务顾问核查意见…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 13:06</div>
+            <p class="summary">中信证券就蓝帆医疗（002382）详式权益变动报告书出具财务顾问核查意见，相关报道称该权益变动涉及 6 亿元收购、公司控制权拟变更及股票拟复牌。</p><div class="blk"><span class="lbl">背景</span>此前蓝帆医疗因控制权变更事项停牌，相关报道称王国梁拟入主；详式权益变动报告书是股东权益发生较大变动时披露的文件，财务顾问需对其核查并出具意见。</div><div class="blk"><span class="lbl">影响</span>对蓝帆医疗股东而言，若控制权变更完成，公司实际控制人拟由李振平变更为王国梁，公司治理与经营决策权将随之转移。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261224A0I3UY00" target="_blank" rel="noopener">实控人拟变更为王国梁！蓝帆医疗，复牌_腾讯新闻</a></li><li><a href="https://www.sohu.com/a/1119396938_122066678" target="_blank" rel="noopener">蓝帆医疗控股股东股权转让，王国梁将成为新实控人！</a></li></ul></div>
+            <div class="tags">#corporate control change, #equity acquisition, #China A-shares, #medical devices, #regulatory filing</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE85QlZ2TkExNnlNVDc1TF9vVnJYUF9qR21ib1o5d09nUTdqV3FuU251cVdjcEc1SGtsY0ZNc0h1cDBkN21Rd2RFY0lna2Q5WW5aNUFQbWlB?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">国家统计局：2026 年全国棉花产量 658.4 万吨</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">国家统计局公布，2026 年全国棉花产量为 658.4 万吨，全国棉花播种面积 3018.7 千公顷，比上年增长 1.3%</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月25日 09:05</div>
+            <p class="summary">国家统计局公布，2026 年全国棉花产量为 658.4 万吨，全国棉花播种面积 3018.7 千公顷，比上年增长 1.3%。</p><div class="blk"><span class="lbl">背景</span>该公告依据对全国 31 个省（区、市）的统计调查，其中新疆棉花播种面积通过遥感测量取得；2025 年全国棉花播种面积为 2979.2 千公顷，比上年增长 5.0%，相比之下 2026 年播种面积增速有所放缓。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962156.html" target="_blank" rel="noopener">国家统计局关于2025年棉花产量的公告 - 国家统计局</a></li></ul></div>
+            <div class="tags">#China agriculture, #cotton production, #official statistics, #commodity supply</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5nT1IzeWZrNlVEbldPOElXTXFYNGRqUG9KMjlVaUtjMXh6ZDdvdVh0dzRPVE0wMmFkck1NWW43eUx6bXZYVkNKY2k5cE1mMHRENHFRYkV1SzdhVGZidVdSc0NhQ1AwbW84R1R3aG1ZUnEtX25CcHFYMFo1MWhUdw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与科技</h2>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">Freenet 1.0：Rust 重写的去中心化 P2P 平台首个稳定版</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Freenet 项目发布了 1.0，这是其用 Rust 重写的去中心化 P2P 平台的第一个稳定版本…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · theanonymousone · 12月25日 18:01 · <a href="https://news.ycombinator.com/item?id=51052051">社区讨论</a></div>
+            <p class="summary">Freenet 项目发布了 1.0，这是其用 Rust 重写的去中心化 P2P 平台的第一个稳定版本，项目与原始 Freenet 创作者 Ian Clarke 相关。Hacker News 讨论获得 601 分和 194 条评论，焦点集中在它是否提供强匿名性，以及安装后服务难以停止、卸载时残留 root 所有的符号链接等系统级侵入问题。所给材料未包含发布页的技术细节，因此这些承诺和问题仍需以官方文档和实际安装测试为准。</p><div class="blk"><span class="lbl">背景</span>Freenet 是长期运行的去中心化、抗审查通信项目。据社区评论，早期 Freenet 后来更名为 Hyphanet，而此次 1.0 是同一创作者 Ian Clarke 参与的新一代实现，改用 Rust 而非 Java；该重写版本沿用 Freenet 名称，目标仍是去中心化的 P2P 通信与内容分发。</div><div class="blk"><span class="lbl">影响</span>根据 Freenet 官方发布说明，1.0 被定位为“去中心化的万维网替代品”：开发者无需服务器即可构建实时应用，且包括应用创建者在内的任何人都不会因此获得对用户的固有控制权，用户可像访问 Web 一样通过浏览器或原生客户端接入。对于考虑采用它的开发者，这意味着要把无服务器实时应用的能力与匿名性保证、节点运行及系统安装权限等条件一起评估。</div><div class="blk"><span class="lbl">社区讨论</span>评论区的分歧主要在于匿名性是否是 Freenet 的核心卖点：有评论者认为若不能提供强匿名性，它相对现有互联网几乎没有独特价值；同一讨论中也有观点认为匿名性同时会带来非法内容和言论自由两面，无法只取其有利部分。另有用户报告，执行 `freenet service uninstall`、关闭 macOS 应用后服务仍在运行，最终发现安装程序留下了 root 所有的符号链接并需手动清理，认为当前状态过于侵入。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://freenet.org/about/news/freenet-1-0/" target="_blank" rel="noopener">Freenet 1.0 | Freenet</a></li></ul></div>
+            <div class="tags">#peer-to-peer, #decentralization, #anonymity, #open-source, #rust</div>
+            <div class="actions">
+              <a class="btn-link" href="https://freenet.org/about/news/freenet-1-0/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">《The Grug Brained Developer》2022 年长文重贴</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">此次没有新版本或新功能发布：2022 年发表的软件工程随笔《The Grug Brained Developer》在 12…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · tosh · 12月25日 13:35 · <a href="https://news.ycombinator.com/item?id=51049398">社区讨论</a></div>
+            <p class="summary">此次没有新版本或新功能发布：2022 年发表的软件工程随笔《The Grug Brained Developer》在 12 月 25 日被重新提交到 Hacker News，主题仍是保持软件简单、避免不必要的复杂性。讨论面向需要在抽象、架构与显式代码之间做取舍的开发者，关注点落在长期可维护性。现有材料没有附带正文改动或修订说明，因此这应视为旧文的再次传播，而不是新的技术发布。</p><div class="blk"><span class="lbl">背景</span>该文最初发表于 2022 年，是程序员社区中一篇讨论代码复杂度控制与可维护性的随笔；此次出现的是旧文重贴，没有材料显示作者发布了更新版。</div><div class="blk"><span class="lbl">社区讨论</span>评论区的核心分歧在于复杂度的来源以及抽象的作用：一位评论者认为大多数“意大利面”代码库来自过多直白、局部的改动而缺少抽象和架构，而非抽象过多；另一位则强调应站在五年后维护者的角度，优先写简单、显式的代码。还有评论者把这篇随笔推荐为初级程序员最该先读的材料之一，这属于个人评价而非共识。</div>
+            <div class="tags">#software engineering, #complexity, #programming culture, #technical essay, #developer practices</div>
+            <div class="actions">
+              <a class="btn-link" href="https://grugbrain.dev/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">Inference Cooperative：AI 推理合作社的基础设施归属疑问</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">AI 推理合作社 Inference Cooperative 的文档页面出现在 Hacker News 上…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · ntnsndr · 12月25日 15:49 · <a href="https://news.ycombinator.com/item?id=51050669">社区讨论</a></div>
+            <p class="summary">AI 推理合作社 Inference Cooperative 的文档页面出现在 Hacker News 上，该组织被描述为以合作社形式提供 AI 推理服务。所提供的材料中没有页面正文，因此其模型清单、价格、治理规则以及是否自购算力都无法核实。评论区随后围绕它究竟拥有基础设施，还是仅仅在外部提供商之间充当中介展开争论。</p><div class="blk"><span class="lbl">背景</span>合作社通常由成员共同拥有并治理，其与普通中介的关键区别在于成员能否集体控制生产资料、定价权和决策。对于 AI 推理合作社而言，算力由谁拥有、成员如何参与治理，以及供应商风险如何分担，决定了它是否具备这种控制力。</div><div class="blk"><span class="lbl">影响</span>对潜在成员和开发者来说，最实际的尽职调查点是算力归属：一名评论者称该服务依赖三家外部提供商，若属实，供应商涨价或断供会直接传导为成员的成本和可用性风险。仅凭现有材料无法确认其是否拥有自建硬件，因此加入前应核实供应商合同、硬件计划和退出安排。</div><div class="blk"><span class="lbl">社区讨论</span>一位自称成员的评论者称，该合作社推进快速且公平，并认为合作社是开源运动的一种延伸；另一位评论者则质疑这种模式是否让成员掌握生产资料，担心依赖外部提供商会使成员在涨价或断供时处于被动。还有用户提出更理想的分布式路径：让个人 GPU 以类似 OpenRouter 的方式接入并按贡献获得报酬，同时保留个人使用优先权。</div>
+            <div class="tags">#AI infrastructure, #inference, #cooperatives, #distributed computing, #Hacker News</div>
+            <div class="actions">
+              <a class="btn-link" href="https://docs.inference.coop/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">NixOS 笔记本发现伪装成更新服务的后门</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">NixOS 论坛上的一则帖子称，一名用户在自己的 NixOS 笔记本电脑上发现了一个伪装成 Nix 更新服务的后门…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · aendruk · 12月25日 14:59 · <a href="https://news.ycombinator.com/item?id=51050196">社区讨论</a></div>
+            <p class="summary">NixOS 论坛上的一则帖子称，一名用户在自己的 NixOS 笔记本电脑上发现了一个伪装成 Nix 更新服务的后门，该帖也被提交到 Hacker News。现有公开信息未说明该程序是否来自官方 Nix 更新渠道，也未确认攻击入口。评论者因此质疑这是否是 NixOS 特有问题，并认为恶意软件可能是用户自行安装的，或可同样影响其他 Linux 发行版。</p><div class="blk"><span class="lbl">背景</span>NixOS 以声明式配置和 Nix store 管理软件与系统服务，正常更新通常通过配置好的 Nix 渠道或 flake 获取。当恶意程序使用“Nix 更新服务”这类名称时，单看名称很难判断它属于系统组件、第三方安装内容，还是用户手动加入的程序。</div><div class="blk"><span class="lbl">影响</span>对 NixOS 用户而言，当前信息不足以把此事视为官方更新渠道遭入侵；更具体的风险在于区分 Nix store 内的系统软件与从其他来源安装的二进制或脚本。有评论者提议禁止执行非 Nix store 二进制并仅对可信程序开例外，但这仍只是讨论中的防护设想。</div><div class="blk"><span class="lbl">社区讨论</span>wint3rmute 等人指出，帖子没有证明后门针对官方 Nix 渠道：静态链接的 Go 二进制可以感染任何 Linux 系统，入口也可能是恶意的 npm、PyPI 包或安装脚本；tiffanyh 也反问是否有证据表明问题为 NixOS 独有。cromka 将这类风险归因于普遍存在的 curl | sh 安装方式，tescreal 和 jareklupinski 则猜测可能存在不正规的 AI 代理或 AI 编程代理投毒，但这些说法都只是评论者的推测。</div>
+            <div class="tags">#security, #backdoors, #NixOS, #supply-chain-security, #Linux</div>
+            <div class="actions">
+              <a class="btn-link" href="https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">白金工作室确认 Project G.G. 开发暂停，并重组开发线</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">白金工作室在圆桌采访中确认，2020 年 2 月公布的自研新 IP Project G.G. 开发已正式暂停：团队并非彻底…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月25日 01:00</div>
+            <p class="summary">白金工作室在圆桌采访中确认，2020 年 2 月公布的自研新 IP Project G.G. 开发已正式暂停：团队并非彻底放弃、未来仍可能重启，但目前没有推进计划。公司同时因项目挑战与流程问题重组了开发线。</p><div class="blk"><span class="lbl">背景</span>该作原被定位为与《红侠乔伊》《神奇 101》主题相似的全新 IP，最初由神谷英树执导，直到他于 2023 年 10 月离开白金；公布约一年后便再无新消息。</div><div class="blk"><span class="lbl">影响</span>社长稻叶敦志称项目此前仍按过时流程开发，多个新挑战叠加后基础支撑的脆弱性暴露，暂停与重组是白金对制作方式的根本反思；副总裁山根隆雄还透露同期有更想优先推进的项目（细节未公开），该 IP 短期内难有进展。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gematsu.com/2026/12/platinumgames-pauses-development-on-project-gg" target="_blank" rel="noopener">PlatinumGames suspends development on Project G.G. - Gematsu</a></li></ul></div>
+            <div class="tags">#白金工作室, #Project G.G., #游戏开发, #工作室重组</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/223953" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">《牧场物语 来吧！风之繁华市集》全球出货量突破 100 万套</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Marvelous 宣布，《牧场物语 来吧</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月25日 00:30</div>
+            <p class="summary">Marvelous 宣布，《牧场物语 来吧！风之繁华市集》全球累计出货量正式突破 100 万套。本作改编自 2008 年的《牧场物语 欢迎来到风之集市》，在画面、角色与游戏体验上全面升级，玩家可经营牧场、在每周市集摆摊，并借助风车加工与滑翔伞探索小镇。</p><div class="blk"><span class="lbl">背景</span>该作是 2008 年 NDS 原作的完全重制版，于 2025 年 8 月登陆 Switch、Switch 2 与 Steam，随后在 2026 年 5 月推出 PS5 与 Xbox Series 版本。</div><div class="blk"><span class="lbl">影响</span>「意义」 对 Marvelous 而言，这一百万销量里程碑表明该系列的重制新作在全球市场仍具号召力。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://zh.wikipedia.org/zh-hans/%E7%89%A7%E5%A0%B4%E7%89%A9%E8%AA%9E_%E4%BE%86%E5%90%A7%EF%BC%81%E9%A2%A8%E4%B9%8B%E7%B9%81%E8%8F%AF%E5%B8%82%E9%9B%86" target="_blank" rel="noopener">牧场物语 来吧！风之繁华市集 - 维基百科，自由的百科全书</a></li><li><a href="https://www.ali213.net/news/html/2026-12/1063937.html" target="_blank" rel="noopener">《牧场物语》系列最新作《牧场物语 来吧！风之繁华集市》全球累计出货...</a></li></ul></div>
+            <div class="tags">#牧场物语, #销量里程碑, #Marvelous, #模拟经营, #游戏重制</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/223958" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
