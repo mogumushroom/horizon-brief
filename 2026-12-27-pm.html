@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-27 晚报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-27 晚报</h1>
+    </div>
+    <div class="sub">从 394 条内容中精选 19 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-27-pm.html" selected>2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">基辅数千栋住宅楼供暖中断 泽连斯基警告新年前或有大规�模袭击</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">圣诞停火结束后，俄军以导弹和无人机袭击基辅，造成 1 人死亡、13 人受伤，基辅数千栋住宅楼供暖中断，部分地区断电断水</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月26日 21:24</div>
+            <p class="summary">圣诞停火结束后，俄军以导弹和无人机袭击基辅，造成 1 人死亡、13 人受伤，基辅数千栋住宅楼供暖中断，部分地区断电断水。泽连斯基警告，俄军可能在新年前发动新一轮大规模袭击。</p><div class="blk"><span class="lbl">背景</span>俄乌此前约定在 12 月 24—25 日、12 月 31 日至 1 月 1 日以及 1 月 6—7 日实施三次短暂停火；乌方曾提议改为 12 月 24 日至 1 月 8 日的连续停火。乌克兰方面还称，俄军在本轮袭击中使用了朝鲜制造的弹道导弹，并称乌方防空拦截弹仍然短缺。</div><div class="blk"><span class="lbl">影响</span>基辅市长称基础设施遭袭导致大规模停水，数千居民此前已因袭击失去供暖；人权组织警告，持续打击能源设施正使数百万平民依赖的基本服务面临风险。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://meduza.io/en/feature/2026/12/26/russia-attacks-kyiv-immediately-after-first-christmas-ceasefire-ends" target="_blank" rel="noopener">Russia attacks Kyiv immediately after first Christmas ...</a></li><li><a href="https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant" target="_blank" rel="noopener">Ukraine accuses Russia of firing North Korean missiles at ...</a></li><li><a href="https://my.ua/en/news/cluster/2026-12-26-zelenskyy-ukraine-still-short-of-air-defence-interceptors-as-russia-secures-ballistic-missiles" target="_blank" rel="noopener">Zelenskyy: Ukraine Still Short of Air Defence Interceptors as ...</a></li><li><a href="https://www.hrw.org/news/2026/12/17/ukraine-attacks-on-energy-infrastructure-threaten-essential-services" target="_blank" rel="noopener">Ukraine: Attacks on Energy Infrastructure Threaten Essential ...</a></li><li><a href="https://www.politico.eu/article/russia-targets-kyiv-after-christmas-truce-ends/" target="_blank" rel="noopener">Russia targets Kyiv after Christmas truce ends – POLITICO</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine war, #Kyiv strikes, #ceasefire collapse, #energy infrastructure, #North Korea missiles</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMi4ANBVV95cUxNTV9VUmJPVnZIZlo3dWQ0dFl0OUYzVVlvLWFtWFRnSWpEZkpVMHdGQ0hSOUtuLTJwejBFTG05SXRiT3BkZjI1aWFZWmZhVTdGSU9hM21mYVRBZjFZQWRocDQ3ZWRLSzNIdjBUMUxNYjFmd1pORzNZdlFkbktmWHRZWnVvaVRvYmRnOWx4eTcyQ3lyMU5OZTE2dnNtZFJaX0p3MlUyeHhqQ053ME80bHlKYmc2X3Q4VjVjZU1pZEJ0SWg1REFTT2pXQTNlaU1lYTc5cEdWTmV4dk5Mb3daMXpKRWtTeU9LY010WmJ6YTlJQllvTHZPeUM3MlBXMmZjQXZWS0ZHZjQyY2o3SVNGZ3Y5ckZoTm5xcXkxa2pocWtSaWJWOWJ0U195YmxNWllHS19SNWwtSmZnc3pWanEzS0N6UXRzektiOTUxbzNUaVkwbnc0RUpXTFpRZFlYczVBWFplajBqTVpPaFlUTm1hb0J6UWM3WEFmbXFnRWM5bHpRaXI1Y1l0dWRSTGIzRERqNVhuUVZuZE4xbmI3dHZJaDNOVDhJMnUtTWdfemZ5SUVtMHctaGpoWmFjbHlFd0p4WUxDMTN6TjAydEJMbXYxQ1hjSHpwRjA4ajByWGxKVWJSeVA?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">黎巴嫩真主党证实武装参谋长在以色列空袭中身亡</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">黎巴嫩真主党 12 月 27 日证实，其武装力量参谋长穆罕默德·阿里·沙拉夫（化名哈吉·阿布·伊萨…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月27日 04:25</div>
+            <p class="summary">黎巴嫩真主党 12 月 27 日证实，其武装力量参谋长穆罕默德·阿里·沙拉夫（化名哈吉·阿布·伊萨，55 岁）在以色列对黎巴嫩山省达瓦特·胡斯地区的空袭中身亡，并宣布将在黎巴嫩南部举行公开葬礼。以色列军方称此轮打击目标即为真主党武装参谋长；同一批报道还称伊朗方面表示霍尔木兹海峡以东有油轮触雷起火，但两天内的船只数量出现 11 艘与 12 艘两种说法。</p><div class="blk"><span class="lbl">背景</span>此次空袭发生在以黎停火安排期间，而真主党当时正就黎巴嫩政府发动大规模抗议，一名真主党消息人士称袭击不会阻止抗议继续。关于海峡航运，伊朗革命卫队海军在 12 月 13 日就曾宣称 5 艘油轮在霍尔木兹海峡触雷起火，美方当时对该说法表示质疑；此次的船只数量与责任方说法同样尚未获独立核实。</div><div class="blk"><span class="lbl">影响</span>一名高级军事指挥官在停火期内被击杀，可能使黎巴嫩本已脆弱的停火安排进一步承压；若霍尔木兹海峡以东商船屡遭触雷的指控得到证实，将直接威胁这条全球石油运输要道的通行安全并推高风险溢价。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know" target="_blank" rel="noopener">Israel kills Hezbollah commander, Lebanon protests suspended ...</a></li><li><a href="https://www.israelhayom.com/2026/12/27/hezbollah-chief-of-staff-abu-issa-killed-idf-strike-beirut/" target="_blank" rel="noopener">Hezbollah chief Abu Issa killed in IDF strike | Israel Hayom</a></li><li><a href="https://www.cnn.com/2026/12/26/middleeast/idf-lebanon-hezbollah-strike-latam-intl" target="_blank" rel="noopener">Israel kills Hezbollah military chief in first major attack ...</a></li><li><a href="https://www.reuters.com/world/middle-east/iran-says-five-tankers-hit-naval-mines-strait-hormuz-2026-12-13/" target="_blank" rel="noopener">Iran says mines hit five tankers in Strait of Hormuz, US ...</a></li><li><a href="https://gulfnews.com/world/mena/irgc-navy-claims-3-oil-tankers-suffered-after-striking-naval-mines-in-hormuz-1.500795626" target="_blank" rel="noopener">Explosions in Strait of Hormuz: Iran Reports Tankers Struck ...</a></li></ul></div>
+            <div class="tags">#中东局势, #黎巴嫩真主党, #霍尔木兹海峡, #伊朗, #国际油价</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE1zekhyREtTNlhmTm8yUnpqeXdKNi0xTmNZRTRzODJyWURmaXhOUEhvV2o3RXpITEluQlhBSVBrSGVFOHBfTHRJWQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">普京签署总统令，2027 年征召 28.6 万俄公民服义务兵役</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">俄罗斯总统普京签署总统令，宣布 2027 年征召 28.6 万名俄公民服义务兵役…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月27日 05:02</div>
+            <p class="summary">俄罗斯总统普京签署总统令，宣布 2027 年征召 28.6 万名俄公民服义务兵役，较 2026 年的 26.1 万人增加约 2.5 万人。俄方表示，新征召人员不会被派往乌克兰参战。</p><div class="blk"><span class="lbl">背景</span>俄罗斯每年依例进行义务兵征召，2026 年的征召人数为 26.1 万人；2027 年征召全年进行，对象为 18 至 30 岁且不在预备役的公民。外界称，这次征兵是近十年来第二大规模的年度征召。</div><div class="blk"><span class="lbl">影响</span>此次征召规模将比 2026 年扩大约一成，同时总统令还安排了部分服役期满的军人退役。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.pravda.com.ua/eng/news/2026/12/25/8069435/" target="_blank" rel="noopener">Russia to draft 286,000 people in year-round 2027 call-up ...</a></li><li><a href="https://www.kyivpost.com/post/93955" target="_blank" rel="noopener">Putin Orders Conscription of 286,000 Recruits in 2027 - KyivPost</a></li><li><a href="https://www.aol.com/articles/putin-orders-conscription-another-286-123900000.html" target="_blank" rel="noopener">Putin orders conscription of another 286,000 Russians in ...</a></li></ul></div>
+            <div class="tags">#Russia, #Ukraine War, #Military Conscription, #Putin, #International Security</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6aGZnbHVEVXlsYkRuUk1NSkljbFVoTlRFYUxPbVB0b212anJienMtdHlOMGpjbnVZSDVGYVczVXNLZDU3QW5aSU9oXzV5dUVLLThJZjY0WXkxaWdFMXFDU2toT3B0cWVa?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">刚果（金）埃博拉疫情死亡人数超过 7000 人</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">刚果（金）埃博拉疫情已造成超过 7000 人死亡，确诊病例接近 1.4 万例</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月27日 07:26</div>
+            <p class="summary">刚果（金）埃博拉疫情已造成超过 7000 人死亡，确诊病例接近 1.4 万例。世卫组织总干事访问该国并强调和平对疫情防控的重要性，中国驻当地使馆再次提醒中国公民尽快撤离。</p><div class="blk"><span class="lbl">背景</span>该疫情于 2026 年 5 月在刚果（金）和乌干达得到确认，涉及目前尚无疫苗或特效药的 Bundibugyo 型埃博拉病毒，世卫组织已宣布其构成国际关注的突发公共卫生事件。刚果（金）东部地区的暴力冲突正在阻碍卫生工作者接触受影响社区。</div><div class="blk"><span class="lbl">影响</span>据新华社报道，死亡人数已升至 7021 人，确诊病例为 13946 例，另有 3921 人康复；中国使馆的撤离提醒涉及在刚果（金）中国公民的安全安排。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.who.int/emergencies/situations/ebola-outbreak---drc-2026" target="_blank" rel="noopener">Ebola outbreak - DRC 2026 - World Health Organization (WHO)</a></li><li><a href="https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-member-state-briefing-on-ebola-outbreak-in-the-democratic-republic-of-the-congo-11-december-2026" target="_blank" rel="noopener">WHO Director-General&#x27;s opening remarks at the Member State ...</a></li><li><a href="https://news.un.org/en/story/2026/12/1169037" target="_blank" rel="noopener">‘We need peace to stop Ebola’: WHO chief warns of violence in ...</a></li></ul></div>
+            <div class="tags">#Ebola outbreak, #DRC, #Global health, #WHO, #Evacuation advisory</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9ZeFVsM29WS0M4bV83c0Q0dUN4dnZ4T3g3YnBsem9pR2Q0a1FXZ3ZLd3lfRmw3OTBkc3Q1dUlkWERlWG1yMUVuS2xiaDlnTTZEdk5UcmE4RUFkX1dyZ0o1bVktUkVFZnJOVDk1M203ZDV0cjA?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">幽灵外卖之后，该查查“幽灵食材”了</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 24 日，山东广播电视台《关注》栏目曝光美团旗下餐饮供应链平台快驴进货：一款宣称“无硫磺熏”的山柰送检后二氧化硫…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月27日 05:34</div>
+            <p class="summary">12 月 24 日，山东广播电视台《关注》栏目曝光美团旗下餐饮供应链平台快驴进货：一款宣称“无硫磺熏”的山柰送检后二氧化硫残留达 743 毫克/公斤，而按国家标准，作为调味品的山柰不得使用二氧化硫；商家提供的合格检测报告还与检测机构留存的原件不一致，供货商起初否认在该平台开过店。截至发稿，快驴未公布涉事山柰的销售范围、流向餐饮商家的数量及同批次商品召回情况，相关责任仍待监管部门核实。</p><div class="blk"><span class="lbl">背景</span>今年 4 月，美团、京东、淘宝等 7 家电商平台刚因“幽灵外卖”系列案被罚没 35.97 亿元，此前整治多聚焦餐厅资质；5 月 20 日起施行的网络食品销售新规要求平台至少每 6 个月核验更新一次入网销售者的登记信息，并通过技术识别、实地核查等方式进行实质性审查。快驴采取自营加平台模式，商品超过 5 万个 SKU，供应链端的食品安全把关由此成为新的行业课题。</div><div class="blk"><span class="lbl">影响</span>直接受影响的是大量依赖快驴等面向商家的采购平台的中小餐馆、食堂和养老机构：一旦问题食材未及时召回，可能同时波及数十家门店，而终端消费者既不知道食材来自快驴，也无从追溯或评价。</div>
+            <div class="tags">#食品安全, #美团快驴, #餐饮供应链, #幽灵外卖, #消费者权益</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4917357.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">字节 Seed 负责人吴永辉被曝将离职，梁汝波已亲自兼管模型团队</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">多家媒体援引知情人士称，2025 年 2 月从谷歌加入字节跳动、担任 Seed 基础研究负责人的吴永辉…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月27日 05:24</div>
+            <p class="summary">多家媒体援引知情人士称，2025 年 2 月从谷歌加入字节跳动、担任 Seed 基础研究负责人的吴永辉，在加入约 22 个月后将在 2026 年 12 月离职并返回硅谷，字节跳动尚未公开确认。此前 12 月 8 日，字节 CEO 梁汝波宣布亲自兼任 Seed Model 负责人，吴永辉等九位负责人改为直接向他汇报。</p><div class="blk"><span class="lbl">背景</span>字节 2023 年成立 Seed，豆包用户规模领先，但底层模型未同步领跑；2025 年初 DeepSeek-R1 引起关注后，吴永辉被引入负责长期前沿研究。随后 AI Lab 于 2025 年 4 月并入 Seed，Seed 原负责人朱文佳于同年 10 月改为向吴永辉汇报，基础研究与模型应用交由他统筹。</div><div class="blk"><span class="lbl">影响</span>这次人事变动直接涉及 Seed 上千名研究员的汇报关系与字节大模型研发节奏；由于字节尚未发布正式公告，接任安排和后续组织调整仍有待观察。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261225A09KTC00" target="_blank" rel="noopener">字节跳动核心大模型团队Seed负责人吴永辉传出即将离职消息</a></li><li><a href="https://finance.sina.com.cn/jjxw/2026-12-24/doc-inkfhcac7503921.shtml" target="_blank" rel="noopener">曝字节跳动Seed吴永辉即将离职_新浪财经_新浪网</a></li></ul></div>
+            <div class="tags">#字节跳动, #大模型, #AI人才竞争, #高管变动, #科技行业</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4917356.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">50 余家支付机构银企直连接口遭 AI 入侵，金蝶用友 ERP 被卷入资金安全质疑</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 26 日晚财新披露，50 多家第三方支付机构的银企直连业务端口结算账户遭黑客借助 AI 工具入侵…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月27日 03:13</div>
+            <p class="summary">12 月 26 日晚财新披露，50 多家第三方支付机构的银企直连业务端口结算账户遭黑客借助 AI 工具入侵，个别企业账户被盗划数百万元，最近一波攻击发生在 12 月 24 日夜间。据支付行业人士说法，受害企业多数使用金蝶、用友等 ERP 系统并开通银企直连，攻击者被指经系统漏洞进入企业侧、再借直连接口向银行下发划款指令。厂商漏洞与警方结论目前均无公开认定，金蝶、用友截至发稿未回应，归因仍待证实。</p><div class="blk"><span class="lbl">背景</span>银企直连以证书签名作为合法印鉴，企业侧一旦失守，带“合法签名”的指令便难以与正常付款区分；用友 NC、金蝶云星空等产品过去几年曾被通报高危远程代码执行漏洞，大量私有化老版本与二次开发代码长期留在客户机房。财新称这是 2026 年 9 月末以来全球黑客借 AI 密集攻击金融系统潮中的首个中国大陆案例，攻击者通过企业 ERP、OA 系统漏洞进入后篡改代码下发划款指令。</div><div class="blk"><span class="lbl">影响</span>短期难见大规模客户流失，但企业客户与银行在新签、升级和合同安全条款上可能更保守，厂商还需承担存量客户的排查加固成本——此时金蝶利润刚刚转正，用友 2026 年前三季度亏损 12.47 亿元、经营现金流为负，安全与 AI 研发开支同时压来。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.caixin.com/2026-12-26/102519369.html" target="_blank" rel="noopener">黑客借助AI攻击多家银企直联支付账户 有企业被盗划数百万元 (含视频)_...</a></li></ul></div>
+            <div class="tags">#网络安全, #金融安全, #银企直连, #金蝶用友, #AI攻击</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4917331.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">上海出租汽车新规落地一周：双证司机日流水过千，无证司机退车离场</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 20 日，新修订的《上海市出租汽车条例》施行，将巡游出租车与网约车纳入同一监管框架…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月27日 01:47</div>
+            <p class="summary">12 月 20 日，新修订的《上海市出租汽车条例》施行，将巡游出租车与网约车纳入同一监管框架，要求平台核验“人证”“车证”并实行总量调控。落地一周，上海出现打车难、打车贵现象，双证合规司机订单和收入上升，一名司机 12 月 21 日日流水达 1070.3 元；无证司机则被限制接单或退车转行。</p><div class="blk"><span class="lbl">背景</span>上海旧版出租汽车条例制定于 1995 年，2023 年最近一次修订仍未纳入网约车，网约车长期主要依靠层级较低的部门规章和文件约束。新条例于 2026 年 11 月 20 日通过、12 月 20 日起施行，是较早将巡游出租车、网约车、网约车平台和聚合平台纳入同一法规框架的地方条例。</div><div class="blk"><span class="lbl">影响</span>直接影响上海通勤乘客和网约车司机：12 月 20 日至 22 日，市场特惠低价订单数量较上周同期下降约 60%，不含专车品类的网约车每公里运价小幅上涨约 0.2 元；双证司机订单与收入上升，无证司机被限制接单或退车。针对网传“清退八万辆网约车”的说法，官方已就运力供应问题作出回应。</div><div class="blk"><span class="lbl">舆论与讨论</span>新规落地后舆论分化明显：乘客抱怨打车难、打车贵，合规司机支持清退无证运力，无证司机则面临退车转行。</div><div class="cmt"><span class="cmt-who">上海 · 双证合规网约车司机</span><span class="cmt-txt">支持清退无证运力，认为如果双证司机和无证司机待遇相同，就没人愿意合规；其日流水从约 550 元升至 700 元以上，最高超过 1000 元。</span></div><div class="cmt"><span class="cmt-who">宁夏 · 前上海网约车司机</span><span class="cmt-txt">因人证、车证不全被平台限制出车，退车后返回老家，认为其他平台单子少、顺风车也赚不到多少钱。</span></div><div class="cmt"><span class="cmt-who">上海 · 媒体实测</span><span class="cmt-txt">虹桥枢纽有乘客等网约车近 1 小时；静安寺、淮海中路等地等待半小时以上仍无司机接单。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261129A09HR800" target="_blank" rel="noopener">上海市出租汽车条例，12月20日起施行，出租车和网约车“并轨”！</a></li><li><a href="https://news.qq.com/rain/a/20261124A06DFE00" target="_blank" rel="noopener">《上海市出租汽车条例》将于12月20日起施行！_腾讯新闻</a></li><li><a href="https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261221_4230210.html" target="_blank" rel="noopener">上海出租汽车网约车一体化监管-交通要闻-中华人民共和国交通运输部</a></li><li><a href="https://news.qq.com/rain/a/20261221A086O800" target="_blank" rel="noopener">上海出租车新规实施，官方回应“打车难”“8万辆大牌车被清退”：运力供应...</a></li><li><a href="https://news.cctv.cn/2026/12/22/ARTIiiw3AdJVcVZaeeofysGJ261222.shtml" target="_blank" rel="noopener">严查人车不符、拒载议价！上海出租车网约车新规来了_新闻频道_央视网 ...</a></li><li><a href="https://www.sohu.com/a/1118920874_161795" target="_blank" rel="noopener">上海新规落地，“早高峰打车等待时间变长”热议，记者实测；官方披露：...</a></li></ul></div>
+            <div class="tags">#网约车合规化, #上海出租汽车条例, #打车难, #网约车司机生计, #城市交通监管</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4917308.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">淄博 13 岁少年遭 6 人殴打，家长称视频被指“灭失”后外传并起诉派出所</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">山东淄博刘先生反映，其 13 岁儿子小刘 2 月 9 日在张店区儿童公园遭 6 名同龄人殴打</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 知乎热榜 · 12月27日 11:00</div>
+            <p class="summary">山东淄博刘先生反映，其 13 岁儿子小刘 2 月 9 日在张店区儿童公园遭 6 名同龄人殴打；4 月初警方出具 7 份《不予行政处罚决定书》，以涉事者均不满 14 岁为由责令监护人严加管教。刘先生称，文书中将其子写成殴打他人者，民警还告知现场视频已灭失，但两个月后相关视频在同学群传播；他已因此起诉体育场派出所。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 按治安管理处罚法第十二条，已满 12 周岁不满 14 周岁者违反治安管理不予处罚，但应责令监护人严加管教；特定情形下还应予以训诫，并可责令监护人接受家庭教育指导。办案程序上，公安机关办理行政案件须依法调查取证、保障当事人合法权益。
+「影响范围」 此事直接影响刘先生一家及涉事未成年人家庭，也关系到公众对未成年人暴力处置、证据保全和基层执法公信力的信任。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://xgzy.hbfy.gov.cn/DocManage/ViewDoc?docId=ecad4e56-f276-49fb-bf4a-4f090ddc32b6" target="_blank" rel="noopener">事关孩子！新《治安管理处罚法》未成年人条款解读</a></li><li><a href="https://app.mps.gov.cn/gdnps/files/c8279297/9141816.pdf" target="_blank" rel="noopener">公安机关办理行政案件程序规定《公安机关办理行政案件程序规定》（公安部令第125号）公安机关办理行政案件程序规定 （2020修订）公安机关办理行政案件程序规定（2018年修订）【2018-11-25】公安机关办理行政案件程序规定_公安部_中国政府网公安机关办理行政案件程序规定 (一）</a></li></ul></div>
+            <div class="tags">#未成年人暴力, #校园霸凌, #警方失职, #证据灭失, #执法问责</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.zhihu.com/question/2120212078267065143" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">2026 年前 11 个月规模以上工业企业利润同比增长 14.8%</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">国家统计局 12 月 27 日发布的数据显示…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月27日 08:29</div>
+            <p class="summary">国家统计局 12 月 27 日发布的数据显示，2026 年 1—11 月全国规模以上工业企业实现利润总额 74548.5 亿元，同比增长 14.8%；其中，电子行业利润同比增长 1.0 倍，带动作用明显。</p><div class="blk"><span class="lbl">背景</span>官方解读由工业司首席统计师于卫宁作出。作为月度对比，11 月当月规模以上工业企业利润同比增长 4.9%。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966160.html" target="_blank" rel="noopener">2026年1—11月份全国规模以上工业企业利润增长14.8%</a></li></ul></div>
+            <div class="tags">#China economy, #industrial profits, #National Bureau of Statistics, #macroeconomic data</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOcjBySnNOQWhMLWhyWEdXRi1VNDJBNmVaZ0pKQUM1ekY5eXNrTDdkRzFIOURhUUhnaXdpenRJN3lMUzlfVjVoRFNMMTlRNlRvYjZaRmloNDJQejhac1l4Rk10bjNSdDFadWtCRDdXalBWdTQ5Mmprb0dGTGRNdmdMR1hCTGwxZERIQjVrcg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">前 11 月 20 万元以上汽车品牌销量：小米 38.79 万辆反超宝马居第二</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">第三方数据机构中汽数研发布的终端零售数据显示，2026 年 1-11 月，起售价 20 万元以上的汽车品牌中…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 知乎热榜 · 12月27日 11:00</div>
+            <p class="summary">第三方数据机构中汽数研发布的终端零售数据显示，2026 年 1-11 月，起售价 20 万元以上的汽车品牌中，小米以 38.79 万辆排名第二，同比增长 7.3%，超过宝马的 37.62 万辆（同比下降 21.4%）；特斯拉以 44.45 万辆居首，但同比下降 16.4%。</p><div class="blk"><span class="lbl">背景</span>该榜单按品牌统计起售价 20 万元以上的累计零售量，统计范围含燃油车，因此覆盖的是传统豪华品牌的定价区间。同一榜单中，奔驰、宝马、奥迪同比降幅均超过 20%，而极氪、蔚来、小鹏同比分别增长 59.5%、48.1%和 51.1%。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.yiche.com/zhai/2850818/" target="_blank" rel="noopener">Model Y中汽数研发布了2026年1-11月份20万以上品牌_易车</a></li></ul></div>
+            <div class="tags">#中国汽车市场, #新能源汽车, #小米汽车, #豪华车市场, #汽车销量</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.zhihu.com/question/2119496449226569316" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">茅台明确 2027 年渠道全面转向消费者，代售佣金最高档提至 8%</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">12 月 26 日，贵州茅台在贵阳召开的 2027 年全国渠道商会明确…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月27日 07:05</div>
+            <p class="summary">12 月 26 日，贵州茅台在贵阳召开的 2027 年全国渠道商会明确，2027 年茅台酒渠道将全面转向以消费者为中心的“向 C”路径，代售制渠道商佣金按超额累进计算、最高档提至 8%。</p><div class="blk"><span class="lbl">背景</span>此次会议的主题是“以消费者为中心，全面推动渠道转型、服务跃升”；所谓代售，指货权不转移给渠道商、渠道商靠销售提成获利，茅台将合作分为“物权转移”和“物权不转移”两种模式。</div><div class="blk"><span class="lbl">影响</span>报道显示，新规则下渠道商完成基础销售额的部分按 5%计提佣金，超出部分按更高档递增，收入与销售表现直接挂钩；茅台称此举意在推动渠道商向品牌运营商转型。</div><div class="blk"><span class="lbl">舆论与讨论</span>公开讨论中，渠道商一方对“全面向 C”后自身角色表达疑虑。</div><div class="cmt"><span class="cmt-who">中国 · 雪球渠道商</span><span class="cmt-txt">其在与会时公司的获奖发言中提到，参加贵阳 2027 年全国渠道商会并拿到 2026 年度“先进合作伙伴奖”，但更在意“全面向 C，我们的价值在哪里”。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261226A0FWUB00" target="_blank" rel="noopener">茅台召开茅台酒全国渠道商会，定调2027年全面向C路径</a></li><li><a href="https://www.thepaper.cn/newsDetail_forward_34794610" target="_blank" rel="noopener">茅台明确代售制“赛马”规则，渠道商佣金最高档提至8%_10%公司_澎湃新闻...</a></li><li><a href="https://www.sohu.com/a/1120249349_313745" target="_blank" rel="noopener">茅台提高2027年代售佣金，最高8%_合作_商中_模式</a></li><li><a href="https://m.jrj.com.cn/madapter/finance/2026/12/26183659669663.shtml" target="_blank" rel="noopener">茅台2027年代售制茅台酒渠道商佣金最高8%，实行赛马机制和超额累进激...</a></li><li><a href="https://finance.eastmoney.com/a/202612263965117473.html" target="_blank" rel="noopener">茅台来年加码代售制：采取赛马机制 渠道商佣金最高8%</a></li></ul></div>
+            <div class="tags">#贵州茅台, #渠道改革, #白酒行业, #经销商, #公司战略</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QVHBUMllkV0p6UGR1NFQyOWZydXFYdDMzY3VaY3NocHJBbEdycGNuNnJBQ0oxRFJJbWg1X01jb0RmWkF6VnpqZVhlS2FBTUdBc1NuU2FiVzJpYWpyZmtSTzNFR1paUQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">中国天楹辽源项目首批 1000 吨绿色甲醇启运，将出口欧洲</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">12 月 26 日，中国天楹辽源风光储氢基产品一体化项目首批 1000 吨绿色电制甲醇于吉林辽源装车发运，产品将出口欧洲…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月27日 00:20</div>
+            <p class="summary">12 月 26 日，中国天楹辽源风光储氢基产品一体化项目首批 1000 吨绿色电制甲醇于吉林辽源装车发运，产品将出口欧洲，报道称这是东北地区首个规模化绿电制甲醇项目的首次交付。</p><div class="blk"><span class="lbl">背景</span>该项目被报道为国内首个全链条贯通的纯“绿氢+二氧化碳”路线规模化电制甲醇项目；2026 年 9 月设备安装与系统联调同步推进，此次首批产品由 10 辆罐车装车发出。</div><div class="blk"><span class="lbl">影响</span>该批货物出口欧洲，意味着中国天楹的绿色甲醇业务从建设阶段转入实际供货，但 1000 吨的首批交付量，与公司提出的力争 2030 年形成百万吨级供货量相比仍属起步。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="http://jl.xinhuanet.com/20261226/887c05ebf19b4edeac0ec9f42bec9691/c.html" target="_blank" rel="noopener">吉林辽源1000吨绿色电制甲醇将出口欧洲-新华网</a></li><li><a href="https://www.jl.gov.cn/yaowen/202612/t20261226_3697998.html" target="_blank" rel="noopener">中国天楹辽源风光储氢基产品一体化项目首批绿色甲醇交付启运</a></li><li><a href="https://news.qq.com/rain/a/20260920A0CZ7900" target="_blank" rel="noopener">中国天楹辽源项目即将投产，国内首个纯电制甲醇规模化项目全链条贯通</a></li><li><a href="https://www.cinic.org.cn/zgzz/qy/1656233.html" target="_blank" rel="noopener">中国天楹辽源项目进入全面试生产 绿色甲醇全产业链迈向实物产能落地 -...</a></li><li><a href="https://www.jl.gov.cn/szf/zwhd/202612/t20261226_3697998.html" target="_blank" rel="noopener">中国天楹辽源风光储氢基产品一体化项目首批绿色甲醇交付启运</a></li></ul></div>
+            <div class="tags">#绿色甲醇, #中国天楹, #新能源, #氢能, #出口</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IMVFpY1EtYk9iQlU3c3hobHRXWHlJS3Q5aG84VFhjaE5wcHd5TnYxT3JRQmFub2FzLWNZQkM0YmJ0eHNmSFJITlVEbF9CVEg1V1Q3Rm03QkZZWjk0VTBReQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">ARC-AGI-3 高分从 0.5% 升至 GPT-6 Astra 的 100%</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据《纽约时报》报道，AI 代理在 ARC-AGI-3 互动推理基准上的高分从 2026 年 3 月测试发布时的 0.5%…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月27日 07:01</div>
+            <p class="summary">据《纽约时报》报道，AI 代理在 ARC-AGI-3 互动推理基准上的高分从 2026 年 3 月测试发布时的 0.5% 升至 GPT-6 Astra 发布后的 100%。报道称，该模型不仅追平而且超过了人类表现。ARC-AGI-3 由 François Chollet 设计，以一组互动游戏测试 AI 代理在陌生环境中的解题能力。该报道未说明测试所用的 harness、推理档位和成本，也未提供独立复现结果。</p><div class="blk"><span class="lbl">背景</span>ARC-AGI-3 是 ARC Prize 的互动推理基准，代理需要在不熟悉的游戏环境中自行探索、当场确定目标、建立可调整的世界模型并持续学习，而不是解答静态题目。ARC Prize 将 100% 定义为代理能以与人类相当的效率通关每一个游戏，因此得分反映的是交互任务中的效率，而非传统问答准确率。</div><div class="blk"><span class="lbl">影响</span>这一成绩对评测口径提出了直接要求：ARC Prize 记录显示，GPT-6 Astra 在 Standard harness、最高推理档位下的最佳半私有测试集成绩为 62.7%，评测成本为 27,046 美元；在 Provider Adapter harness、高推理档位下则为 99.9%，成本为 18,817 美元。计划引用、比较或复现这一成绩的团队需要同时报告 harness、推理档位和成本，否则会把不同条件下的分数当成可直接比较的能力指标。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://arcprize.org/arc-agi/3" target="_blank" rel="noopener">ARC-AGI-3</a></li><li><a href="https://arcprize.org/results/openai-gpt-6-astra" target="_blank" rel="noopener">GPT-6 Astra - ARC-AGI Results</a></li></ul></div>
+            <div class="tags">#AI benchmarks, #ARC-AGI, #AI progress, #GPT-6 Astra, #machine learning</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261227/p6#a261227p6" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">SK 海力士提前量产 8 层 32GB HBM4E</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">SK 海力士表示，已提前开始量产 8 层、32GB 的 HBM4E 高带宽内存，这是其下一代 HBM 产品，时间早于原计划</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月27日 05:50</div>
+            <p class="summary">SK 海力士表示，已提前开始量产 8 层、32GB 的 HBM4E 高带宽内存，这是其下一代 HBM 产品，时间早于原计划。彭博社报道称，此举正值 SK 海力士与三星的竞争升温。该报道未披露量产规模、良率、客户认证或价格等细节。</p><div class="blk"><span class="lbl">背景</span>据 SBS 报道，SK 海力士今年 6 月已向客户提供 12 层、48GB 的 HBM4E 样品，并同时准备 8 层版本，以应对客户路线可能出现的变化。本次提前量产的 8 层、32GB 产品，是这一双线准备的后续落地。</div><div class="blk"><span class="lbl">影响</span>对 AI 芯片厂商而言，8 层、32GB 的 HBM4E 提前量产意味着这一规格可以更早进入供应和验证流程；但公告未给出良率、客户认证和实际出货量，这些因素仍会决定其能否转化为可用产能。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008910952" target="_blank" rel="noopener">SK hynix Completes Development of 7th-Generation HBM4E ...</a></li><li><a href="https://www.prnewswire.com/news-releases/sk-hynix-completes-development-and-begins-mass-production-of-hbm4e-302975041.html" target="_blank" rel="noopener">SK hynix Completes Development and Begins Mass Production of ...</a></li></ul></div>
+            <div class="tags">#HBM4E, #SK Hynix, #semiconductors, #AI hardware, #memory</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261227/p1#a261227p1" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">OpenAI 称以新上同调理论证明完整 BSD 猜想</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">OpenAI 更新官方数学研究仓库，发布 8 篇手稿…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 知乎热榜 · 12月27日 11:00</div>
+            <p class="summary">OpenAI 更新官方数学研究仓库，发布 8 篇手稿，声称证明完整的 Birch–Swinnerton-Dyer（BSD）猜想，并将结论推广到任意数域上的阿贝尔簇。与 12 月 19 日公布的秩猜想证明不同，这批手稿进一步给出 L 函数在中心点的首个非零泰勒系数，并系统引入名为 Synthetic Arithmetic Cohomology（合成算术上同调）的新理论，其中 4 篇专门阐述其构造、与 Galois 上同调的比较，以及周期、高度与调节子和阿贝尔簇的 L 函数。上述内容均为 OpenAI 的声称，相关成果仍有待数学界独立审查。</p><div class="blk"><span class="lbl">背景</span>此前，OpenAI 于 2026 年 12 月 19 日发布由内部模型生成的 896 页手稿，声称解决有理数域上所有椭圆曲线的 BSD 秩情形；其 Lean 证明于 12 月 20 日通过 Andrew Sutherland 的机器检查，但手稿本身尚未经过同行审查。当时提交的 4 篇手稿及仓库 README 被形容为“raw research data”，并提示未形式化的结果可能存在问题；此次则把目标从秩情形扩展到完整 BSD 猜想及数域上的阿贝尔簇。</div><div class="blk"><span class="lbl">影响</span>在独立审查完成前，算术几何研究者不能把该证明或合成算术上同调当作已确立的结果使用；任何基于 L 函数首项系数或阿贝尔簇推广的后续工作，都需要先核对审查状态和证明细节。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://math.observer/breakthroughs/openai-bsd-rank-conjecture-claim-2026/" target="_blank" rel="noopener">OpenAI releases a claimed proof of the rank part of the Birch ...</a></li><li><a href="https://aiincontext.com/articles/openai-s-ai-written-bsd-rank-proof-covers-every-elliptic-curve-over-q" target="_blank" rel="noopener">OpenAI’s AI-Written Proof of the BSD Rank Conjecture</a></li></ul></div>
+            <div class="tags">#OpenAI, #BSD conjecture, #arithmetic geometry, #AI for mathematics, #research verification</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.zhihu.com/question/2120539458550358185" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">dav1d 1.6.0 Concorde 发布：减少线程空唤醒</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">dav1d 1.6.0（代号“Concorde”）已发布，这是 VideoLAN 社区 AV1 软件解码器的一次性能更新…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · ksec · 12月27日 06:48 · <a href="https://news.ycombinator.com/item?id=51071146">社区讨论</a></div>
+            <p class="summary">dav1d 1.6.0（代号“Concorde”）已发布，这是 VideoLAN 社区 AV1 软件解码器的一次性能更新，重点是减少线程调度中的不必要唤醒。社区评论按 1.5.5 的行为解释：线程领取任务时会唤醒另一个线程，后者加锁检查队列后常常无任务可做，只能再次睡眠。该版本面向使用 dav1d 进行软件 AV1 解码的播放器、应用和集成方，但现有材料未给出完整基准，实际收益取决于线程配置和工作负载。</p><div class="blk"><span class="lbl">背景</span>dav1d 是 VideoLAN 社区与 FFmpeg 社区共同开发的 AV1 开源解码器，定位为小型、快速、可移植且正确。1.6.0 是“Concorde”系列的首个版本。据相关报道，该版本引入无锁调度器，在 64 线程下约快 40%，并将 1080p 内存占用降低 6%–17%。</div><div class="blk"><span class="lbl">影响</span>AV1 硬件解码自 2020 年起已在 NVIDIA、AMD 和 Intel 显卡上成为标准，Android 旗舰自 2022 年起支持，智能电视和 Apple 芯片也已跟进。因此，这次减少线程空唤醒的优化主要影响仍依赖软件 AV1 解码的设备或软件回退路径；已启用硬件 AV1 解码的设备通常不经过 dav1d 的这套线程调度。</div><div class="blk"><span class="lbl">舆论与讨论</span>评论总体认为这是一次有价值的性能提升，讨论集中在两点：线程空唤醒是否与 PostgreSQL LISTEN/NOTIFY 的历史问题同源，以及硬件解码普及后多线程优化还有多大现实意义。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">1.5.5 里线程每次取任务都会唤醒另一个线程，后者加锁查队列，多数时候没活干又睡回去；这与 PostgreSQL 19 之前 LISTEN/NOTIFY 的同类唤醒开销很像。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">AV1 已经由硬件解码，不清楚线程数量为什么还重要。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">虽然还没到 Opus 那种“比声音还快”的程度，但确实比 1.5.x 快，这就够了。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://innovative-production.jp/en/news/dav1d-1-6-0-concorde-av1-video-decoder-faster-youtube-netflix-easy-note-guide" target="_blank" rel="noopener">Faster Than Any Animal? Meet &#x27;dav1d 1.6.0 Concorde&#x27;, the Free ...</a></li><li><a href="https://www.videolan.org/projects/dav1d.html" target="_blank" rel="noopener">dav1d - dav1d is an AV1 decoder - VideoLANdav1d 1.6.0 Concorde | Jean-Baptiste KempfReleases · videolan/dav1d · GitHubGitHub - videolan/dav1d: A read-only mirror of dav1d source ...Releases · VideoLAN / dav1d · GitLabdA 1d - VideoLAN</a></li><li><a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/" target="_blank" rel="noopener">dav1d 1.6.0 Concorde | Jean-Baptiste Kempf</a></li><li><a href="https://www.forasoft.com/learn/video-encoding/articles/av1-state-2026" target="_blank" rel="noopener">AV1 Hardware Support in 2026: Encode, Decode, Release Date</a></li></ul></div>
+            <div class="tags">#dav1d, #AV1, #video decoding, #performance optimization, #open source</div>
+            <div class="actions">
+              <a class="btn-link" href="https://jbkempf.com/blog/2026/dav1d-1.6.0/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">Caixin：AI 工具攻击逾 50 家中国支付机构结算账户</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据 Caixin 报道、经 Bloomberg 转述…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月27日 06:30</div>
+            <p class="summary">据 Caixin 报道、经 Bloomberg 转述，攻击者在圣诞假期周末利用 AI 工具攻击了与中国 50 多家第三方支付机构关联的结算账户，其中一家公司损失数百万元人民币。报道还称，同一周末亚洲多地出现针对新目标的攻击，范围从中国支付系统延伸到日本政府数据。目前公开报道摘要未披露 AI 工具的具体类型、攻击入口、受影响机构名单或损失总额。</p><div class="blk"><span class="lbl">背景</span>第三方支付机构是持牌的非银行支付服务商，结算账户通常用于归集和划转商户交易资金，因而成为资金盗取的高价值目标。Caixin 于 12 月 26 日援引行业消息人士报道了此次事件，Reuters 和 Bloomberg 随后在 12 月 27 日转述；现有公开摘要未给出攻击的技术细节或受影响机构名称。</div><div class="blk"><span class="lbl">影响</span>对通过上述支付机构收单或结算的商户，直接行动是核对圣诞假期前后的结算流水与到账记录，并对异常转账、账户变更和验证要求提高警惕；报道未点名具体机构，也未说明客户资金是否受到影响。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.business-standard.com/world-news/ai-driven-cyberattacks-hit-china-s-payment-firms-on-christmas-eve-126122700172_1.html" target="_blank" rel="noopener">AI-driven cyberattacks hit China&#x27;s payment firms on Christmas Eve</a></li><li><a href="https://whbl.com/2026/12/26/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports/" target="_blank" rel="noopener">AI-powered hack hits over 50 Chinese payment firms, Caixin ...</a></li><li><a href="https://www.explainx.ai/blog/ai-assisted-attack-50-chinese-payment-firms-caixin-settlement-accounts-claimed-vs-verified-december-2026" target="_blank" rel="noopener">AI Attack on 50+ Chinese Payment Firms: Claimed vs Verified ...</a></li></ul></div>
+            <div class="tags">#cybersecurity, #AI security, #payments, #China, #financial crime</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261227/p5#a261227p5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-19">
+          <summary>
+            <div class="card-head">
+              <span class="num">19</span>
+              <span class="title">TES 官宣 JackeyLove 离队，七年滔搏生涯落幕</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">12 月 27 日，TES 官方宣布下路选手 JackeyLove 即日起离队…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 知乎热榜 · 12月27日 11:00</div>
+            <p class="summary">12 月 27 日，TES 官方宣布下路选手 JackeyLove 即日起离队，结束自 2020 年春季加盟以来在队的七个赛季。俱乐部以长文回顾其从 LPL 千杀到四千杀、八次联赛决赛和五次世界赛的历程，他未来是否继续征战随即引发热议。</p><div class="blk"><span class="lbl">背景</span>JackeyLove 于 2020 年春天带着 IG 时期的冠军履历加盟当时尚未夺得银龙杯的 TES，并在 2022、2025 两度续约；此次离队也意味着 TES 的 S16 世界赛五人组已全部离开，而他本人表示暂别赛场而非退役。</div><div class="blk"><span class="lbl">影响</span>随着 JackeyLove 离开，TES 的 S16 世界赛五人组与 2025 先锋赛班底均已全部离队，队伍进入彻底重建；明星 AD 暂别赛场也让新赛季 LPL 下路格局与转会市场少一大看点、多一层变数。</div><div class="blk"><span class="lbl">舆论与讨论</span>知乎讨论集中在如何评价 JackeyLove 的七年 TES 生涯，以及他会不会继续征战；高光、遗憾与去向均被反复提及，目前来看他可能转向暂别赛场而非退役，未来去向仍有变数。</div><div class="cmt"><span class="cmt-who">中国 · 知乎网友</span><span class="cmt-txt">认为他在 TES 最辉煌的时段其实是刚加盟时，带着 S8 冠军和 S9 四强身份到来，外界期待值最高。</span></div><div class="cmt"><span class="cmt-who">官方/当事方回应</span><span class="cmt-txt">离队感言称今后无论在哪都会继续支持 TES。</span></div><div class="cmt"><span class="cmt-who">中国 · 媒体分析（未经官方证实）</span><span class="cmt-txt">有消息称他 11 月已拒绝 2027 年的全部邀请，是暂时休息后复出还是彻底转向，尚无定论。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.sohu.com/a/1120450298_122066679" target="_blank" rel="noopener">JackeyLove正式离队TES！七年滔搏岁月终章：从上海春日到利雅得金雨，...</a></li><li><a href="https://news.qq.com/rain/a/20261227A09Q2500" target="_blank" rel="noopener">S16 TES全员离队，JackeyLove：无论在哪，还会支持TES</a></li><li><a href="https://www.ali213.net/news/html/2026-12/1064841.html" target="_blank" rel="noopener">讲不出再见！TES宣布明星选手JackeyLove离队_游侠网 Ali213.net</a></li><li><a href="https://bbs.hupu.com/644954573.html" target="_blank" rel="noopener">JackeyLove离队后，25先锋赛TES五人组已全部离开TES-英雄联盟丨LPL-虎...</a></li><li><a href="https://news.qq.com/rain/a/20261227A09Q2500" target="_blank" rel="noopener">S16 TES全员离队，JackeyLove：无论在哪，还会支持TES</a></li><li><a href="https://www.zhihu.com/question/2120501725870167058" target="_blank" rel="noopener">TES 官宣 Jackeylove 离队，如何评价他在队的七年生涯？未来他还会继...</a></li><li><a href="https://www.sohu.com/a/1120472212_122001004" target="_blank" rel="noopener">JackeyLove离队震撼LPL！曾誓言在TES打到退役，今何去何从？_战队_未...</a></li><li><a href="https://news.qq.com/rain/a/20261227A09Q2500" target="_blank" rel="noopener">S16 TES全员离队，JackeyLove：无论在哪，还会支持TES</a></li></ul></div>
+            <div class="tags">#esports, #LPL, #JackeyLove, #TES, #player transfer</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.zhihu.com/question/2120501725870167058" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
