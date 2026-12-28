@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-29 早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-29 早报</h1>
+    </div>
+    <div class="sub">从 298 条内容中精选 19 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-29-am.html" selected>2026-12-29 早报</option><option value="2026-12-28-pm.html" >2026-12-28 晚报</option><option value="2026-12-28-daily.html" >2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">特朗普称美军对古巴发动“精确打击”，古巴宣布断交</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普称，美军在其指示下对古巴发动“精确打击”，摧毁了哈瓦那一处军事设施及“数量相当庞大”的武器</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · BBC中文 · 12月28日 14:43</div>
+            <p class="summary">美国总统特朗普称，美军在其指示下对古巴发动“精确打击”，摧毁了哈瓦那一处军事设施及“数量相当庞大”的武器。古巴随后宣布与美国断绝外交关系，并表示进入“全面战备状态”，拒绝美方关于其武器项目构成威胁的说法。</p><div class="blk"><span class="lbl">背景</span>美方称此次行动针对古巴的无人机和导弹项目，目的是将其“消除”；袭击目标包括哈瓦那港一处被称做船厂（EMI）的军工设施。此前数月美国持续加码对古经济制裁，媒体亦多次报道特朗普可能下令采取针对古巴政府的行动。</div><div class="blk"><span class="lbl">影响</span>应中国和俄罗斯要求，联合国安理会定于 12 月 29 日召开紧急会议讨论此事，法国、墨西哥、巴西等多国已公开谴责美方行动。美国延长古巴空域飞行限制，多家航空公司改道、停飞或取消往返古巴的航班；中国外交部与驻古巴使馆提醒中国公民近期暂勿前往古巴。</div><div class="blk"><span class="lbl">舆论与讨论</span>海外社区舆论几乎一边倒地谴责美国对古巴动武，核心分歧在于行动是否合法，以及是否意在转移国内政治视线；美国国内则出现民主党议员批评总统绕过国会的对立声音。</div><div class="cmt"><span class="cmt-who">海外 · Lemmy c/world 网友</span><span class="cmt-txt">世界应当孤立并制裁美国。</span></div><div class="cmt"><span class="cmt-who">美国 · Lemmy c/world 网友</span><span class="cmt-txt">作为美国人，请尽管这么做——这些寡头唯一听得懂的语言就是钱，我们底层已经没什么可失去的了。</span></div><div class="cmt"><span class="cmt-who">海外 · Lemmy c/world 网友</span><span class="cmt-txt">把爱泼斯坦文件与总统对外动武放在一起看，“转移视线”的关联太明显，难以忽视。（此类说法属网友未经证实的推测）</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.euronews.com/2026/12/28/trump-says-us-launched-precision-strike-against-cuba" target="_blank" rel="noopener">Trump says US launched &#x27;precision&#x27; strike against Cuba</a></li><li><a href="https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration" target="_blank" rel="noopener">US launches ‘precision strike’ against Cuba, Trump says</a></li><li><a href="https://www.politico.com/news/2026/12/28/trump-announces-strike-on-cuba-01228208" target="_blank" rel="noopener">Trump announces &#x27;precision&#x27; strike on Cuba - POLITICO</a></li><li><a href="https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba" target="_blank" rel="noopener">World leaders react to U.S. attack on Cuba, predominantly ...</a></li><li><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/u-n-security-council-to-convene-over-cuba-HvowJij7mUALPrJY9UxD" target="_blank" rel="noopener">U.N. Security Council to Convene Over Cuba - The Wall Street ...</a></li></ul></div>
+            <div class="tags">#US-Cuba relations, #military strike, #diplomacy, #Trump administration, #breaking news</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">加沙卫生部门称战争死亡人数达 7.5 万</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">半岛电视台报道，加沙卫生部门称，随着护士安瓦尔·阿布·拉亚拉在加沙北部被以军射杀…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Al Jazeera · 12月28日 21:59</div>
+            <p class="summary">半岛电视台报道，加沙卫生部门称，随着护士安瓦尔·阿布·拉亚拉在加沙北部被以军射杀，自 2023 年 10 月以来在以色列对加沙战争中死亡的巴勒斯坦人达到 7.5 万。该死亡数字由加沙卫生部门发布。</p><div class="blk"><span class="lbl">背景</span>这场战争始于 2023 年 10 月 7 日哈马斯领导的袭击，造成约 1195 名以色列人和外国人死亡、251 人被劫持为人质；加沙卫生部此前在 2026 年 9 月称死亡人数已超过 7.4 万。另有报道称，尽管 2025 年 10 月停火生效，加沙北部仍发生致命枪击事件。</div><div class="blk"><span class="lbl">影响</span>联合国人道事务协调厅援引加沙卫生部数据称，自 2025 年 10 月 10 日停火生效至 2026 年 12 月中旬，仍有 1783 名巴勒斯坦人死亡、6432 人受伤，另有 860 具遗体从废墟中取出，整体受伤人数累计达 176577 人。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/Gaza_war" target="_blank" rel="noopener">Gaza war - Wikipedia</a></li><li><a href="https://apnews.com/article/israel-gaza-iran-israel-yemen-september-27-2026-96b100178557a28f51e2ad4f74539699" target="_blank" rel="noopener">Palestinian death toll in Gaza war rises above 74,000 | AP News</a></li><li><a href="https://newscord.org/article/israeli-forces-kill-nurse-anwar-abu-rayala-gaza-death-toll-reaches-75000-ministr--Story_20261228_Palestiniandeathtoll89f8aa4d" target="_blank" rel="noopener">Israeli Forces Kill Nurse Anwar Abu Rayala, Gaza Death Toll ...</a></li><li><a href="https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026" target="_blank" rel="noopener">Humanitarian Situation Report | 17 December 2026 | United ...</a></li></ul></div>
+            <div class="tags">#Gaza war, #Israel-Hamas war, #civilian casualties, #Middle East conflict, #humanitarian crisis</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">塞尔维亚公布总统选举初步计票结果 萨伊契奇获胜</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">塞尔维亚公布总统选举初步计票结果，公民团体“学生再次获胜”候选人拉多米尔·萨伊契奇获胜</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月28日 21:12</div>
+            <p class="summary">塞尔维亚公布总统选举初步计票结果，公民团体“学生再次获胜”候选人拉多米尔·萨伊契奇获胜。</p><div class="blk"><span class="lbl">背景</span>此次选举于 12 月 27 日提前举行，原因是时任总统武契奇于 9 月 27 日辞职。塞选举委员会公布的初步结果显示，萨伊契奇获得 1,800,550 票、得票率 84.82%。</div><div class="blk"><span class="lbl">影响</span>萨伊契奇所属“学生名单”的外交纲领承诺维持与中国的全面战略伙伴关系，但要求未来项目符合塞尔维亚法律、环保及劳工标准。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/2026_Serbian_presidential_election" target="_blank" rel="noopener">2026 Serbian presidential election - Wikipedia</a></li><li><a href="https://www.srbija.gov.rs/vest/en/292596/preliminary-presidential-election-results-announced.php" target="_blank" rel="noopener">Preliminary presidential election results announced</a></li><li><a href="https://chinaglobalsouth.com/2026/11/02/china-serbia-relations-vucic-defeat/" target="_blank" rel="noopener">Vučić Is Out. Can China Keep Its Foothold in Serbia?</a></li></ul></div>
+            <div class="tags">#塞尔维亚, #总统选举, #欧洲政治, #领导层更替, #中塞关系</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5jTGppdnlfVnlhc1dwNXY2OHlNT1dERi1IeTBVVGJlS0ctRzVSY1VNLXhUbFlUaHBqLTAwbVVucV9zc25zOXRnOWxxZ0RmUEJzU3pJUHRiaURwMkNFM1lCVg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">黎巴嫩真主党为遭以军击杀的高级指挥官举行葬礼</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">黎巴嫩真主党为一名在以色列空袭中身亡的高级军事指挥官举行葬礼，此前以军在贝鲁特以南实施打击</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月28日 12:08</div>
+            <p class="summary">黎巴嫩真主党为一名在以色列空袭中身亡的高级军事指挥官举行葬礼，此前以军在贝鲁特以南实施打击。葬礼之际，以色列对黎巴嫩东部发动新一轮打击；美方表示，美国事先已知晓以方此次行动。</p><div class="blk"><span class="lbl">背景</span>死者为真主党军事参谋长比拉尔·阿布·伊萨（Bilal Abu Issa）。据报，他在贝鲁特以南的空袭中与另外两人一同身亡，黎巴嫩政府官员已确认；这也是数月来以军最接近黎巴嫩首都的一次袭击。</div><div class="blk"><span class="lbl">影响</span>此前，黎巴嫩与以色列已在美国斡旋下达成停火并延长安排；此次击杀和后续打击引发外界对黎巴嫩战事重启、停火框架受损的担忧。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon" target="_blank" rel="noopener">Israel kills Hezbollah military chief in major attack in Lebanon</a></li><li><a href="https://cyprus-mail.com/2026/12/27/hezbollah-buries-military-chief-killed-in-israeli-strike" target="_blank" rel="noopener">Hezbollah buries military chief killed in Israeli strike</a></li><li><a href="https://www.upi.com/Top_News/World-News/2026/12/27/lebanon-hezbollah-bilal-abu-issa-killed/1721798384129/" target="_blank" rel="noopener">Israeli airstrike kills Hezbollah military leader Bilal Abu Issa</a></li><li><a href="https://en.wikipedia.org/wiki/2026_Israel%E2%80%93Lebanon_ceasefire" target="_blank" rel="noopener">2026 Israel–Lebanon ceasefire - Wikipedia</a></li><li><a href="https://apnews.com/article/lebanon-israel-hezbollah-us-talks-ceasefire-washington-e7f26e207fc7543fe1f25a5318ff9ce3" target="_blank" rel="noopener">Trump says Israel and Lebanon agree to extend ceasefire by 3 ...</a></li></ul></div>
+            <div class="tags">#Israel-Hezbollah, #Lebanon, #Middle East conflict, #Airstrikes, #Ceasefire</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNW16dGViQm5NcHBxNGFLeENCRFpxUDNiRHU3Szg4Zmo2dmVZdWV2dDl5ODFWLUFEVDVDZFdBYXV6ZXI0TUlGSjVqTHdVRWNubm90eEU4MlB4S25rT3hkdXc2T1dXVnhmRjQ3ZElrMlBZeGhKdGloUXpqNHJYUHJoSVhYcHNsMjlm?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">全国人大常委会审议国有资产法草案、刑事诉讼法修正草案</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">十四届全国人大常委会第二十六次会议 12 月 28 日上午在北京人民大会堂举行第一次全体会议，赵乐际委员长主持</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月28日 13:51</div>
+            <p class="summary">十四届全国人大常委会第二十六次会议 12 月 28 日上午在北京人民大会堂举行第一次全体会议，赵乐际委员长主持。会议审议国有资产法草案、刑事诉讼法修正草案等法律案。</p><div class="blk"><span class="lbl">影响</span>「立法背景」 国有资产法草案此前已于 2025 年 12 月 22 日提请全国人大常委会会议首次审议，草案共 62 条、分七章，定位为基础性、综合性法律，涵盖国有资产所有权人职责、管理、报告、监督与法律责任等。刑事诉讼法修正草案此次为二审，二审稿拟完善对查封、扣押、冻结的检察监督，并规定涉案财物价值巨大或影响重大的，公安机关应将相关材料抄送人民检察院；本次常委会会议会期为 12 月 28 日至 31 日。
+「影响面」 国有资产的权属职责与监督规则、刑事涉案财物的处置程序都会变得更明确，因此会影响国有资产管理部门、国有企业和刑事案件中涉案财物处置的当事人。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://gzw.beijing.gov.cn/xxfb/gzyw/bjsgzdt/202601/t20260105_4399701.html" target="_blank" rel="noopener">国有资产法草案全文公布！明确多项禁止性规定，防止国有资产流失_北京...</a></li><li><a href="https://baike.baidu.com/item/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9B%BD%E6%9C%89%E8%B5%84%E4%BA%A7%E6%B3%95/64661380" target="_blank" rel="noopener">中华人民共和国国有资产法_百度百科</a></li><li><a href="https://www.xinhuanet.com/politics/20251222/b527a037fcbf4649a0fa612f869a0591/c.html" target="_blank" rel="noopener">人大常委会丨我国拟专门立法守好国有资产-新华网</a></li><li><a href="https://www.spp.gov.cn/spp/zdgz/202612/t20261225_743999.shtml" target="_blank" rel="noopener">刑事诉讼法修正草案二审稿拟完善对查扣冻的检察监督_中华人民共和国最...</a></li><li><a href="https://www.chinanews.com.cn/gn/2026/12-24/10754098.shtml" target="_blank" rel="noopener">刑事诉讼法修正草案将二审 完善对查封、扣押、冻结的检察监督</a></li><li><a href="https://www.news.cn/politics/20261228/dfb83dae1b814e1b9a0a04f524005573/c.html" target="_blank" rel="noopener">人大常委会丨刑事诉讼法修正草案二审稿进一步完善诉讼程序-新华网</a></li></ul></div>
+            <div class="tags">#全国人大常委会, #国有资产法, #刑事诉讼法修正, #立法动态, #中国政治</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQYnhwT1VCMUZ5aE5OQ2xzMXJ0N29uYWJQNkVWUG4zc0hMUWEzcTZMTXZ3a29ZMElDUURTWFcwaHVvbzdmTG45ZnVQSE5Ic0M5Unk0LXlKTWVzcVRMUXVVY3lOeFQ1SEMzVjJ1UTdaTExMOGdNdHlMRHg0VTFRRGcySDR0NFpUYWhZT0RBcFRB?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">价格法修正草案提请初审 拟规范市场价格秩序</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">12 月 28 日，价格法修正草案提请十四届全国人大常委会会议初次审议</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月28日 10:16</div>
+            <p class="summary">12 月 28 日，价格法修正草案提请十四届全国人大常委会会议初次审议。草案拟健全价格治理机制，规范市场价格秩序。</p><div class="blk"><span class="lbl">背景</span>据报道，修正草案共 11 条，除补充总体要求外，重点包括坚决整治低价无序竞争、完善政府定价程序、补充完善法律责任。草案还补充不正当价格行为情形，完善低价倾销等认定标准，并将虚设服务项目、分解服务项目、捆绑收费等收取不合理费用的行为明确为不正当价格行为。</div><div class="blk"><span class="lbl">影响</span>此次为价格法 27 年来首次修订，草案拟降低低价倾销认定门槛并将平台强制低价纳入规制，平台经济及低价竞争行业企业的定价合规将直接受到影响。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.sohu.com/a/1091318850_121123759" target="_blank" rel="noopener">二十七年首次修订：价格法修正草案过关，不正当价格行为的规制逻辑正...</a></li><li><a href="https://www.sohu.com/a/917696190_121199680" target="_blank" rel="noopener">27年来首次大修！中国价格法重大升级，剑指算法杀熟、低价倾销</a></li></ul></div>
+            <div class="tags">#价格法, #全国人大常委会, #立法, #市场价格秩序, #经济治理</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-28/10756131.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">高碑店市政府被指拖欠企业 3000 万元保证金八年，提出分三年返还</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据澎湃新闻报道，河北高碑店市政府被指拖欠企业 3000 万元保证金长达八年，现提出分三年返还方案</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 澎湃热榜 · 12月28日 23:00</div>
+            <p class="summary">据澎湃新闻报道，河北高碑店市政府被指拖欠企业 3000 万元保证金长达八年，现提出分三年返还方案。</p><div class="blk"><span class="lbl">背景</span>该纠纷源于 2018 年当地棚户区改造：上海春姿公司向政府监管账户缴纳 3000 万元保证金和 197.5 万元社保费，2019 年原定地块部分被出让给其他企业。2026 年 12 月 4 日，在保定市中级人民法院审理期间，高碑店市住建局提出、市政府同意“三年内六次付清、每次 500 万元”，但要求第三方先向政府付款。</div><div class="blk"><span class="lbl">影响</span>这直接关系到缴款企业能否收回资金，也成为外界观察当地政府履约和营商环境的样本。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.toutiao.com/article/7724151768858296873/" target="_blank" rel="noopener">三千万元企业保证金八年未退，河北高碑店市政府提出分三年返还方案 - ...</a></li><li><a href="https://www.bilibili.com/video/BV1xg1fz6ENS/" target="_blank" rel="noopener">3000万元企业保证金8年未退，政府提出“三年分期返还”方案，另设前提条...高碑店市人民政府河北高碑店：白沟河治理工程完工两年多，施工方仍有2010万元未结清</a></li></ul></div>
+            <div class="tags">#营商环境, #地方政府履约, #企业维权, #河北高碑店, #舆论监督</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.thepaper.cn/newsDetail_forward_34797852" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">特朗普拒签芯片出口管制法案但任其生效，中方回应</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普 12 月 27 日表示，他不会签署国会两院通过的《2026 年出口管制现代化法案》…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月28日 17:03</div>
+            <p class="summary">美国总统特朗普 12 月 27 日表示，他不会签署国会两院通过的《2026 年出口管制现代化法案》，理由是“没有必要”且“会严重损害与中国的关系”。但他未行使否决权，而是让这项法案继续推进；法案将按程序于 2027 年 1 月 1 日自动生效。中国外交部随后作出了回应。</p><div class="blk"><span class="lbl">背景</span>该法案上周在美国国会参众两院分别通过，内容为全面加强芯片等技术的出口管制。特朗普 12 月 24 日曾表示会签署，27 日改口称不签，并称法案“没有必要、会严重损害美中关系，也会伤害美国农民”。因为没有行使否决权，法案仍将于 2027 年元旦依照程序自动生效。</div><div class="blk"><span class="lbl">影响</span>特朗普称，法案会影响中国采购美国农产品，包括大豆、小麦、玉米、猪肉等，并提到他近期与习近平会晤后，中方可能大幅增加采购。据报道，法案在美国的盟友之间也存在反对声音。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261228A04PD600" target="_blank" rel="noopener">特朗普态度再反转：拒绝签署涉华AI芯片出口管制法案，但允许其自动生...</a></li><li><a href="https://cn.nytimes.com/usa/20261228/trump-says-he-will-not-sign-ai-chip-bills/" target="_blank" rel="noopener">特朗普称不会签署人工智能芯片管制法案 - 纽约时报中文网</a></li><li><a href="https://www.voachinese.com/a/trump-said-he-will-not-sign-chip-control-bill-but-will-let-it-move-forward-20261228/8240911.html" target="_blank" rel="noopener">特朗普总统表示，不会签署芯片出口管制法案，但将让其生效成法</a></li><li><a href="https://www.singtaousa.com/2026/12/28/news/usa/trump-reverses-chip-bill/" target="_blank" rel="noopener">特朗普改口 芯片法案不签了 - 星岛日报</a></li><li><a href="https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%9C%8B%E9%9A%9B/60426334/%E7%89%B9%E6%9C%97%E6%99%AE%E6%8B%92%E7%B0%BDai%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88-%E7%A8%B1%E6%90%8D%E7%BE%8E%E4%B8%AD%E9%97%9C%E4%BF%82-%E4%BD%86%E6%9C%AA%E5%90%A6%E6%B1%BA%E4%BB%BB%E7%94%B1%E5%85%83%E6%97%A6%E7%94%9F%E6%95%88" target="_blank" rel="noopener">特朗普拒签AI晶片管制法案 称损美中关系 但未否决任由元旦生效</a></li><li><a href="https://news.qq.com/rain/a/20261226A0HFD900" target="_blank" rel="noopener">中方回应后，美国芯片法案遭盟友反对，特朗普面临内外压力</a></li></ul></div>
+            <div class="tags">#中美关系, #芯片出口管制, #半导体, #特朗普, #外交部回应</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxONDlsRDRZSGwxb0d3UTgwTTBUY1Nib3h6Z0s2MHNpczctb3FiNXhMd3dEenZvQzI3RVFmeW4wdXg5b3p5TGRLMjl0WEkzUTVLd0g4SEk1SDBNVVQzdk8ySGdwb21rcHdzWFptaXV5UnN3MWpSeHUxaUgzYWN6bG5XZUZHUC1TWkhYWDA3cWpHNzVtTG1sY3pYQ3drZlhfWm52MWpNMWNNenJNWEJ0ZXY5b0xVU1B6LXNLd29tUWRMQWhvMXPSAcYBQVVfeXFMUHNpM2dKdWp3SFpOVWVOeTRVVzQxSlFseUZ6ZHp2Q25hVFJMX3NNZmpHZFptN3VlMGQ3QTNNZTZKcHlRZ3hnYzRQREh3X3hZVl9TS0VEbUp4Z2xRWGlLNGZXTE5oRURBQ3FFTldKazBrYXlrSl9XMGg2eU9HOUFpa0V6ZGg0WG1SNHVxMkV1R3BTVWFsdl9mLUZRX1hBS05NTzhzdl9sUV9Hc2VhT1dXbnlFRGtxNXhzcGtCeTZjeDkycW5OOFB3?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">现货黄金跌破 3590 美元，全年料创 2013 年以来最差表现</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">现货黄金跌破每盎司 3590 美元，年内累计跌幅超过 16%，四季度单季跌超 13%，为 2013 年以来最差年度表现</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月28日 15:45</div>
+            <p class="summary">现货黄金跌破每盎司 3590 美元，年内累计跌幅超过 16%，四季度单季跌超 13%，为 2013 年以来最差年度表现。市场普遍将压力归因于美联储加息预期增强与美元走强。</p><div class="blk"><span class="lbl">背景</span>2026 年 1 月现货黄金首次突破每盎司 5000 美元，最高触及 5598.75 美元，随后一路回落至低点 3426.32 美元，全年跌约 16%。美联储此前加息 25 个基点并释放继续收紧信号，美元与实际利率走高，抬升了持有无息黄金的机会成本。</div><div class="blk"><span class="lbl">影响</span>国内金饰消费呈“克降额增”：上半年金饰吨位需求创 2006 年以来同期新低，但消费总金额同比仍升；11 月 20 日上海黄金交易所 Au99.99 盘中一度跌至 755 元/克，跌破不少投资者的心理关口，而金店客流反而明显回暖。
+「市场反应」 金价大跌之下，消费端与投资端的感受明显分化，买金者涌入、持金者承压。 • [中国 · 澎湃新闻引述的金店经营者]：金价几乎“拦腰一砍”，店里生意火爆，“根本忙不过来”。 • [中国 · 财经媒体评论]：美联储鹰派前景与美元走强是双重压制，短期金价仍以弱势走低为主。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://invest.10jqka.com.cn/20261224/c683248585.shtml" target="_blank" rel="noopener">黄金或创13年来最大年度跌幅</a></li><li><a href="https://news.sina.cn/bignews/insight/2026-12-12/detail-inkcwvna5186138.d.html?vt=4" target="_blank" rel="noopener">从布雷顿森林体系解体到2026年金价35%回撤：黄金作为‘终极货币’的定价...</a></li><li><a href="https://china.gold.org/goldhub/publication/2026-chinese-jewellery-retailer-insights-confidence-check" target="_blank" rel="noopener">2026年中国金饰零售市场洞察: 市场调整，信心未失 | World Gold Counc...</a></li><li><a href="https://news.qq.com/rain/a/20261121A0EK6B00" target="_blank" rel="noopener">金价下跌反而压力重重？读懂投资者与金店的双重困境_腾讯新闻</a></li><li><a href="https://cn.chinadaily.com.cn/a/202610/30/WS6ae3db60e4b09a165c792747.html" target="_blank" rel="noopener">黄金消费有变化，大金镯不香了？ - 中国日报网</a></li></ul></div>
+            <div class="tags">#黄金价格, #美联储加息, #投资理财, #消费市场</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5pNkw0VmZXblJiSkpFSTFWTEIzQ1ladV94Y3UwMXo4dnNrSEhzU2FjWGI4XzYxZjBnRDVpTm1ZR2JKWS1RbjdqS25RRUFJeEhkeE1kMjhHc3ZXQWlqMXotTENjRlF5Y1dK?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">多地企业银企直联支付账户疑遭 AI 攻击，有报道称个别企业损失千万级</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月下旬，多家媒体报道，多地企业用于连接银行、可自动发起转账的银企直联支付账户疑遭黑客借助 AI 工具入侵并被盗划资金</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月28日 14:09</div>
+            <p class="summary">12 月下旬，多家媒体报道，多地企业用于连接银行、可自动发起转账的银企直联支付账户疑遭黑客借助 AI 工具入侵并被盗划资金；川观新闻等称有企业出现千万级损失，ThePaper.cn 提到一起 1800 万元案例，而财新 12 月 26 日报道称个别企业被盗划数百万元，具体金额的统计范围尚未统一。银行和软件厂商已紧急提示风险，并有银行通知客户拔掉 U 盾。</p><div class="blk"><span class="lbl">背景</span>银企直联是企业 ERP 财务系统与银行账户直接连通、无需人工登录网银即可转账对账的接口；据财新报道，攻击者先攻破企业侧系统，再借该接口向银行下发划款指令。报道称 50 多家第三方支付机构的银企直连端口结算账户遭到入侵，受害企业多数使用金蝶、用友等 ERP 系统，最近一波攻击发生在 12 月 24 日夜间。</div><div class="blk"><span class="lbl">影响</span>受影响的主要是开通银企直联的企业客户，对公账户资金安全和自动付款流程会直接受影响：有银行要求拔掉 U 盾，有报道称金蝶紧急要求关停银企直联支付服务，部分企业的自动划款与对账可能临时退回人工操作。</div><div class="blk"><span class="lbl">舆论与讨论</span>讨论焦点是先厘清事实边界，以及企业财务系统与银行接口的安全责任如何划分；多家媒体对被盗金额的报道口径并不一致。</div><div class="cmt"><span class="cmt-who">中国 · 知乎讨论参与者</span><span class="cmt-txt">先分清事实边界：财新 12 月 26 日援引支付业内人士称，50 多家第三方支付机构的银企直连端口结算账户遭 AI 工具入侵，个别企业被盗划数百万元，最近一波在 12 月 24 日夜间。</span></div><div class="cmt"><span class="cmt-who">中国 · 网易号文章作者</span><span class="cmt-txt">银企直联由系统直接自动执行，不需要人工复核；攻击者正是利用了这一机制，在读取代码后发出指令。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkftcna6013939.shtml" target="_blank" rel="noopener">多地银企直联支付账户遭AI攻击，有企业出现千万级损失</a></li><li><a href="https://news.qq.com/rain/a/20261228A09SJV00" target="_blank" rel="noopener">中国50多家银企直联账户遭黑客AI攻击，有企业被盗划数百万元</a></li><li><a href="https://www.sohu.com/a/1120493782_121893989" target="_blank" rel="noopener">黑客用AI攻击多家银企直联支付账户：为何能划走数百万元</a></li><li><a href="https://finance.caixin.com/2026-12-26/102519369.html" target="_blank" rel="noopener">黑客借助AI攻击多家银企直联支付账户 有企业被盗划数百万元_金融频道_...</a></li><li><a href="https://news.qq.com/rain/a/20261228A09LA100" target="_blank" rel="noopener">内地首次金融业被AI黑客攻击！银行紧急通知拔U盾_腾讯新闻</a></li><li><a href="https://news.qq.com/rain/a/20261228A09EHD00" target="_blank" rel="noopener">内地首次金融业被AI黑客攻击 银行紧急通知拔U盾_腾讯新闻</a></li><li><a href="https://finance.sina.com.cn/stock/zqgd/2026-12-27/doc-inkfqufc0635039.shtml" target="_blank" rel="noopener">AI黑客来袭，银企直联遭攻击！多家机构紧急提示_新浪财经_新浪网</a></li><li><a href="https://www.mstar.com.cn/news/2026-12-27-bank-link-ai-attack-warning.html" target="_blank" rel="noopener">银企直联账户遭AI攻击，有企业被盗划数百万元——致客户的一封资金安全...</a></li><li><a href="https://finance.eastmoney.com/a/202612273965260667.html" target="_blank" rel="noopener">AI黑客来袭 银企直联遭攻击！多家机构紧急提示 _ 东方财富网</a></li><li><a href="https://www.ithome.com/1/048/264.htm" target="_blank" rel="noopener">多家支付机构银企直联端口遭 AI 入侵？有机构回应称近期确实受到攻击 ...</a></li><li><a href="https://www.163.com/dy/article/LF8DIC6M0550B6IS.html" target="_blank" rel="noopener">AI黑客盯上银企直联，已有企业账户资金被盗划数百万元！AI绕过了人工...</a></li><li><a href="https://www.zhihu.com/question/2120259539224351627" target="_blank" rel="noopener">黑客借助 AI 攻击银企直联支付账户盗划数百万元，企业该如何防范这类...</a></li></ul></div>
+            <div class="tags">#网络安全, #银企直联, #企业资金安全, #AI攻击, #银行业</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBzYzdYRVItN2ZJWjBtWmZwS1VaT0xLakN1MnRGZl9yZHo2SUcyRGVZNDMwVmhpUlJ5cDlrWmMxVnJIOXlQNmUzeUxBcXZZUQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">金融法草案三审稿：将“推介”金融产品、服务纳入适当性管理</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">12 月 28 日，金融法草案提请十四届全国人大常委会第二十六次会议第三次审议，三审稿进一步规范金融产品营销行为…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月28日 22:18</div>
+            <p class="summary">12 月 28 日，金融法草案提请十四届全国人大常委会第二十六次会议第三次审议，三审稿进一步规范金融产品营销行为，把“推介”金融产品和服务也纳入客户适当性管理，并拟对不同类型的金融消费者、投资者实行差异化保护。</p><div class="blk"><span class="lbl">背景</span>适当性管理是指金融机构在销售前评估客户的资金实力和风险承受能力，并据此匹配相应风险等级的产品；此前约束主要集中在“销售”环节，此次三审稿将规范前移到“推介”环节。据新华社报道，金融法被定位为我国金融法律体系中起统领作用的基础性法律，全国人大常委会法工委发言人施春风在 12 月 24 日的记者会上已预告三审稿会针对格式条款、客户适当性管理、金融产品营销和互联网金融活动作出规范。</div><div class="blk"><span class="lbl">影响</span>若草案最终通过，银行、券商、基金等金融机构在营销推介阶段也须履行客户适当性义务；不同的金融消费者和投资者则可能适用不同层级的保护要求。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.cnfin.com/hg-lb/detail/20261228/4514527_1.html" target="_blank" rel="noopener">金融法草案三审稿进一步规范金融产品营销行为 - 中国金融信息网</a></li><li><a href="https://www.163.com/dy/article/LF8BJPNC05399LDO.html" target="_blank" rel="noopener">金融法草案三审：推介金融产品和服务也须遵守客户适当性管理要求|法律...</a></li><li><a href="https://www.chinanews.com.cn/gn/2026/12-28/10755765.shtml" target="_blank" rel="noopener">金融法草案三审 进一步规范金融产品营销行为-中新网</a></li><li><a href="https://www.xinhuanet.com/legal/20261228/1f61a80a6c35419f81790eff418e832a/c.html" target="_blank" rel="noopener">人大常委会｜金融法草案三审稿进一步规范金融产品营销行为</a></li></ul></div>
+            <div class="tags">#China financial regulation, #Financial Law draft, #Investor protection, #Suitability management, #Legislation</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBsWGlzVG1yOFFKbEVGM20wbThBUzJPMXFnUDdkTGEtU0g5dENQclBXMmpUT1d2bXRvS0g0cG5XekhUVm5Wb3BneGh3T1g2MWpIbi1iWUViZkM1bGcwcnR3NjNPRzdSdw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">证监会与央行、国资委、金融监管总局等就资本市场改革发展稳定工作交流</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据 21 财经报道，中国证监会与中国人民银行、国务院国资委、金融监管总局等部门就资本市场改革发展稳定相关工作进行了交流</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月28日 11:19</div>
+            <p class="summary">据 21 财经报道，中国证监会与中国人民银行、国务院国资委、金融监管总局等部门就资本市场改革发展稳定相关工作进行了交流。同一批报道还提到，多部门将加力发挥“国家队”稳市作用，并称股票回购增持再贷款利率已降至 1%。</p><div class="blk"><span class="lbl">背景</span>股票回购增持再贷款是央行向全国性银行等金融机构提供资金、由这些银行向上市公司回购或增持股票放贷的政策工具，利率从创设时的 1.75%逐步下调，2026 年 11 月起降至 1%，并由阶段性安排转为长期制度性安排。</div><div class="blk"><span class="lbl">影响</span>再贷款利率下调意味着银行支持上市公司回购和增持的资金成本降低，对有计划回购或增持的上市公司构成直接的资金面支持。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.csrc.gov.cn/csrc/c100028/c7668092/content.shtml" target="_blank" rel="noopener">中国证监会有关部门负责人就近期稳市场稳预期相关工作答记者问_中国证...</a></li><li><a href="https://news.qq.com/rain/a/20261102A0CK1400" target="_blank" rel="noopener">利率降至1%！股票回购增持再贷款降息，阶段性安排转为长期制度</a></li><li><a href="https://www.xinhuanet.com/20261104/09c8b4a5cc9344f3b82e55c423d131f2/c.html" target="_blank" rel="noopener">中国人民银行下调股票回购增持再贷款利率至1%-新华网</a></li><li><a href="https://www.21jingji.com/article/20261103/herald/3659dc3c7f510ad8acbe327449f34491.html" target="_blank" rel="noopener">事关“股票回购增持再贷款”，最新解读来了 - 21经济网</a></li></ul></div>
+            <div class="tags">#China A-shares, #CSRC, #PBOC, #market stabilization, #monetary policy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNbno1WGM1am9aQ05pOHAtYm5GQ3JxanJnQnl3ZEhxQTZOWjV4NzNJaEQ1OHJnTE44cG1CS3M3bW5sejZwQnRscHRMV2VrOHBHM29tdFRtZ29SUzQxMWkyVkxDU0ZLWjdVRzc0am9BY00yUy1CWEFDRDNMOU1NMTV4YXdWc1BpUjUtTE4zTg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">ST 华谊逾期债务 6795.48 万元，部分银行账户被冻结</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">ST 华谊披露逾期债务合计 6795.48 万元，部分银行账户被冻结，并因股价再次低于 1 元提示终止上市风险</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月28日 12:58</div>
+            <p class="summary">ST 华谊披露逾期债务合计 6795.48 万元，部分银行账户被冻结，并因股价再次低于 1 元提示终止上市风险。</p><div class="blk"><span class="lbl">背景</span>据公司公告，截至 2026 年 12 月 28 日，上述逾期债务超过其 2025 年经审计净资产的 10%。公司称部分回款未如约到位造成暂时性流动资金紧张，且公司及全资子公司仍处于预重整阶段，后续能否进入重整存在重大不确定性。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://static.cninfo.com.cn/finalpage/2026-12-28/1225751043.PDF" target="_blank" rel="noopener">华谊兄弟传媒股份有限公司 关于公司部分债务逾期和部分银行账户被冻结...</a></li><li><a href="https://static.weeklyonstock.com/26/1229/AKX26122903411862117.html" target="_blank" rel="noopener">ST华谊：逾期债务合计6795.48万元，部分银行账户被冻结</a></li><li><a href="https://www.sohu.com/a/1121059682_114984" target="_blank" rel="noopener">ST华谊金融机构逾期债务合计6795.48万元，超2025年经审计净资产10%_公...</a></li></ul></div>
+            <div class="tags">#华谊兄弟, #债务逾期, #退市风险, #影视行业, #银行账户冻结</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1iS0d5VFBwaHBsYkt4UVNuamROanM1bDh6ZXVJSkl2d3VzczVDM3ZfZWIwcS1PdDh6OTJTRjNzN0JFVmk4aldvRUpRZmhmNUt0TVFRTGhiOTVvU2NzRUhUZTRIbGY?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">OpenSSH 10.7 发布：异常多修复并初步回应经典密码风险</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">OpenSSH 10.7 发布，为客户端和服务器带来异常多的缺陷修复，其中部分修复具有安全影响</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · hellcow · 12月28日 13:41 · <a href="https://news.ycombinator.com/item?id=51087429">社区讨论</a></div>
+            <p class="summary">OpenSSH 10.7 发布，为客户端和服务器带来异常多的缺陷修复，其中部分修复具有安全影响。发布说明称，在 OpenSSH 10.6 到 10.7 之间的约 2.5 个月里，提交的改动数量超过 2025 年全年。发布说明还称，10.7 是项目对立经典密码学不确定性（尤其是有限域密码和 256 位素数域椭圆曲线密码）的初步回应，但所给材料在此处截断，未说明具体算法或默认配置变化。该版本的安全公告细节、平台兼容性和发行版可用性未在给定材料中列出。</p><div class="blk"><span class="lbl">背景</span>OpenSSH 是广泛使用的 SSH 客户端和服务器实现，其连接依赖有限域和椭圆曲线等经典密码算法。面对这些基础算法长期安全性的不确定性上升，项目开始在发布中对相关密码学风险作出初步回应。</div><div class="blk"><span class="lbl">影响</span>由于此次修复包含安全影响，运维人员需要同时安排客户端和服务器升级，并关注各发行版的打包与推送进度；评论者指出，简单的安全补丁有时也需要数月才能到达部分发行版。</div><div class="blk"><span class="lbl">舆论与讨论</span>讨论集中在压缩移除、算法迁移和升级扩散：有人赞同把压缩从 SSH 这一层移除，有人担心回退到 ECDSA 后的 nonce 复用，并指出两端升级和发行版打包会拖慢修复落地。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">早就该把压缩从 SSH 这一层移除，过去就觉得它违反关注点分离，后来还暴露出密码学风险。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">既然要回到 ECDSA，是否会重新担心 nonce 复用？可能不用，尤其 Linux 已修复启动时 urandom 初始化的大部分怪问题，但仍需注意 virtio-rng 等运维细节。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">修复扩散会很慢——简单的安全补丁都可能要数月才进入某些发行版，而且客户端和服务端都得升级。</span></div>
+            <div class="tags">#OpenSSH, #security, #post-quantum cryptography, #open source, #SSH</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.openssh.org/releasenotes.html" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">Linux man-pages 因缺乏资金停止维护</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Linux man-pages 项目因缺乏资金而停止维护，现有手册页不再获得持续更新</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · LawnGnome · 12月28日 20:16 · <a href="https://news.ycombinator.com/item?id=51093501">社区讨论</a></div>
+            <p class="summary">Linux man-pages 项目因缺乏资金而停止维护，现有手册页不再获得持续更新。依赖这些文档查阅系统接口和使用约定的 Linux 开发者与发行版用户，将需要另寻更新来源。</p><div class="blk"><span class="lbl">背景</span>Linux man-pages 是系统调用、库接口和用户空间约定的权威文档来源，相关手册页随几乎所有 Linux 发行版分发。维护者 Alejandro Colomar 称，他在赞助协议下维护该项目两年，赞助方已从五家降至三家，通胀侵蚀了资金价值，Google 也停止了对 shadow 项目工作的支持。他表示已无法在经济上继续，因而“暂时且无限期”停止 Linux man-pages 与 shadow 两个项目的工作。</div><div class="blk"><span class="lbl">舆论与讨论</span>评论对维护者退出表示惋惜，讨论集中在 AI 对文档工程岗位的冲击、维护工作的劳动投入，以及 Linux 手册页与 FreeBSD 的质量差距。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">技术写作、尤其是文档工程，是受 AI 冲击最大的岗位；他认识的从业者大多被裁员，并被迫转行以维持生计。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">Michael Kerrisk 在 2004 至 2021 年维护 Linux man-pages，自己曾提交 procfs 补丁并由其细致修改；看到项目易手后再次被交接，他认为是巨大损失。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">FreeBSD 手册页质量很好，但维护费工；他的 Linux 手册页使用体验很差，通常直接上网找答案而不是读手册。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://technewsreel.com/software-and-development/linux-man-pages-maintenance-suspended-indefinitely-over-funding-shortfall" target="_blank" rel="noopener">Linux man-pages maintenance suspended indefinitely over ...</a></li><li><a href="https://lwn.net/Articles/1116771/" target="_blank" rel="noopener">A pause for man-pages maintenance - lwn.net</a></li><li><a href="https://fosswire.org/news/linux-man-pages-maintainer-alejandro-colomar-pauses-work-as" target="_blank" rel="noopener">Linux man-pages maintainer Alejandro Colomar pauses work as ...</a></li><li><a href="https://zeli.app/story/51093501" target="_blank" rel="noopener">Linux man-pages maintainer halts work · Hacker News | Zeli</a></li></ul></div>
+            <div class="tags">#Linux, #open source sustainability, #technical documentation, #software maintenance, #funding</div>
+            <div class="actions">
+              <a class="btn-link" href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">Lava 报告 Ansible Galaxy 遭零日漏洞入侵并离线</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">安全公司 Lava 报告称，攻击者于 2026 年 12 月 7 日利用一个零日漏洞入侵了 Ansible 官方代码仓库…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · geerlingguy · 12月28日 17:00 · <a href="https://news.ycombinator.com/item?id=51090466">社区讨论</a></div>
+            <p class="summary">安全公司 Lava 报告称，攻击者于 2026 年 12 月 7 日利用一个零日漏洞入侵了 Ansible 官方代码仓库 Galaxy；Lava 在 12 月 26 日发现并通知 Red Hat，Galaxy 自当日起离线，Red Hat 正在调查。Lava 建议，自 12 月 7 日以来直接从 Galaxy 或通过镜像、缓存下载过 collection 的组织核查其完整性。漏洞具体细节以及是否已有恶意 collection 被分发，目前仍待官方调查确认。</p><div class="blk"><span class="lbl">背景</span>Ansible Galaxy 是 Ansible 官方分发 collection 和角色的代码仓库，许多组织和 CI/CD 流水线会把它作为可信来源自动拉取。Lava 的报告称攻击者通过零日漏洞获得了管理员凭据，因此风险不止是仓库下线，还涉及可信分发链路可能被用于投放恶意更新。</div><div class="blk"><span class="lbl">影响</span>受影响组织需要立即清点自 12 月 7 日以来通过 CI/CD 流水线、内部制品库、第三方镜像或代理获取的 collection，并保留构建日志、下载归档和缓存以配合调查。StepSecurity 称其已恢复攻击者上传内容，发现攻击针对 Galaxy 凭据和用户的 GitHub OAuth 令牌，并验证了 1,026 个 collection 版本；在 Red Hat 完成调查前，相关下载仍应视为可能不可信。</div><div class="blk"><span class="lbl">舆论与讨论</span>HN 讨论主要围绕如何核查受影响的 collection、包仓库面临的高风险，以及 AI 是否让攻击者绕过了既有防护；多名用户也把近期多天停服视为需要收紧自托管服务的警讯。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">认为 AI 让攻击者进入传统防护难以覆盖的新维度，类似飞机让二维边界失效，未来可能看到更多此类突破。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">表示会趁新年假期把原本公开的自托管服务移到 VPN 后面，尽量缩小暴露面。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">称此前查询“已安装哪些 collection、版本、路径和来源”的评论链接已失效，因此将相同内容转发到 Ansible 论坛。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://securityonline.info/ansible-galaxy-compromise-zero-day/" target="_blank" rel="noopener">Ansible Galaxy Compromise Tied to Zero-Day, Site Offline</a></li><li><a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" target="_blank" rel="noopener">Ansible Galaxy Compromise: What We Verified Across 1,026 ...</a></li><li><a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener">Lava Uncovers Breach of Ansible’s Official Registry | LAVA</a></li></ul></div>
+            <div class="tags">#supply-chain-security, #Ansible Galaxy, #open-source-security, #package-registry, #security-breach</div>
+            <div class="actions">
+              <a class="btn-link" href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">40C3 披露 Starlink 终端攻破研究，SpaceX 同日修复</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">在 40C3 会议上，一场名为“A SpaceX Odyssey: Hacking the Starlink User…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · ersinesen · 12月28日 13:07 · <a href="https://news.ycombinator.com/item?id=51086990">社区讨论</a></div>
+            <p class="summary">在 40C3 会议上，一场名为“A SpaceX Odyssey: Hacking the Starlink User Terminal”的演讲记录了对 Starlink 用户终端的安全研究，涉及协调漏洞披露以及 SpaceX 的快速修复。评论者称，研究人员报告后，SpaceX 在同一自然日修补了 TFTP 守护进程，并支付 10 万美元赏金、将两名学生请到雷德蒙德，用 PAC、MDWE 和 seccomp 加固其余软件栈；这些细节来自社区讨论，而非上述活动页面本身。</p><div class="blk"><span class="lbl">背景</span>Starlink 用户终端（Dish）是用户接入卫星网络的客户端设备，其固件和网络服务因此成为安全研究关注的嵌入式系统目标。此次演讲将终端攻破过程与向厂商披露、修复的流程一并呈现。</div><div class="blk"><span class="lbl">影响</span>研究人员最初在一代 Dishy 上开发的利用后来被发现适用于整个 Starlink 终端产品线，受影响范围不限于早期硬件；而终端被视为进入整个 Starlink 生态的首要入口，补丁的适用范围和固件更新状态直接关系到终端持有者的暴露面。研究人员在公开前先通知了 SpaceX，SpaceX 随后发布补丁关闭漏洞，用户应确认终端已收到更新固件。</div><div class="blk"><span class="lbl">舆论与讨论</span>社区整体高度称赞 SpaceX 的响应速度和加固投入，同时出现对披露对象选择的质疑。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">SpaceX 当天修复、支付 10 万美元赏金，并派两名学生到雷德蒙德帮助加固软件栈，而多数 IoT 和路由器厂商九个月都不回邮件。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">视频约 34:30 提到，他们向 SpaceX 报告后，SpaceX 在同一自然日修复了 TFTP 守护进程。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">质疑为何把漏洞告诉 SpaceX，而不是告诉乌克兰人。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.heise.de/en/news/40C3-Researchers-demonstrate-root-access-to-Starlink-user-terminal-11572731.html" target="_blank" rel="noopener">40C3: Researchers demonstrate root access to Starlink user ...</a></li><li><a href="https://www.kucoin.com/news/flash/spacex-patches-starlink-terminal-exploit-months-before-public-demo" target="_blank" rel="noopener">SpaceX Patches Starlink Terminal Exploit Months ... - KuCoin</a></li><li><a href="https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495" target="_blank" rel="noopener">Starlink praised for quick patch of RCE vuln in Dishy terminal</a></li></ul></div>
+            <div class="tags">#Starlink security, #embedded systems, #vulnerability disclosure, #SpaceX, #firmware hardening</div>
+            <div class="actions">
+              <a class="btn-link" href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">投资者称 OpenAI 需大幅增收，拟售定制芯片支撑万亿美元 IPO</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据《金融时报》报道，OpenAI 的投资者表示，该公司必须大幅提高收入…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月28日 13:25</div>
+            <p class="summary">据《金融时报》报道，OpenAI 的投资者表示，该公司必须大幅提高收入，才能为其明年可能超过 1 万亿美元的 IPO 估值提供支撑。报道援引消息人士称，OpenAI 计划通过销售定制芯片等方式扩大收入，但现有摘要未披露该计划的规模或时间表。相关说法来自未具名消息人士，Techmeme 收录的摘要也未提供完整报道细节。</p><div class="blk"><span class="lbl">背景</span>OpenAI 的定制芯片计划并非首次出现：2025 年 9 月《金融时报》曾报道，OpenAI 正与博通合作生产自研 AI 芯片，并计划在 2026 年出货。到 2026 年 12 月，OpenAI 首席财务官 Sarah Friar 据报将芯片项目列为公司 2027 年的首要投资重点，并表示将向其他企业出售芯片。</div><div class="blk"><span class="lbl">影响</span>投资者对《金融时报》表示，OpenAI 除增收外还需削减成本，并证明其能把庞大用户群转化为收入；若明年推进 IPO，这些指标将直接决定万亿美元级估值能否获得公开市场认可。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.yahoo.com/technology/ai/articles/openai-reportedly-makes-chips-top-153618895.html?fr=sycsrp_catchall" target="_blank" rel="noopener">OpenAI Reportedly Makes Its Chips Its Top Investment Priority ...</a></li><li><a href="https://www.siliconrepublic.com/business/openai-broadcom-ai-chips-semiconductor-financial-times" target="_blank" rel="noopener">FT: OpenAI to make custom AI chips with Broadcom next year</a></li><li><a href="https://dealroom.co/news/185140-openai-must-prove-revenue-case-to-justify-1t-ipo-investors-say/" target="_blank" rel="noopener">OpenAI must prove revenue case to justify $1T+ IPO, investors ...</a></li></ul></div>
+            <div class="tags">#OpenAI, #IPO, #custom chips, #AI infrastructure, #tech industry</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261228/p14#a261228p14" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-19">
+          <summary>
+            <div class="card-head">
+              <span class="num">19</span>
+              <span class="title">《科隆在场》上集：Remedy、Mundfish 等谈变局中的游戏创作</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">机核发布《科隆在场》上集，GSENSE 即视团队在 2026 年 8 月科隆游戏展及同期腾讯 Worlds of Play…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月28日 10:00</div>
+            <p class="summary">机核发布《科隆在场》上集，GSENSE 即视团队在 2026 年 8 月科隆游戏展及同期腾讯 Worlds of Play 游戏艺术展期间，与 Remedy、Mundfish、GGG 以及《影之刃零》《三角洲行动》《鸣潮》等团队对话，聊如何让玩家第一眼记住、如何把游戏做好玩，以及上线后如何与玩家长期相处。下集已上线。</p><div class="blk"><span class="lbl">背景</span>这期专题录制于行业裁员与工作室关停持续之际：公开统计显示，2026 年已知至少 35 家工作室关闭、逾 1.2 万个岗位流失；同期腾讯 Worlds of Play 艺术展于 8 月 27 日至 29 日在科隆举行，汇集 40 款游戏 IP。</div><div class="blk"><span class="lbl">影响</span>在成本压力与项目收缩的环境下，这类一线访谈让玩家和开发者能更直观地看到，创意表达、玩法打磨与长线社区关系正成为团队穿越周期的重要筹码。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://gamingtrendwire.com/features/video-game-industry-layoffs-2026-35-studio-closures-161-studios-hit-what-the-numbers-show" target="_blank" rel="noopener">Video Game Industry Layoffs 2026: Closures and Job Totals</a></li><li><a href="https://www.tencent.com/worldsofplay/" target="_blank" rel="noopener">Worlds of Play - Tencent</a></li></ul></div>
+            <div class="tags">#游戏产业, #科隆游戏展, #开发者访谈, #行业观察</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/videos/224116" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
