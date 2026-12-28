@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-28 每日早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-28 每日早报</h1>
+    </div>
+    <div class="sub">从 322 条内容中精选 17 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-28-daily.html" selected>2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">霍尔木兹海峡船只遇袭，船员死亡与油污扩散加剧</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">半岛电视台记者从霍尔木兹海峡一艘船上报道，途经该海峡的船只正遭到袭击，已有船员死亡，同时海上油污泄漏情况持续增多</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Al Jazeera · 12月27日 15:06</div>
+            <p class="summary">半岛电视台记者从霍尔木兹海峡一艘船上报道，途经该海峡的船只正遭到袭击，已有船员死亡，同时海上油污泄漏情况持续增多。报道为视频形式，未给出袭击方、具体船名或确切伤亡与泄漏数字。</p><div class="blk"><span class="lbl">背景</span>自 2026 年 2 月起美国与以色列对伊朗采取军事行动，伊朗方面随后在波斯湾一带展开军事回应；据美国国会研究服务处资料，伊朗部队自 3 月 4 日起宣布该海峡“关闭”，并对试图通行的船只实施威胁和袭击。霍尔木兹海峡是全球能源运输要道，约 27%的海运原油及石油产品贸易量经此通过。</div><div class="blk"><span class="lbl">影响</span>国际海事组织 12 月初确认该海峡及周边已发生 151 起涉船事件，另有报道称至少 31 名船员在霍尔木兹海峡遭遇中死亡、3 人失踪，海峡过境战争险保费已升至船体价值的 6%–10%，能源运输与航运成本明显承压。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.congress.gov/crs_external_products/R/PDF/R45281/R45281.6.pdf" target="_blank" rel="noopener">Iran Conflict and the Strait of Hormuz: Impacts on Oil, Gas ...</a></li><li><a href="https://www.congress.gov/crs_external_products/R/PDF/R45281/R45281.4.pdf" target="_blank" rel="noopener">Iran Conflict and the Strait of Hormuz: Oil and Gas Market ...</a></li><li><a href="https://gcaptain.com/imo-confirms-more-than-150-ship-incidents-as-attacks-surge-around-strait-of-hormuz/" target="_blank" rel="noopener">IMO Confirms More Than 150 Ship Incidents as Attacks Surge ...</a></li><li><a href="https://www.nytimes.com/2026/12/16/business/iran-war-strait-hormuz-ship-sailors-dead.html" target="_blank" rel="noopener">Families of Sailors Killed in the Strait of Hormuz Face ...</a></li><li><a href="https://ti-insight.com/briefs/strait-of-hormuz-update-december-2026/" target="_blank" rel="noopener">Strait of Hormuz Update: December 2026 - Ti-insight</a></li></ul></div>
+            <div class="tags">#Iran, #Strait of Hormuz, #oil spill, #maritime security, #Middle East conflict</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">特朗普称数周内决定是否对古巴动武 古巴提高战备称不会投降</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普 12 月 24 日表示，将在未来数周内评估是否有必要对古巴采取军事行动…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月27日 13:09</div>
+            <p class="summary">美国总统特朗普 12 月 24 日表示，将在未来数周内评估是否有必要对古巴采取军事行动，理由是古巴可能正在制造导弹和无人机等武器。古巴国家主席迪亚斯-卡内尔回应称，古巴不希望发生战争但也不惧怕，革命武装力量已提升战备，并称&quot;这里不会有投降&quot;。</p><div class="blk"><span class="lbl">背景</span>据法新社报道，特朗普 24 日接受 NBC 电话采访时称，目前尚不清楚古巴是否正在制造武器，美方将在未来两周内作出判断，并表示无人知道军事行动是否会促成古巴政权更迭；《华尔街日报》报道称其高级顾问已讨论行动风险。两党议员随后公开警告不要在古巴动武，认为古巴并不构成迫在眉睫的威胁，并提到美国仍在应对与伊朗的战事。</div><div class="blk"><span class="lbl">影响</span>在美方持续施压、美军证实于加勒比海举行演习的背景下，古巴已加强防御并更新应对空袭的预案，迪亚斯-卡内尔称古巴同时面临能源封锁等经济压力；目前尚无任何军事行动获得证实的迹象。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261226A06E1C00" target="_blank" rel="noopener">特朗普称未来几周决定是否对古巴动武，暗示年底前不会发动军事行动</a></li><li><a href="https://www.zaobao.com.sg/news/world/story20261225-10205156" target="_blank" rel="noopener">特朗普将在未来两周评估是否有必要对古巴动武 | 联合早报</a></li><li><a href="https://cn.wsj.com/articles/%E7%89%B9%E6%9C%97%E6%99%AE%E6%AD%A3%E8%80%83%E8%99%91%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%AD%A6-%E9%AB%98%E7%BA%A7%E9%A1%BE%E9%97%AE%E8%AE%A8%E8%AE%BA%E6%BD%9C%E5%9C%A8%E9%A3%8E%E9%99%A9-c4e0482a" target="_blank" rel="noopener">特朗普正考虑对古巴动武，高级顾问讨论潜在风险 - WSJ</a></li><li><a href="https://www.nytimes.com/2026/12/27/us/politics/congress-cuba-war.html" target="_blank" rel="noopener">Lawmakers Warn Trump Against Military Action in Cuba</a></li><li><a href="https://www.politico.com/news/2026/12/22/trump-downplays-immediate-cuba-operation-01225535" target="_blank" rel="noopener">Trump downplays immediate Cuba operation - POLITICO</a></li><li><a href="https://news.qq.com/rain/a/20261228A04CLC00" target="_blank" rel="noopener">美国海空力量步步逼近，古巴紧急提升战备水平，哈瓦那：这里不会有投...</a></li><li><a href="https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%9C%8B%E9%9A%9B/60425027/%E7%BE%8E%E8%BB%8D%E5%9C%A8%E5%8F%A4%E5%B7%B4%E9%99%84%E8%BF%91%E8%88%89%E8%A1%8C%E8%BB%8D%E6%BC%94-%E5%8A%A0%E5%8A%87%E8%BB%8D%E4%BA%8B%E8%A1%8C%E5%8B%95%E6%8E%A8%E7%BF%BB%E7%95%B6%E5%9C%B0%E6%94%BF%E5%BA%9C%E7%9A%84%E7%8C%9C%E6%B8%AC" target="_blank" rel="noopener">美军在古巴附近举行军演 加剧军事行动推翻当地政府的猜测</a></li></ul></div>
+            <div class="tags">#美国外交, #古巴, #加勒比海局势, #军事冲突, #地缘政治</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMi-gNBVV95cUxNZ0xfcDlMaHo3WjAzVkRkc1hUcFFrdXN1WFQxUTBXdkQyU3REbzZSTjV6V2F1RE14N1kwSHZ3SE9KTHhUblpNMEJydkVKTnRlMTRGMkpEV1dXbnFjcDlmd3liQUcwcUpBY05uNXZWZFZSdTJVQzlJSVlEdWRabWd4MTlMWVpLRXZoWEllSEp2ZGk2eEZCZmw0ZW9meVpaTXVTZkFSdUhha1dzMTRNMjBucDdlQVh6VFNka0djZ3RCSGozUXRJbHJrOE9jNjlTQkVIUmpIY1RpcWM2bXhRV0J2NUI1cEZMYm5IblNBclRaQXJ6Umpzd0pTOWM5T2pTR0xRX3JOcHZ1YTllMV9EbkhyaWs3dWw0b09Ja1djNTVsd2FFU3I3dFc4ZGJudVl6T0dVdGlRUV95SzQwdGVPUTlSaFRjWm1xZkdMNGt0LWpVUTI0Z1J4NHAwOHBoU0xYMDNsLXNEejRhUE5LNFkwN1RaS1dzQS1VZ2JFYWJfOWwzQnBWQXFZY0pvQ2U1YkVCdm96cWlEaFQxbzA1ZVAyWktyMXVxTTJ4b0FOSklXeUtDNTM5aWh6RmpRTDhIaENrYzdIQ2E0YklhbE1vOEp2VEhjMm92VHRLT2l5RHR3c1ZST0cwY3FiWGtoV3VNQ1RDb2tfVzl1ZTRYcWxsZw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">真主党总参谋长在以军空袭中身亡</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">黎巴嫩真主党证实，其武装总参谋长在以色列空袭中身亡</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月27日 23:25</div>
+            <p class="summary">黎巴嫩真主党证实，其武装总参谋长在以色列空袭中身亡。以军随后对黎巴嫩东部发动新一轮打击，黎巴嫩方面予以强烈谴责。</p><div class="blk"><span class="lbl">背景</span>据美媒报道，此次以军空袭靠近贝鲁特以南，是 6 月美斡旋停火生效以来最接近黎巴嫩首都的打击之一；被击毙的真主党总参谋长比拉勒·阿布·伊萨于 2025 年 11 月接任，其前任也在以军空袭中身亡。以军表示，此次行动目标是真主党军事部门负责人。</div><div class="blk"><span class="lbl">影响</span>在击毙真主党军事指挥官后不到一天，以军又对黎巴嫩东部的真主党据点贝卡地区发动新一轮空袭，令停火后的局势进一步升级。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/" target="_blank" rel="noopener">Lebanon condemns Israeli strike that killed Hezbollah ...</a></li><li><a href="https://www.cbsnews.com/news/israel-strike-targets-hezbollah-chief-bilal-abu-issa/" target="_blank" rel="noopener">Israel says it targeted Hezbollah&#x27;s chief of staff in strike</a></li><li><a href="https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah" target="_blank" rel="noopener">Israel escalates military action in Lebanon with airstrikes ...</a></li><li><a href="https://www.timesofisrael.com/day-after-killing-hezbollah-military-chief-idf-carries-out-wave-of-strikes-in-east-lebanon/" target="_blank" rel="noopener">Day after killing Hezbollah military chief, IDF carries out ...</a></li></ul></div>
+            <div class="tags">#Hezbollah, #Israel, #Lebanon, #Middle East conflict, #Airstrikes</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9TVUtpVVFzYjlBMWtoRUM5MVhfUEVpclU0SkZOS0pVV0wwc21BMy1nSF9oN2Iyemg0ekxQZ3NqdFZCUDEzQ3dzZFU0TXhWcUFvdDBCRGlpUzNJQmQ4N3BDNDgtemtZOXAxeUMwc2gwX2NlOXc?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">塞尔维亚“学生再次获胜”宣布萨伊契奇赢得总统选举</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">当地时间 12 月 27 日晚，塞尔维亚公民团体“学生再次获胜”宣布…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月27日 23:12</div>
+            <p class="summary">当地时间 12 月 27 日晚，塞尔维亚公民团体“学生再次获胜”宣布，其推举的候选人、贝尔格莱德大学化学教授拉多米尔·萨伊契奇在当天举行的总统选举中获胜。该团体公布的抽样计票结果显示，萨伊契奇得票率为 86.6%；塞尔维亚选举委员会网站仍在陆续公布计票结果，胜选尚未获官方正式确认。</p><div class="blk"><span class="lbl">背景</span>萨伊契奇 1961 年出生于贝尔格莱德，是贝尔格莱德大学化学教授、塞尔维亚科学与艺术院院士，今年 11 月获“学生再次获胜”推举参选。此次选举共有 3 名候选人，包括塞尔维亚社会党主席；这是武契奇退出总统选举后的首次总统选举。</div><div class="blk"><span class="lbl">影响</span>报道指出，此次投票在塞尔维亚一处致命弹药厂爆炸的阴影下举行，若胜选结果获官方确认，将巩固学生主导运动在推翻武契奇阵营之后的势头。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c.html" target="_blank" rel="noopener">塞尔维亚“学生再次获胜”公民团体宣布萨伊契奇赢得总统选举</a></li><li><a href="https://news.sina.com.cn/w/2026-12-28/doc-inkfrmak5605984.shtml" target="_blank" rel="noopener">塞尔维亚“学生再次获胜”公民团体：萨伊契奇在总统选举中获胜</a></li><li><a href="https://www.cnn.com/2026/12/27/europe/serbia-presidential-election-munitions-factory-explosion-intl" target="_blank" rel="noopener">Serbia votes in presidential election in the wake of deadly ...</a></li><li><a href="https://www.usnews.com/news/world/articles/2026-12-26/serbia-to-choose-a-president-in-vote-overshadowed-by-deadly-munitions-plant-explosion" target="_blank" rel="noopener">Serbia&#x27;s Saicic Wins Presidential Vote</a></li></ul></div>
+            <div class="tags">#塞尔维亚, #总统选举, #武契奇, #巴尔干政治, #欧洲地缘政治</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMid0FVX3lxTFB6bXp0d0F0MXB0OVYxaTVDcDUyR0lSY0pXSE1HSEFyb1hYdWxMdlRfemZRNnVFbzkwZ1N4WW8wMmRXcjltUDBsRGI3MnJmc05scDEwVW1KWTgzQnJKejNpb2dZVnhuOHlLd0p6cm45MExjUW9IUEow?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">江西省委原常委任珠峰被查，曾因新余火灾被党内警告</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 27 日，中央纪委国家监委网站通报，江西省委原常委、原常务副省长任珠峰涉嫌严重违纪违法…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月27日 12:37</div>
+            <p class="summary">12 月 27 日，中央纪委国家监委网站通报，江西省委原常委、原常务副省长任珠峰涉嫌严重违纪违法，目前正接受中央纪委国家监委纪律审查和监察调查。他已在上月卸任江西省副省长职务。</p><div class="blk"><span class="lbl">影响</span>「事件背景」 任珠峰 1970 年 9 月出生，曾任中国五矿集团党组成员、副总经理，2021 年 3 月出任江西省副省长，同年 11 月当选江西省委常委。2024 年 1 月 24 日，江西新余市渝水区佳乐苑小区临街商住综合楼发生特别重大火灾，造成 39 人死亡、9 人受伤，直接经济损失 4352.84 万元，同年 9 月事故调查报告公布后，任珠峰被给予党内警告处分。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://zh.wikipedia.org/wiki/%E4%BB%BB%E7%8F%A0%E5%B3%B0" target="_blank" rel="noopener">任珠峰 - 维基百科，自由的百科全书</a></li><li><a href="https://www.toutiao.com/article/7723956331027169834/" target="_blank" rel="noopener">任珠峰被查，曾任江西省副省长（附简历） - 今日头条</a></li></ul></div>
+            <div class="tags">#Anti-corruption, #Jiangxi, #Ren Zhufeng, #Xinyu fire accountability, #Provincial leadership</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9tRWxHTE82NEV0RmxLSGw4NjBDQ0Zkdy1MSUVQMjBiV0M3aHh3djI3MGN2aVhDV2hpczR2amZ5cE1QaV9lb2pLWXgtWWhGMGRER1YxczJoZ1NRVllBU254QWtZU05aUQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">央视曝光多家酒厂偷排废水：农田发黑撂荒</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">央视《财经调查》曝光多家白酒企业废水未经处理直排沟渠，导致农田发黑变质、部分撂荒，村民称恶臭难忍、不敢开窗</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 澎湃热榜 · 12月28日 00:00</div>
+            <p class="summary">央视《财经调查》曝光多家白酒企业废水未经处理直排沟渠，导致农田发黑变质、部分撂荒，村民称恶臭难忍、不敢开窗。</p><div class="blk"><span class="lbl">背景</span>白酒酿造废水有机物浓度是生活污水的几十倍，2012 年起国家已执行《发酵酒精和白酒工业水污染物排放标准》，2026 年 8 月 15 日《生态环境法典》施行。报道提到，有酒厂被责令整改一年仍未落实；节目播出后，湖南平江成立联合调查组赶赴现场。</div><div class="blk"><span class="lbl">影响</span>周边村民反映农作物生长受损、产量下降，部分耕地已撂荒，生活受到刺鼻异味和污染水体直接影响。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.bilibili.com/video/BV1vU2EzLEms/" target="_blank" rel="noopener">【财经调查完整版】酒厂废水肆意外排，农田发黑撂荒，村民：臭到不敢...《财经调查》 20261227 排入农田的酒厂污水</a></li><li><a href="https://news.qq.com/rain/a/20261227A0DYUE00" target="_blank" rel="noopener">财经调查丨被责令整改一年仍未落实！央视曝光酒厂污水摧毁农田</a></li><li><a href="https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&amp;t=1798375788976&amp;item_id=13754446095237340439&amp;channelId=1119" target="_blank" rel="noopener">财经调查丨污水漫流、村民“臭到不敢开窗”！总台曝光多家酒厂</a></li><li><a href="https://news.cctv.cn/2026/12/27/ARTIkURrUSw7puX86U4c7zft261227.shtml" target="_blank" rel="noopener">总台报道有反馈丨湖南平江成立联合调查组 整改酒厂废水肆意外排问题_...</a></li><li><a href="https://news.qq.com/rain/a/20261227A0DYUE00" target="_blank" rel="noopener">财经调查丨被责令整改一年仍未落实！央视曝光酒厂污水摧毁农田</a></li><li><a href="https://www.163.com/dy/article/LF6C5E6105568W0A.html" target="_blank" rel="noopener">央视曝光酒厂污水摧毁农田酒厂被责令一周整改一年仍未落实|废水|沟渠|...</a></li></ul></div>
+            <div class="tags">#环境污染, #央视曝光, #环保执法, #白酒行业, #农村民生</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.thepaper.cn/newsDetail_forward_34798293" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">特朗普拒签涉华 AI 芯片出口管制法案，允许其自动生效</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">特朗普表示拒绝签署涉华 AI 芯片出口管制法案，但允许其自动生效</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月27日 23:20</div>
+            <p class="summary">特朗普表示拒绝签署涉华 AI 芯片出口管制法案，但允许其自动生效。中方警告此举将引发全球经济混乱，并就其是否冲击中美贸易“休战”协议作出回应。</p><div class="blk"><span class="lbl">背景</span>据 CNBC、CBS 和《纽约时报》报道，该法案名为《出口管制现代化法案》，旨在收紧对华先进 AI 芯片出口并加强监管。特朗普称其为“荒谬”立法但未予否决；按程序，总统在 10 天内既不签署也不否决，法案将自动成为法律，新管制将于 1 月 1 日生效。</div><div class="blk"><span class="lbl">影响</span>该法案将收紧英伟达对华先进 AI 芯片（包括 Blackwell）及芯片制造设备出口，并可能招致中方反制、重新点燃中美贸易紧张。</div><div class="blk"><span class="lbl">舆论与讨论</span>相关报道呈现的公开反应集中在两点：中方警告法案将冲击全球经济，外界关注其是否动摇中美贸易“休战”；同时也有评论质疑美国单靠出口管制难以拉拢盟友。</div><div class="cmt"><span class="cmt-who">中国 · 官方警告（据 BBC 报道）</span><span class="cmt-txt">法案将引发全球经济混乱。</span></div><div class="cmt"><span class="cmt-who">中国 · 评论作者戴丽婷（观察者网）</span><span class="cmt-txt">质疑仅靠一部出口管制法，美国能否拼出“AI 北约”。</span></div><div class="cmt"><span class="cmt-who">中国 · 财经媒体（同花顺财经）</span><span class="cmt-txt">特朗普嫌法案伤害芯片业，但国会把设备维保写进了许可要求。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" target="_blank" rel="noopener">Trump to let export-control bill become law without his signature</a></li><li><a href="https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/" target="_blank" rel="noopener">Trump says he won&#x27;t sign chip export control bill, but will ...</a></li><li><a href="https://www.usnews.com/news/politics/articles/2026-12-27/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him" target="_blank" rel="noopener">Trump Says He Won’t Sign Chips Export Control Bill but It ...</a></li><li><a href="https://www.france24.com/en/technology/20261227-trump-bill-ai-chip-export-restrictions" target="_blank" rel="noopener">Trump says he will not sign bill tightening AI chip export ...</a></li><li><a href="https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html" target="_blank" rel="noopener">Trump Says He Will Not Sign A.I. Chip Bill - The New York Times</a></li><li><a href="https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill" target="_blank" rel="noopener">China accuses US of ‘weaponising’ trade as Trump to sign chip ...</a></li><li><a href="https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/" target="_blank" rel="noopener">Trump to sign bill restricting China&#x27;s access to AI chips ...</a></li><li><a href="https://www.nytimes.com/2026/12/22/business/economy/chip-export-trade-markets-retaliation.html" target="_blank" rel="noopener">Chip Export Bills Could Reorder Trade and Risk Retaliation</a></li><li><a href="https://www.forbes.com/sites/siladityaray/2026/12/22/china-threatens-retaliation-after-congress-passes-sweeping-ai-chip-export-curbs/" target="_blank" rel="noopener">China Threatens Retaliation After Congress Passes Sweeping AI ...</a></li></ul></div>
+            <div class="tags">#中美关系, #AI芯片, #出口管制, #科技政策, #贸易</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9hdk5nTGtDT2plMWlwOVNSUjgzZVBpUzNzbkM2TXBTWUN1bk85M2hEVkt4NThCb294bk42cUtWRmxqN0RjaVBkb0dyS002LWlDNW0zVWxkellSSUk4RmhWcFc1ZDNJUQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">AI 导演同岗月薪三个月降 1 万，影视 AI 招聘现 K 型分化</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">娱乐资本论连续三个月追踪 BOSS 直聘发现，一家头部剧集公司北京地区的 AI 影视导演岗位 JD 未改…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月27日 23:02</div>
+            <p class="summary">娱乐资本论连续三个月追踪 BOSS 直聘发现，一家头部剧集公司北京地区的 AI 影视导演岗位 JD 未改，月薪从 9 月的 20-35K 降至 12 月的 15-20K，中位少 1 万元；华策、耀客等多家影视公司相关岗位普遍降薪 35%-45%。同期，137 家传统文娱头部公司的纯 AI 岗从 81 个增至 93 个，逆势增长 14.8%。</p><div class="blk"><span class="lbl">背景</span>所谓“大睡理论”近期在社交平台流传，主张把解决不了的问题先放一放，等模型变强后再交给它；也有视频讨论指出，该理论的前提是所有人享有平等的智能[tool-1-1][tool-1-2]。文章回顾，团队 9 月底已观察到影视招聘从“管人”转向“管 Agent”的苗头，当时 Skills 岗位仍寥寥可数。</div><div class="blk"><span class="lbl">影响</span>对影视从业者而言，底层执行岗和实习岗薪酬承压，12 月新增全职岗位月薪中位数降至 10.5K；与此同时，能做模型评测、沉淀 Skill 与 Agent 工作流、承接出海业务的复合型岗位议价能力相对更强。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.bilibili.com/video/BV1ZpSLzjEmV/" target="_blank" rel="noopener">「渐进式失权」AI 时代，大睡理论可能是错的？_哔哩哔哩_bilibili普通人应该怎么利用大睡理论 - YouTubeGPT-Ada、Opus 5.6 一夜连发 最前沿的 AI 却没对我们开放 GPT-Ada、Op...OpenAI发布GPT-Ada，具身模型集体“睡大觉”？_腾讯新闻新智元官网CSDN博客-专业IT技术发表平台黄桃短剧 - 沉浸式高清微剧与互动直播平台 - 黄桃短剧官方网站</a></li><li><a href="https://www.youtube.com/watch?v=BBxGS4oDLwk" target="_blank" rel="noopener">普通人应该怎么利用大睡理论 - YouTubeGPT-Ada、Opus 5.6 一夜连发 最前沿的 AI 却没对我们开放 GPT-Ada、Op...OpenAI发布GPT-Ada，具身模型集体“睡大觉”？_腾讯新闻新智元官网CSDN博客-专业IT技术发表平台黄桃短剧 - 沉浸式高清微剧与互动直播平台 - 黄桃短剧官方网站</a></li></ul></div>
+            <div class="tags">#AI就业替代, #影视行业, #招聘薪酬, #AIGC, #就业市场</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4917420.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">中纪委刊文聚焦“蝇贪蚁腐”，中央指导县级查处“小官大贪”</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">中纪委机关刊发文，强调整治基层“蝇贪蚁腐”，并由中央层面直接指导县级主战场办案，查处“小官大贪”</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 联合早报 · 12月28日 00:00</div>
+            <p class="summary">中纪委机关刊发文，强调整治基层“蝇贪蚁腐”，并由中央层面直接指导县级主战场办案，查处“小官大贪”。文章释放出基层反腐继续深化的信号。</p><div class="blk"><span class="lbl">背景</span>“蝇贪蚁腐”主要指基层干部和村级管理人员利用“小微权力”谋取私利、侵害群众利益。2013 年习近平提出“老虎”“苍蝇”一起打，二十大报告进一步强调惩治群众身边的“蝇贪”，2024 年 4 月中纪委启动群众身边不正之风和腐败问题集中整治。</div><div class="blk"><span class="lbl">影响</span>直接影响的是县乡、村级“小微权力”环节和民生资金、惠民政策落实，普通群众是直接相关方；2025 年全国查处相关问题 96.7 万起、处分 62.7 万人，2026 年这项整治转入常态化推进。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.zaobao.com.sg/news/china/story20261227-10211298" target="_blank" rel="noopener">中纪委刊文聚焦“蝇贪蚁腐” 中央指导县级查处“小官大贪”</a></li><li><a href="https://www.sohu.com/a/787926625_115510" target="_blank" rel="noopener">中纪委机关刊社论：一些基层干部“小官大贪”时有发现</a></li><li><a href="https://www.ccps.gov.cn/xxwx/202602/t20260212_170025.shtml" target="_blank" rel="noopener">2025年群众身边不正之风和腐败问题集中整治成效综述</a></li><li><a href="https://www.gov.cn/yaowen/liebiao/202611/content_7086617.htm" target="_blank" rel="noopener">刘金国：常态化整治群众身边不正之风和腐败问题__中国政府网</a></li></ul></div>
+            <div class="tags">#反腐, #中纪委, #基层治理, #小官大贪, #时政</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.zaochenbao.com/news/china/202612/2787888.html" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">央广财经早报：前 11 月规上工业企业利润增 14.8%，多部门共商完善稳市机制</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">国家统计局 12 月 27 日发布数据…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月27日 23:31</div>
+            <p class="summary">国家统计局 12 月 27 日发布数据，1—11 月全国规模以上工业企业（纳入统计口径的较大型工业企业）利润同比增长 14.8%，为实际增速；多部门近期共商完善资本市场稳市机制，其中央行表示将提供充足流动性保障。</p><div class="blk"><span class="lbl">背景</span>国家统计局数据显示，1—11 月规模以上工业企业利润总额为 74548.5 亿元，其中电子行业利润同比增长 1.0 倍，拉动全部规上工业企业利润增长 10.0 个百分点。这一稳市沟通的背景是：12 月 7 日中央政治局会议提出“完善资本市场稳市机制”；证监会 12 月 25 日表示，已与央行、国资委、金融监管总局交流，并将谋划出台更多增量政策。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966159.html" target="_blank" rel="noopener">国家统计局工业司首席统计师于卫宁解读2026年1—11月份工业企业利润数...</a></li><li><a href="https://www3.xinhuanet.com/20261227/21b353f3600841e0a83117d6f540e4e1/c.html" target="_blank" rel="noopener">前11个月全国规模以上工业企业利润增长14.8%-新华网</a></li><li><a href="https://www.gov.cn/zhengce/jiedu/tujie/202612/content_7089790.htm" target="_blank" rel="noopener">图表：2026年前11个月全国规模以上工业企业利润增长14.8%</a></li><li><a href="https://finance.sina.com.cn/roll/2026-12-25/doc-inkfiztc6481611.shtml" target="_blank" rel="noopener">证监会与央行、国资委、金融监管总局等部门交流：进一步完善资本市场...</a></li><li><a href="http://www.jjckb.cn/20261225/a949c4e4ccb24cc3bcf9c31c12652f58/c.html" target="_blank" rel="noopener">证监会等多部门：持续完善资本市场稳市机制 加力发挥“国家队”稳市作用...</a></li><li><a href="https://www.cnfin.com/hg-lb/detail/20261208/4505862_1.html" target="_blank" rel="noopener">【新华解读】完善资本市场稳市机制 促进资本市场平稳健康发展 - 中国...</a></li></ul></div>
+            <div class="tags">#China economy, #industrial profits, #market stabilization policy, #PBOC/CSRC, #gold prices</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wX0N1V1QtaVRTRFVySU83bEN0SEw0QWMzLTY1cEdUWm1kbHFyZTRmZkc0Y1pCVEFhXzFUM2Jubm13cFk3VDRDQXBMUEZNemxyLXZ6YXA4clhjR2U4QVZpcU1XZ3BIQQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">美国出口限制下 中国 AI 企业加快采用华为芯片</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据法国国际广播电台（RFI）报道，在美国持续收紧先进芯片出口限制的背景下，中国人工智能企业正加快采用华为芯片</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月27日 21:26</div>
+            <p class="summary">据法国国际广播电台（RFI）报道，在美国持续收紧先进芯片出口限制的背景下，中国人工智能企业正加快采用华为芯片。</p><div class="blk"><span class="lbl">背景</span>美国限制英伟达先进 AI 芯片对华出口，使中国科技企业对华为升腾芯片的需求持续上升。据 RFI 报道，深度求索（DeepSeek）、月之暗面（Moonshot）等中国 AI 企业正加强与国内芯片供应商的合作。</div><div class="blk"><span class="lbl">影响</span>美方拟签署的出口管制法案将进一步强化对先进芯片及芯片制造设备的出口限制，这可能进一步收紧中国 AI 企业获取海外高端算力的渠道。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261227-%E7%BE%8E%E5%9B%BD%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E9%99%90%E5%88%B6%E4%B8%8B-%E4%B8%AD%E5%9B%BDai%E4%BC%81%E4%B8%9A%E5%8A%A0%E5%BF%AB%E9%87%87%E7%94%A8%E5%8D%8E%E4%B8%BA%E8%8A%AF%E7%89%87" target="_blank" rel="noopener">美国芯片出口限制下 中国AI企业加快采用华为芯片 - RFI - 法国国际广...</a></li><li><a href="https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20260525-%E5%8D%8E%E4%B8%BA%E6%8A%AB%E9%9C%B2%E8%8A%AF%E7%89%87%E8%AE%BE%E8%AE%A1%E7%AA%81%E7%A0%B4%E6%80%A7%E8%BF%9B%E5%B1%95%EF%BC%8C%E5%AF%BB%E6%B1%82%E5%8C%96%E8%A7%A3%E7%BE%8E%E5%9B%BD%E5%88%B6%E8%A3%81" target="_blank" rel="noopener">华为披露芯片设计突破性进展，寻求化解美国制裁 - RFI - 法国国际广播...</a></li><li><a href="https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/" target="_blank" rel="noopener">Trump to sign bill restricting China&#x27;s access to AI chips ...</a></li></ul></div>
+            <div class="tags">#semiconductor export controls, #Huawei, #AI chips, #US-China tech policy, #chip supply chain</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMi3wJBVV95cUxQb0dyelVzR1pQV1pNVjl5YkZub21PdFRfUHFBbjJmTktqcGt5aVNXQW9zcmNYY0kwQzl6UjRBNHhXVTlXdVp6QjliSHEtT2stamNXbk56WVhIamo4a29VT18zZ2h2a2g4YXhUaGh4eWd5eHdzYXF6MHB5UG0wR1JKZzFlUnJ3Uzg5dVB6STZISW9WNEc5RlRBV2xhVzE5X3dET0JZVlRoUGk4dHZtMWgwbmpsSy11S3Rxb3pvNUM1VEdKSVQteHNNdTVXelM5OU1oOHFNT0FWR3ljV0ZQdjA2bVhISk5tR3dZSGVQTXNkaFlyZXJvcTdVbklxWGlCU21vM0lOTHlaUEgyOGQxUUNwREtndmVyZ0tmRHNGdmdSalJSU2pKSEY2QzNUZExidVVXcmk1Rk9JaVpvS1QzNWVOSlZET1o1NW1WZ3ljMGwzR1UwaWpuMEhGOEhjNUtEdms?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">冀中能源被关联方占用逾 16 亿元资金，公司与一名股东拟各罚 300 万元</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">冀中能源（000937）收到行政处罚事先告知书：关联方通过“只付钱、不发货”的煤炭采购方式…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月27日 12:11</div>
+            <p class="summary">冀中能源（000937）收到行政处罚事先告知书：关联方通过“只付钱、不发货”的煤炭采购方式，占用公司非经营性资金逾 16 亿元，公司及一名股东拟各被罚 300 万元，董事长、董事会秘书等被给予警告。上述处罚仍属事先告知，公司等相关方在告知书阶段可陈述、申辩。</p><div class="blk"><span class="lbl">背景</span>冀中能源股份有限公司于 1999 年在深圳证券交易所上市，注册地在河北邢台，主营煤炭开采、洗选和销售；其控股股东为冀中能源集团，而关联方一般指受同一控股股东控制的其他企业（tool-1-1）。报道还提到，该公司涉嫌年报重大遗漏。</div><div class="blk"><span class="lbl">影响</span>对中小股东而言，上市公司资金先以预付款形式流出，再转为关联方占用，直接关系其知情权与资金安全；这一事项还可能成为投资者评估该公司披露质量时的参照。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://baike.baidu.com/item/%E5%86%80%E4%B8%AD%E8%83%BD%E6%BA%90+[000937]/19150676" target="_blank" rel="noopener">冀中能源 [000937]_百度百科</a></li></ul></div>
+            <div class="tags">#公司治理, #监管处罚, #关联方资金占用, #煤炭/上市公司, #信息披露违规</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwbjQyM1VBanB5M2ZlM0hfenRmcHhWaDBLLUwxQTNDM25TVEhMdGJkeFVrZHk1REM1ZVBwV3lLbWIwZ0ZVdG5vbEJ5QUMxZXUwaXRMWVRFWHVqNzNyY0xyeXA0M3FLdw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">我国建立新药首发价格形成机制</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">国家医保局于 12 月 21 日印发通知，建立创新药等新上市药品的首发价格形成机制：企业先按 150 分制自评量表自评…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月27日 12:30</div>
+            <p class="summary">国家医保局于 12 月 21 日印发通知，建立创新药等新上市药品的首发价格形成机制：企业先按 150 分制自评量表自评，再据此分档定价；新规自 2027 年 1 月 1 日起实施。</p><div class="blk"><span class="lbl">背景</span>“首发价格”是药品上市后首次在省级医药采购平台公示的挂网价格；该机制配套企业自评量表和操作指引，目的是在价格政策和挂网服务上向高质量创新药倾斜。</div><div class="blk"><span class="lbl">影响</span>对药企来说，符合条件的创新药可享有 3 至 6 年首发价格稳定期；同时药企只需在 10 个省级医保受理单位中任选一处申报，首发价格即可全国共享，从而减少在各省级地区重复提交材料。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.gmw.cn/2026-12/22/content_39164892.htm" target="_blank" rel="noopener">国家医保局：建立新上市药品首发价格形成机制 _光明网</a></li><li><a href="https://news.cctv.com/2026/12/26/ARTIIEbz9tLwbMMCTUeI5Tra261226.shtml" target="_blank" rel="noopener">我国建立新药首发价格形成机制 让创新药更快惠及百姓_新闻频道_央视网...</a></li><li><a href="https://news.cctv.com/2026/12/26/ARTIIEbz9tLwbMMCTUeI5Tra261226.shtml" target="_blank" rel="noopener">我国建立新药首发价格形成机制 让创新药更快惠及百姓_新闻频道_央视网...</a></li><li><a href="https://yp.gmw.cn/2026-12/22/content_39166932.htm" target="_blank" rel="noopener">国家医保局优化创新药价格形成机制 兼顾创新激励与用药可及</a></li></ul></div>
+            <div class="tags">#China healthcare policy, #drug pricing, #innovative drugs, #pharmaceutical industry, #National Healthcare Security Administration</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFBJTnU4bWlxWWp5RVdBaFBzdi1Wb2pTOVNUNU15OERPSjhpWk50aWxVdzRaWDNZRVNyTHN5dmFkcXJyeEhfT2V0cDhVOHNWOU1XOTFUUDR4NkNhOUlDN2VwR1p6Y18?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">ARC-AGI-3 得分升至 100%，GPT-6 Astra 触及基准上限</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">据 Dylan Freedman 在《纽约时报》的报道（由 Techmeme 转引）…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月27日 07:01</div>
+            <p class="summary">据 Dylan Freedman 在《纽约时报》的报道（由 Techmeme 转引），AI 在 François Chollet 设计的 ARC-AGI-3 解谜基准上的高分从 2026 年 3 月公布时的 0.5% 升至 GPT-6 Astra 发布后的 100%。该基准由一组旨在考察 AI 智能体问题解决能力的解谜游戏组成。当前条目只是对报道的简短转引，未给出评分方法、任务版本或测试配置，因此 100% 应视为报道所载数字，尚不能当作已独立核验的结论。</p><div class="blk"><span class="lbl">背景</span>ARC-AGI-3 是 AI 研究者 François Chollet 制作的一组解谜游戏，用于测试 AI 智能体的解决问题能力。</div><div class="blk"><span class="lbl">影响</span>ARC-AGI-3 的分数反映的是包含执行框架在内的智能体系统，而不只是模型本身：有分析指出，GPT-6 Astra 在同一推理水平下，使用不同 agent harness 可分别报告 54.8% 和 99.9%。因此开发者和评测使用方在引用“100%”或“基准饱和”结论时，需要同时核对 harness 与评分配置。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://everydaydatascience.com/article/same-model-same-benchmark-agent-harness-arc-agi-3" target="_blank" rel="noopener">Why ARC-AGI-3 Gives GPT-6 Astra Two Scores</a></li></ul></div>
+            <div class="tags">#ARC-AGI-3, #AI benchmarks, #GPT-6 Astra, #AI progress, #reasoning</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261227/p6#a261227p6" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">JSON Huang：GPU 上基于前缀和的 JSON 解析算法</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">《JSON Huang》介绍了在 GPU 上解析 JSON 的算法思路：它用并行前缀和完成扫描，并把状态机组织成单子形式…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · matthewmatthew · 12月27日 16:51 · <a href="https://news.ycombinator.com/item?id=51075712">社区讨论</a></div>
+            <p class="summary">《JSON Huang》介绍了在 GPU 上解析 JSON 的算法思路：它用并行前缀和完成扫描，并把状态机组织成单子形式，让解析过程能够按并行方式推进。作者 matthewmatthew 表示，这篇文章旨在分享底层算法，同时展示其 `pleasant` 项目；他说自己正在本地优化解析器，目标是让原始吞吐量和能效都超过 simdjson，并用 `graph.profile()` 查看各计算阶段占用的 GPU 时间。在给定材料中，这些对比基准尚未公布，也没有包含主机与 GPU 之间的数据传输开销。</p><div class="blk"><span class="lbl">背景</span>在 GPU JSON 解析的讨论中，simdjson 是常见的 CPU 侧对照基线：该项目使用 SIMD 指令和微并行算法解析 JSON，官方项目材料称其速度可达 RapidJSON 的 4 倍以上。因此，问题往往不只是“GPU 能否并行解析”，而是它能否在完整工作负载上超过这种已经高度优化的 CPU 方案。</div><div class="blk"><span class="lbl">影响</span>对考虑把 JSON 解析迁到 GPU 的开发者而言，评估重点应是端到端吞吐量而不是单个内核速度：需要把批量大小、主机到设备的数据传输以及结果是否继续留在 GPU 纳入计时；对于小文档，固定开销和传输成本可能吞掉并行带来的收益。</div><div class="blk"><span class="lbl">舆论与讨论</span>讨论普遍认可这篇文章对前缀和与单子状态机的讲解，但主要保留意见是：没有计入数据传输的测量不足以证明 GPU 解析能在真实工作负载中胜过 simdjson。</div><div class="cmt"><span class="cmt-who">海外 · 项目作者</span><span class="cmt-txt">他收到不少要求与 simdjson 对比基准的请求；文章主要分享算法并展示 `pleasant`，他正在本地针对吞吐量和能效进行优化，并用 `graph.profile()` 定位各阶段占用的 GPU 时间。</span></div><div class="cmt"><span class="cmt-who">海外 · StringZilla 开发者</span><span class="cmt-txt">StringZilla v6 候选版本的主分支已包含 NVIDIA、AMD、Apple 的 GPU 后端和 SIMD CPU 后端；他在 UStore 数据库中用 GPU JSON 解析衔接 OLTP 与 OLAP，并通过 io_uring、SPDK 或 cuFile 将数据送入 GPU。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">小文档使用 GPU 很可能被固定开销抵消收益；更有意义的观察点是大文件或批量处理何时跨过成本阈值，以及结果是否留在 GPU，若没有计入数据传输的实测，这仍主要是并行扫描的良好演示。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://github.com/simdjson/simdjson" target="_blank" rel="noopener">GitHub - simdjson/simdjson: Parsing gigabytes of JSON per ...Can the json huang gpu json parser beat CPU SIMD parsing?simdjson基准测试：与其他JSON库对比 - CSDN博客JSON Parsing Benchmark - PerformanceTest BenchmarksPerformance Notes - simdjsonsimdjson与RapidJSON对比：性能基准测试分析-CSDN博客</a></li></ul></div>
+            <div class="tags">#GPU computing, #JSON parsing, #parallel algorithms, #performance engineering, #technical deep-dive</div>
+            <div class="actions">
+              <a class="btn-link" href="http://chunkofcoal.com/posts/gpu-json/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">英伟达 AI 芯片占全球 EUV 产能升至 6–9%</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Epoch AI 估算，2026 年英伟达 AI 芯片消耗了全球 6–9% 的极紫外（EUV）光刻产能…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · acossta · 12月27日 13:29 · <a href="https://news.ycombinator.com/item?id=51073598">社区讨论</a></div>
+            <p class="summary">Epoch AI 估算，2026 年英伟达 AI 芯片消耗了全球 6–9% 的极紫外（EUV）光刻产能，高于 2023 年的约 1%。这是第三方测算而非厂商披露数据，反映 AI 芯片生产对先进光刻产能占用的大幅上升。</p><div class="blk"><span class="lbl">背景</span>EUV 光刻是量产先进制程芯片的关键工序；Epoch AI 的数据显示，高带宽内存（HBM）约占此次 EUV 曝光增幅的 60%。</div><div class="blk"><span class="lbl">影响</span>AI 加速器扩产因此不仅受先进逻辑代工和 HBM 供应约束，也取决于 ASML 的 EUV 设备交付节奏；行业分析将 2nm 产能爬坡和 EUV 交付积压视为关键监测指标。</div><div class="blk"><span class="lbl">舆论与讨论</span>HN 讨论集中在 EUV 产能过度集中、其余产能去向以及未来计算瓶颈的设想上。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">全球只有一家荷兰公司能做 EUV，这似乎是脆弱点；只要打击这一家公司，就能拖慢 AI 发展。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">不理解剩下 91% 的产能被什么占用，他原以为只有 CPU、GPU 和比特币矿机使用先进制程。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">设想未来掺杂和蚀刻硅几乎免费，瓶颈只剩能源和散热，硬件可能 99% 时间闲置。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.lavx.hu/article/nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in-2023" target="_blank" rel="noopener">Nvidia&#x27;s AI chips use 6–9% of world EUV capacity, up from 1% ...</a></li><li><a href="https://ibuidl.org/blog/semiconductor-supply-chain-2026-20260310" target="_blank" rel="noopener">Semiconductor Supply Chain 2026: TSMC Capacity, ASML EUV, and ...</a></li><li><a href="https://siliconanalysts.com/market/tsmc-265b-us-capex-commitment-asml-30-euv-capacity-surge-signal-multi-year-ai-su-2026-07-16" target="_blank" rel="noopener">TSMC $265B US CapEx Commitment + ASML 30% EUV Capacity Surge ...</a></li></ul></div>
+            <div class="tags">#semiconductors, #AI hardware, #Nvidia, #EUV lithography, #supply chain</div>
+            <div class="actions">
+              <a class="btn-link" href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">AI 相关债务违约保险成本升至历史高位</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据《金融时报》报道（Techmeme 转引）…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · cs702 · 12月27日 19:28 · <a href="https://news.ycombinator.com/item?id=51077249">社区讨论</a></div>
+            <p class="summary">据《金融时报》报道（Techmeme 转引），为 Oracle、Meta、Nvidia 等公司债券提供违约保险的信用违约互换（CDS）价格在 12 月创下历史新高，且全年一直在上涨，近几周又刷新高点。摩根士丹利称，这类保险的交易规模在 2026 年增长超过 6 倍。相关分析认为，这反映出投资者对 AI 基础设施大规模举债融资方式的担忧；但报道没有给出具体利差区间（点或基点），也没有说明这些发行人债务中有多少直接用于 AI 基础设施，因此“AI 相关债务”的统计范围仍不明确。报道披露的是市场定价和交易规模的变化，并非已经发生的违约。</p><div class="blk"><span class="lbl">背景</span>市场对科技公司信用风险的定价在今年已经多次升高：据彭博 10 月 20 日报道，大型科技公司的信用风险指标当时就因投资者担心财报后的新债发行规模而创出新高，Oracle 相关的 CDS 也在其中（tool-2-3）。12 月的最新报道显示，这一趋势不仅延续，还扩大到 Meta、Nvidia 等主要与 AI 基础设施相关的举债方，且交易活跃度大幅提升。</div><div class="blk"><span class="lbl">影响</span>对这些举债扩张 AI 基础设施的公司而言，CDS 价格上涨意味着对冲其债券信用风险的成本更高，交易规模扩大也表明有更多机构参与定价和对冲，这可能传导至它们新债发行的定价。需要注意的是，CDS 价格反映的是市场对违约风险的定价和对冲需求，并不等于实际违约概率的测度，也不构成对 AI 投资回报的独立验证。</div><div class="blk"><span class="lbl">舆论与讨论</span>Hacker News 读者多把这一信号与 2008 年金融危机前的银行 CDS 作对照，但分歧在于该把它视为对 AI 债务风险的预警，还是仅仅是大量机构在对冲或反向押注的交易行为。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友 JBAnderson5</span><span class="cmt-txt">他找到的最可比图表显示，金融危机期间银行 CDS 峰值略高于 400 个基点，用来和当下水平做对照（该数字为读者个人引述，未经报道核实）。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友 ArcHound</span><span class="cmt-txt">他认为这至少说明市场里有人在为 AI 风险做对冲、甚至直接反向押注，并称自己原以为“AI 保险”指的是 AI 系统或“vibe coding”引发的责任险。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友 ortusdux</span><span class="cmt-txt">他收到伞形保单的附加条款，不再承保“网络安全事件”造成的损失，但不确定这是理赔上升还是保险公司单纯转趋谨慎。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.bloomberg.com/news/articles/2026-10-20/tech-credit-risk-hits-fresh-highs-on-fears-of-debt-wave-to-come" target="_blank" rel="noopener">The Next Big AI Debt Wave Is Pushing Credit Swaps to New ...</a></li></ul></div>
+            <div class="tags">#AI infrastructure, #AI capex and financing, #credit markets, #tech industry, #Hacker News discussion</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
