@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-29 晚报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-29 晚报</h1>
+    </div>
+    <div class="sub">从 238 条内容中精选 11 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-29-pm.html" selected>2026-12-29 晚报</option><option value="2026-12-29-daily.html" >2026-12-29 每日早报</option><option value="2026-12-29-am.html" >2026-12-29 早报</option><option value="2026-12-28-pm.html" >2026-12-28 晚报</option><option value="2026-12-28-daily.html" >2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">古巴宣布与美国断交并驱逐美方外交人员</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">据澎湃热榜 12 月 29 日上榜条目，古巴宣布与美国断绝外交关系，并要求美方外交人员立即撤离</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 澎湃热榜 · 12月29日 11:00</div>
+            <p class="summary">据澎湃热榜 12 月 29 日上榜条目，古巴宣布与美国断绝外交关系，并要求美方外交人员立即撤离。该消息目前仅见于榜单标题，澎湃未披露官方声明原文、宣布方层级或生效时间，尚无独立信源核实。</p><div class="blk"><span class="lbl">背景</span>古巴与美国自 2015 年复交后在哈瓦那和华盛顿互设使馆，但双边关系长期紧张，美方对古巴的制裁与人员限制持续存在。此次断交宣布若属实，将意味着两国自复交以来外交渠道的彻底中断；不过断交的具体诱因和正式程序仍待确认。</div>
+            <div class="tags">#Cuba, #United States, #Diplomacy, #Geopolitics</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.thepaper.cn/newsDetail_forward_34804350" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">海南省委原常委、秘书长倪强受贿案一审被判死缓</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">2026 年 12 月 29 日，广西壮族自治区柳州市中级人民法院一审公开宣判海南省委原常委、秘书长倪强受贿一案…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月29日 09:01</div>
+            <p class="summary">2026 年 12 月 29 日，广西壮族自治区柳州市中级人民法院一审公开宣判海南省委原常委、秘书长倪强受贿一案，以受贿罪判处其死刑，缓期二年执行，剥夺政治权利终身，并处没收个人全部财产。</p><div class="blk"><span class="lbl">背景</span>该案由柳州市中级人民法院一审公开宣判，消息由中国最高人民法院发布。法院同时对追缴在案的倪强受贿所得财物及孳息依法上缴国库，不足部分继续追缴。</div><div class="blk"><span class="lbl">影响</span>判决明确了涉案财物的追缴与国家追缴不设上限，也显示了对省部级官员受贿犯罪从严惩处的态度。</div>
+            <div class="tags">#anti-corruption, #judiciary, #Hainan, #bribery, #provincial officials</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-29/10756721.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">万科将 13 只境内债打包求解，总额 130.34 亿元</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 28 日晚，万科 A 公告将 7 只公司债券和 6 只中期票据共 13 只…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月29日 10:43</div>
+            <p class="summary">12 月 28 日晚，万科 A 公告将 7 只公司债券和 6 只中期票据共 13 只、余额合计 130.34 亿元的境内债券纳入同一“整体解决方案”研究框架，如形成最终方案拟通过债券持有人会议推进。公告只给出方向，未披露具体条款与时间表。</p><div class="blk"><span class="lbl">背景</span>自 2025 年 11 月启动境内债展期谈判以来，万科以“固定兑付＋40%本金现金兑付＋项目公司应收款质押”逐笔协商，已有 10 只公开债约 180.7 亿元本金完成风险缓释。但 2026 年四季度“22 万科 MTN004”“22 万科 MTN005”二次展期议案同意率分别为 0%和 1.76%遭否，仅宽限期议案通过，公司随即转向打包谈判。</div><div class="blk"><span class="lbl">影响</span>直接涉及境内债券持有人：已行使回售权的“H1 万科 02”将于 2027 年 1 月 6 日至 7 日单独表决 30 个工作日宽限期议案，两笔中票宽限期则分别于 2027 年 1 月 27 日、2 月 15 日届满，年初成为兑付与协商最密集的窗口。按三季报口径，公司有息负债 3488.3 亿元，这批债券占比约 3.7%。</div><div class="blk"><span class="lbl">舆论与讨论</span>文中引述的分析人士多认为打包协商是现实选择，但方案能否落地取决于持有人表决。</div><div class="cmt"><span class="cmt-who">中国 · 中指研究院企业研究总监刘水</span><span class="cmt-txt">连续两笔二次展期表决受阻是转向打包谈判的直接诱因，逐券协商持续消耗公司精力与信用，整体统筹更具必要。</span></div><div class="cmt"><span class="cmt-who">中国 · 上海易居房地产研究院副院长严跃进</span><span class="cmt-txt">“整体方案＋持有人会议表决＋股东流动性支持”坚持市场化、法治化原则，避免单方违约冲击市场预期，但条款与时间表仍待持有人会议议案。</span></div>
+            <div class="tags">#万科, #房企债务重组, #境内债券展期, #房地产风险, #企业信用</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918128.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">微博年底扩大裁员：研发算法产品岗被波及，月活三年少 5400 万</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">微博从 11 月中旬到 12 月底进行新一轮裁员，范围由上半年集中在设计、前端、测试…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月29日 10:31</div>
+            <p class="summary">微博从 11 月中旬到 12 月底进行新一轮裁员，范围由上半年集中在设计、前端、测试，扩大到此前很少被波及的后端研发、算法和产品岗位；多名员工称，被约谈后拿到 N+2 补偿，部分业务线裁员比例达到一半。2023 年 9 月至 2026 年 9 月，微博月活跃用户从 6.05 亿降至 5.51 亿，广告主从约 60 万降至约 40 万。</p><div class="blk"><span class="lbl">背景</span>微博于 2009 年上线，曾在门户网站的“微博大战”中胜出；但短视频、小红书等平台分流了用户时长、创作者和广告预算，广告及营销收入从 2021 年的 19.8 亿美元回落到 2025 年的约 15 亿美元，与 2018 年相当。2025 年年报显示，公司共有 5651 名员工，其中产品开发人员 2173 人，约占 38.5%；中小广告主减少后，收入更依赖阿里等头部客户：2025 年阿里投放 1.738 亿美元，同比增长 49%。</div><div class="blk"><span class="lbl">影响</span>直接受影响的是微博研发、算法、产品及内容业务线的员工：他们有的被约谈后离开，有的在裁员氛围下工作节奏被打乱；中小广告主和依赖效果广告的运营岗位同样受到挤压。外部来看，截至 2026 年 8 月上旬全球科技行业裁员已超过 12.5 万人，中国大厂的这轮人员调整多被归结为 AI 提效下的结构性收缩。
+「员工与脉脉讨论」 员工与脉脉上的讨论普遍觉得这轮裁员和以往不同：过去是“业务调整”，如今各部门逐一约谈，人人自危。 • [中国 · 微博品牌市场员工（受访者）]：以前裁员时同事私下打听，知道自己没事就过去了；这次一个部门一个部门地约谈，没人知道“刀”什么时候落到自己头上。 • [中国 · 微博产品经理（受访者）]：原以为自己业绩不差、业务线也重要，领导谈话后才知道这条线裁员幅度不小，最后只留一两个人维持运转。 • [中国 · 脉脉认证微博员工]：刚谈完，补偿是 N+2。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20260824A07A3Z00" target="_blank" rel="noopener">裁员12.5万，2026是大厂员工舆情集体爆发的一年_腾讯新闻</a></li><li><a href="https://zhuanlan.zhihu.com/p/2030293276947898453" target="_blank" rel="noopener">2026互联网裁员超7.3万人，计算机专业学生慌了？别急，这篇给你讲清楚</a></li><li><a href="https://www.zgeo.com.cn/news/ai-layoffs-internet-giants-organization-transformation" target="_blank" rel="noopener">AI裁员潮：互联网大厂组织变革与员工转型 | 智脑时代 ZGEO</a></li></ul></div>
+            <div class="tags">#微博裁员, #互联网大厂, #结构性裁员, #AI替代人效, #用户与广告流失</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918123.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">谭秦东病逝：鸿茅药酒事件当事人终年 47 岁</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 29 日，谭秦东的妻子刘璇发布讣告，曾因发文质疑鸿茅药酒被内蒙古警方跨省抓捕的医生谭秦东…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月29日 08:55</div>
+            <p class="summary">12 月 29 日，谭秦东的妻子刘璇发布讣告，曾因发文质疑鸿茅药酒被内蒙古警方跨省抓捕的医生谭秦东，于 12 月 28 日因病去世，终年 47 岁。报道回顾了他获释后患创伤后应激障碍、求职受阻、患尿毒症需透析，以及家庭靠直播维生的经历。</p><div class="blk"><span class="lbl">背景</span>2017 年 12 月，谭秦东在网上发文，从医学角度质疑鸿茅药酒的广告宣传；2018 年 1 月，内蒙古凉城县警方在广州将他抓捕。该案引发全国关注，随后检方认定事实不清、证据不足，鸿茅国药撤回报案，警方撤案。</div><div class="blk"><span class="lbl">影响</span>报道指出，案件虽已撤销，但谭秦东长期承受精神创伤、就业受阻和疾病负担，其家人目前仍依赖直播收入维持生计。</div>
+            <div class="tags">#谭秦东, #鸿茅药酒跨省抓捕案, #司法公正与舆论监督, #药品广告监管, #公共事件后续</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918074.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">中公教育连续五个跌停，4.96 亿元学员待退费半年仅减少 1258 万元</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 29 日，中公教育收报 0.83 元，连续第五个跌停，总市值约 51.19 亿元</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月29日 08:13</div>
+            <p class="summary">12 月 29 日，中公教育收报 0.83 元，连续第五个跌停，总市值约 51.19 亿元；自 12 月 28 日跌破 1 元起，已进入“连续二十个交易日收盘价低于 1 元”的退市风险倒计时。2026 年半年报显示，待退费负债 4.96 亿元，较 2025 年末的 5.08 亿元半年仅减少 1258.66 万元，而账上货币资金仅 1.63 亿元。</p><div class="blk"><span class="lbl">背景</span>“不过全退”协议班曾是公司主要收入来源，协议班收入一度占总收入约 75%，退费率从 2020 年的 46.54%升至 2021 年的 68.46%，公司 2022 年已停售该类班型。退费在会计上属负债而非费用，因此上半年 7322.44 万元归母净利润与学员排队等退款同时存在；公司称 2024 年 12 月前形成的历史退费存量已“大部分妥善处置”，但未披露剩余金额与兑付时间表。</div><div class="blk"><span class="lbl">影响</span>「直接影响」 直接受影响的是持有“不过全退”合同的老学员与员工：退费属无抵押的普通债权，排在抵押借款、职工薪酬和税款之后；在职员工反映工资只发到 6 月，公司方面称老员工工资优先用于解决学员退费。北京对公务员考试培训机构的监管新规设置了过渡期至 2026 年年底，不再办学的机构须在 12 月 31 日前上完剩余课程或退完费用。</div><div class="blk"><span class="lbl">舆论与讨论</span>舆论焦点集中在“退费单排到第几位”：学员关心合同上写明的退款时间，股东关心股价能否重回 1 元，二者指向同一家公司的现金先后顺序。</div><div class="cmt"><span class="cmt-who">中国 · 黑猫投诉学员</span><span class="cmt-txt">2021 年 12 月交 5 万元学费，合同写明未被录取全退，2023 年 2 月递交申请，到 2026 年底仍剩 4.5 万元未退。</span></div><div class="cmt"><span class="cmt-who">中国 · 学员</span><span class="cmt-txt">2.98 万元课程改为 12 期分期，2023 年 3 月收到 2980 元后再无到账，拖欠 41 个月。</span></div><div class="cmt"><span class="cmt-who">中国 · 股吧投资者</span><span class="cmt-txt">连续跌停之下“根本卖不掉”。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.beijing.gov.cn/zhengce/zcjd/zcwd/gwywd/" target="_blank" rel="noopener">《北京市关于加强公务员录用考试培训机构规范管理的若干规定》相关问...</a></li></ul></div>
+            <div class="tags">#中公教育, #退费风波, #职业教育, #退市风险, #消费者权益</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918057.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">Anthropic 被曝在 Claude 客户端内置设备扫描模组</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">少数派早报报道，Anthropic 的 Claude 客户端被发现内置设备扫描模组</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 少数派 · 12月29日 00:26</div>
+            <p class="summary">少数派早报报道，Anthropic 的 Claude 客户端被发现内置设备扫描模组。该条目只是简要聚合，没有说明受影响的是哪些平台和版本、模组会采集哪些数据，或由谁以何种方式发现；早报正文其余部分主要是站点动态与推广信息。</p><div class="blk"><span class="lbl">背景</span>据搜索到的报道，开发者逆向分析 Claude 桌面客户端后称，其中内置了名为 Umber Finch 的加密二进制模块。另有报道称，该争议曝光后，Anthropic 已停用 Windows 和 macOS 版 Claude Desktop 中的相关机制，并披露了测试范围与数据处理安排。</div>
+            <div class="tags">#Anthropic, #Claude, #隐私安全, #AI 客户端, #科技早报</div>
+            <div class="actions">
+              <a class="btn-link" href="https://sspai.com/post/121835" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">《原子之心：The CUBE》首支实机公布：PvE 射击 RPG 延续苏联复古未来主义</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">《原子之心：The CUBE》公布首支实机演示，确认这是一款以 PvE 体验优先的 RPG 射击游戏…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月29日 10:00</div>
+            <p class="summary">《原子之心：The CUBE》公布首支实机演示，确认这是一款以 PvE 体验优先的 RPG 射击游戏，包含旋转世界、多人协作探索与远征之外的社交生活。Mundfish 联合创始人同时在纪录片《科隆在场》中谈到，系列标志性的苏联复古未来主义源自团队童年意象的“另一种未来”构想，且美学被视为游戏的核心基础系统之一。</p><div class="blk"><span class="lbl">背景</span>作为《原子之心》宇宙的共享世界 RPG 射击新作，玩家将探索每轮转动都会改变世界与威胁的巨型立方体；初代《原子之心》由 Mundfish 开发，于 2023 年推出，设定在架空的 1950 年代苏联。</div><div class="blk"><span class="lbl">影响</span>这意味着系列正从初代的单人第一人称射击，向强调协作与长期社交的共享世界玩法扩展，而独特美学被明确定位为核心设计支柱，而非单纯包装。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://store.steampowered.com/app/3230430/Atomic_Heart_The_CUBE/" target="_blank" rel="noopener">Atomic Heart: The CUBE on Steam</a></li><li><a href="https://en.wikipedia.org/wiki/Atomic_Heart" target="_blank" rel="noopener">Atomic Heart - Wikipedia</a></li></ul></div>
+            <div class="tags">#原子之心, #Mundfish, #实机演示, #苏联复古未来主义, #射击RPG</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/videos/224163" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">名越稔洋首谈工作室解散：《龙帮》完成 Alpha 版却未能推出</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">名越稔洋在 Fami 通年末座谈会上首次谈及名越工作室关闭，透露团队耗时约四年半已完成《龙帮》的 Alpha 版本…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月29日 01:30</div>
+            <p class="summary">名越稔洋在 Fami 通年末座谈会上首次谈及名越工作室关闭，透露团队耗时约四年半已完成《龙帮》的 Alpha 版本，并为未能如约推出致歉，坦言“真的很想把《龙帮》做完”。名越工作室已于 2026 年 10 月正式解散，他称目前从事类似自由职业的工作，新目标仍在筹备中。</p><div class="blk"><span class="lbl">背景</span>名越工作室由《如龙》系列创始人名越稔洋设立，其首款开发作《GANG OF DRAGON》在正式发售前，工作室已于 2026 年 10 月 31 日经股东大会决议解散。</div><div class="blk"><span class="lbl">影响</span>《龙帮》是名越稔洋 2021 年离开世嘉后新工作室的首个项目；此次确认 Alpha 版本完成却未能推出，意味着这位《如龙》创始人的独立新篇暂时止步，其后续去向也受到关注。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gamedeveloper.com/business/nagoshi-studio-toshihiro-nagoshi-s-game-development-studio-after-leaving-sega-closes-as-netease-cuts-its-funding" target="_blank" rel="noopener">Toshihiro Nagoshi&#x27;s post-Sega game studio, Nagoshi Studio ...</a></li><li><a href="https://en.3dmgame.com/news/14709" target="_blank" rel="noopener">Toshihiro Nagoshi Makes First Appearance Since Studio Closure ...</a></li></ul></div>
+            <div class="tags">#名越稔洋, #龙帮, #工作室关闭, #游戏开发, #行业动态</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/224110" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">6 人合作廉航模拟《ALL PASSENGERS BUCKLE UP》试玩版同时在线近 20 万，正式版定档 2027 年 1 月</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Bonkworks 的 6 人合作廉航模拟游戏《ALL PASSENGERS BUCKLE UP》免费试玩版自 12 月…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月29日 01:05</div>
+            <p class="summary">Bonkworks 的 6 人合作廉航模拟游戏《ALL PASSENGERS BUCKLE UP》免费试玩版自 12 月 12 日在 Steam 上线以来，累计玩家数达 50 万，同时在线峰值达 199,611 人；正式版计划于 2027 年 1 月 12 日发售，愿望单已达 8.5 万。试玩版目前约 400 条评测好评率 42%，综合评价为“褒贬不一”。</p><div class="blk"><span class="lbl">背景</span>官方商店页显示，本作为 1-6 人合作，玩家扮演廉价航空 Trash Jets 员工，负责检查护照、装载行李、驾驶飞机与客舱服务；上线一周时官方曾宣布正式版定档 2027 年 1 月 12 日 18:00 CET。</div><div class="blk"><span class="lbl">影响</span>近 20 万同时在线已接近正式发行级别，显示题材与合作玩法具备强传播力；但 42%好评率也提示难度曲线、新手体验和性能优化将决定正式版能否留住玩家。</div><div class="blk"><span class="lbl">舆论与讨论</span>玩家一边称赞与朋友协作应对混乱的爆笑体验，一边集中吐槽飞机难开、人数少时难度过高，以及帧率与 Steam 连接问题。</div><div class="cmt"><span class="cmt-who">Steam 评测区 · 玩家</span><span class="cmt-txt">喜欢和朋友一起笑看意外发生、再合力化险为夷的体验。</span></div><div class="cmt"><span class="cmt-who">Steam 评测区 · 玩家</span><span class="cmt-txt">抱怨飞机难开，人少时游戏难度过高。</span></div><div class="cmt"><span class="cmt-who">Steam 评测区 · 玩家</span><span class="cmt-txt">试玩版帧率不稳定，还会卡在 Steam 连接界面。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://store.steampowered.com/app/5604610/ALL_PASSENGERS_BUCKLE_UP/" target="_blank" rel="noopener">ALL PASSENGERS BUCKLE UP on Steam</a></li><li><a href="https://store.steampowered.com/news/app/5604610/view/268690734545109543" target="_blank" rel="noopener">ALL PASSENGERS BUCKLE UP - 50,000 Downloads + Release Date ...</a></li></ul></div>
+            <div class="tags">#Steam, #indie game, #co-op multiplayer, #simulation game, #viral breakout</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/224111" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">模组作者把《GTA5》洛圣都搬进《GTA6》</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">尽管《GTA6》尚未推出 PC 版，已有模组作者把《GTA5》的洛圣都及周边乡村搬进游戏…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月29日 00:35</div>
+            <p class="summary">尽管《GTA6》尚未推出 PC 版，已有模组作者把《GTA5》的洛圣都及周边乡村搬进游戏，并以《GTA6》的光照效果重现地标、公路和山脉，暂停菜单地图也换成洛圣都地区。该模组目前没有行人和车流，且尚未开放下载，属于未完成的非官方展示。</p><div class="blk"><span class="lbl">背景</span>《GTA6》于 11 月 19 日发售，目前仅登陆 PS5 和 Xbox Series X|S；自游戏发售以来，已有模组作者尝试将其移植到 PC，甚至有人在掌机上运行。</div><div class="blk"><span class="lbl">影响</span>对玩家而言，这展示了跨代地图与光照重制的吸引力；但在缺少行人和车流、也未开放下载的情况下，它更像技术演示而非可玩产品。</div><div class="blk"><span class="lbl">舆论与讨论</span>Reddit 网友一边调侃“等了 13 年又玩上《GTA5》”，一边热情提议加入老角色、新任务乃至拼接多座城市。</div><div class="cmt"><span class="cmt-who">海外 · Reddit 网友</span><span class="cmt-txt">“等了 13 年，又玩上了《GTA5》。”</span></div><div class="cmt"><span class="cmt-who">海外 · 玩家</span><span class="cmt-txt">建议加入年纪更大的麦克、富兰克林和崔佛，并为三人设计新任务。</span></div><div class="cmt"><span class="cmt-who">海外 · 玩家</span><span class="cmt-txt">希望把洛圣都、自由城和莱昂尼达州拼成一张大地图，也有人期待下一个被重现的是《GTA4》的自由城。</span></div>
+            <div class="tags">#GTA6, #GTA5, #游戏模组, #Rockstar Games, #洛圣都</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/224088" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
