@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-30 每日早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-30 每日早报</h1>
+    </div>
+    <div class="sub">从 399 条内容中精选 22 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-30-daily.html" selected>2026-12-30 每日早报</option><option value="2026-12-30-am.html" >2026-12-30 早报</option><option value="2026-12-29-pm.html" >2026-12-29 晚报</option><option value="2026-12-29-daily.html" >2026-12-29 每日早报</option><option value="2026-12-29-am.html" >2026-12-29 早报</option><option value="2026-12-28-pm.html" >2026-12-28 晚报</option><option value="2026-12-28-daily.html" >2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">美军对哈瓦那军事设施实施精准打击 古巴宣布断交</span>
+              <span class="score">10.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普 12 月 28 日宣布，美军已对古巴首都哈瓦那港的一处军事设施及其海军造船厂实施「精准打击」…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · BBC中文 · 12月29日 00:26</div>
+            <p class="summary">美国总统特朗普 12 月 28 日宣布，美军已对古巴首都哈瓦那港的一处军事设施及其海军造船厂实施「精准打击」，称目标是摧毁古巴建造攻击型无人机的能力。古巴方面随后宣布与美国断交。</p><div class="blk"><span class="lbl">背景</span>此前数周，特朗普多次公开预言古巴政权即将垮台；据报道，这次空袭是美国近两年对古巴持续施压的明显升级。特朗普对福克斯新闻表示，美军战机投下 32 枚炸弹，古巴军方未予还火——这是美方单方面的说法。</div><div class="blk"><span class="lbl">影响</span>这次打击是美国与古巴数十年来最严重的一次局势升级。专家分析关注美方是否会进一步出手，以及古巴能源供应和这一地区局势会受到什么直接冲击。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.cfr.org/articles/what-to-make-of-the-u-s-strike-on-cuba" target="_blank" rel="noopener">What to Make of the U.S. Strike on Cuba - Council on Foreign ...</a></li><li><a href="https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next" target="_blank" rel="noopener">Why has the US attacked Cuba, and what might happen next?</a></li><li><a href="https://qz.com/what-led-to-the-us-strike-on-havana-in-a-timeline-from-2025-to-dec-28" target="_blank" rel="noopener">The U.S. strike on Havana followed two years of pressure on Cuba</a></li><li><a href="https://www.csis.org/analysis/united-states-attacks-cuba-whats-next" target="_blank" rel="noopener">The United States Attacks Cuba—What’s Next? - CSIS</a></li><li><a href="https://www.aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba" target="_blank" rel="noopener">What does the US stand to gain from attacking Cuba?</a></li></ul></div>
+            <div class="tags">#US-Cuba relations, #military strike, #Trump administration, #Cuba, #international crisis</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.bbc.com/zhongwen/articles/ckz74xyy5202o/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">特朗普选择对古巴发动有限空袭，下一步仍不明朗</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普选择对古巴发动有限空袭，并称美军实施了针对古巴无人机与导弹项目的“精准打击”…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · BBC中文 · 12月29日 08:16</div>
+            <p class="summary">美国总统特朗普选择对古巴发动有限空袭，并称美军实施了针对古巴无人机与导弹项目的“精准打击”，目标包括哈瓦那的一处军事设施和海军船厂。此次行动的理由及后续步骤预计将在未来几周受到检验。</p><div class="blk"><span class="lbl">背景</span>2026 年 12 月下旬，美国的一系列经济制裁和特朗普不断升级的军事威胁已使美古紧张关系升至新高；随后美方于 12 月 28 日发动了特朗普所称的“精准打击”。</div><div class="blk"><span class="lbl">影响</span>古巴常驻联合国大使谴责空袭违反国际法，分析人士质疑美方的自卫理由，哈瓦那则在观望中关注美方下一步行动。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.bbc.co.uk/news/articles/c6vggln8l99do" target="_blank" rel="noopener">Why are tensions high between the US and Cuba right now? - BBC</a></li><li><a href="https://www.bbc.com/news/articles/ckz66p2x3lzeo" target="_blank" rel="noopener">Why has the US struck Cuba and what do we know so far? - BBC</a></li><li><a href="https://apnews.com/article/cuba-us-attack-international-law-self-defense-66c0a0a5470fffeb65057ccc18973f9d" target="_blank" rel="noopener">US attack on Cuba was almost certainly a violation of ...</a></li><li><a href="https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk" target="_blank" rel="noopener">What we know about the US strikes on Cuba | CNN Politics</a></li></ul></div>
+            <div class="tags">#US foreign policy, #Cuba, #military strike, #Trump administration, #international crisis</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.bbc.com/zhongwen/articles/ck8771p0lw3yo/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">美国打击古巴军事设施，特朗普称针对无人机和导弹项目</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">美国对古巴多处军事设施发动军事打击，其中包括哈瓦那的一处设施</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 纽约时报中文网 · 12月29日 03:08</div>
+            <p class="summary">美国对古巴多处军事设施发动军事打击，其中包括哈瓦那的一处设施。特朗普称行动旨在消除古巴“进攻性无人机和导弹项目”，但目前没有公开证据支持这一说法。</p><div class="blk"><span class="lbl">背景</span>美方以古巴“进攻性无人机和导弹项目”为由实施打击，但未公开相关证据，这一理由成为争议焦点。</div><div class="blk"><span class="lbl">影响</span>袭击后哈瓦那军事设施冒出浓烟，美古紧张关系骤然升级，并在美国国内和国际社会引发强烈反对。</div>
+            <div class="tags">#US-Cuba relations, #military strikes, #Trump administration, #international reaction, #Latin America</div>
+            <div class="actions">
+              <a class="btn-link" href="https://cn.nytimes.com/world/20261229/cuba-us-attack-strikes/?utm_source=RSS" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">美军空袭哈瓦那，推翻古巴政府行动大幅升级</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">美军周一对哈瓦那发动军事打击，据报目标包括一处军事设施和海军船厂，标志着特朗普政府推翻古巴政府的行动急剧升级</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 纽约时报中文网 · 12月29日 03:07</div>
+            <p class="summary">美军周一对哈瓦那发动军事打击，据报目标包括一处军事设施和海军船厂，标志着特朗普政府推翻古巴政府的行动急剧升级。这是自 1961 年猪湾事件以来美国对古巴最直接的军事行动；特朗普称美方面临“直接”威胁，古巴则表示该国不构成任何危险并誓言回应。</p><div class="blk"><span class="lbl">背景</span>自 2026 年 1 月起，美国对古巴实施事实上的燃料封锁并不断加码制裁，试图迫使古巴领导层下台；古巴共产党第一书记迪亚斯-卡内尔曾在 3 月公开证实，古巴正与美国就对峙问题进行外交接触。</div><div class="blk"><span class="lbl">影响</span>此前的燃料短缺已导致古巴全国性停电及食品、药品匮乏，据评估影响约 900 万人；联合国专家曾将封锁称为“能源饥饿”，并警告其人权后果。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/2026_United_States_fuel_blockade_on_Cuba" target="_blank" rel="noopener">2026 United States fuel blockade on Cuba - Wikipedia</a></li><li><a href="https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba" target="_blank" rel="noopener">2026 United States attack on Cuba - Wikipedia</a></li><li><a href="https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html" target="_blank" rel="noopener">Trump Administration Escalates Pressure on Cuba’s Leadership ...</a></li><li><a href="https://www.cfr.org/articles/trumps-maximum-pressure-campaign-on-cuba-explained" target="_blank" rel="noopener">Trump’s ‘Maximum Pressure’ Campaign on Cuba, Explained ...</a></li><li><a href="https://www.acaps.org/fileadmin/Data_Product/Main_media/20260417_ACAPS_Cuba_-_Impact_of_the_oil_blockade_on_humanitarian_needs_.pdf" target="_blank" rel="noopener">CUBA Briefing note Impact of the oil blockade on humanitarian ...</a></li><li><a href="https://www.ohchr.org/en/press-releases/2026/08/cuba-un-experts-condemn-new-us-sanctions-humanitarian-crisis-deepens" target="_blank" rel="noopener">Cuba: UN experts condemn new US sanctions as humanitarian ...</a></li><li><a href="https://www.ohchr.org/en/press-releases/2026/05/united-states-must-end-energy-starvation-cuba-severe-human-rights-impacts-un" target="_blank" rel="noopener">United States must end “energy starvation” of Cuba with ...</a></li></ul></div>
+            <div class="tags">#US-Cuba relations, #Military strike, #Blockade and sanctions, #Humanitarian crisis, #Latin America</div>
+            <div class="actions">
+              <a class="btn-link" href="https://cn.nytimes.com/world/20261229/us-cuba-blockade/?utm_source=RSS" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">2027 年“两新”国补清单调整：手机家电退出，新能源车扩围</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">国家发改委、财政部近日印发 2027 年“两新”政策，明确消费品以旧换新的支持范围与补助标准</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月29日 22:37</div>
+            <p class="summary">国家发改委、财政部近日印发 2027 年“两新”政策，明确消费品以旧换新的支持范围与补助标准。手机、平板、电脑、智能手表及眼镜等数码 3C 产品，以及冰箱、洗衣机、电视、空调等传统大家电退出全国补贴清单；扫地机器人、擦窗机器人新纳入，按售价 15%补贴、每件最高 500 元，每人每类限补一件，合计最高 1000 元。新能源汽车补贴范围扩大，无旧车也可享最高 1.3 万元补贴，燃油乘用车退出全国补贴清单，厨卫改造部分产品最高可享五折。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 该通知经国务院同意，由国家发改委、财政部印发，在总体延续 2026 年设备更新支持内容的基础上进一步优化调整，新增住宅电梯更新与老旧小区加装电梯、二次供水设施改造、教育文体和医疗养老设备更新、新能源城市公交车及动力电池更新等。官方称此次优化的主要考虑是突出精准化精细化，在促进消费的同时更注重节能降碳、智能升级和保安全惠民生，优化后消费品以旧换新主要支持 3 个类别，首先是乘用车新能源替代。
+「影响人群」 消费者安排支出时需要留意：计划换手机、电脑或添置大家电的家庭，需在年底前赶上现有 15%补贴（手机单件最高 500 元，电脑最高 1500 元）；有新能源车或扫地机器人、擦窗机器人购买计划的，等待 2027 年新政策可能更划算。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gov.cn/zhengce/202612/content_7089970.htm" target="_blank" rel="noopener">国家发展改革委有关负责人就2027年“两新”政策答记者问</a></li><li><a href="https://www.chinanews.com.cn/cj/2026/12-30/10756964.shtml" target="_blank" rel="noopener">2027年“国补”政策来了！买哪些消费品有补贴？-中新网</a></li><li><a href="https://news.cctv.cn/2026/12/29/ARTIUyRPjpAlDn5zjxaz4Vm9261229.shtml" target="_blank" rel="noopener">2027年“两新”政策“上新”_新闻频道_央视网 (cctv.com)</a></li><li><a href="https://www.xinhuanet.com/politics/20261229/42a2df30fd114915b95010f22cdad9d2/c.html" target="_blank" rel="noopener">2027年“两新”政策发布 - 新华网</a></li></ul></div>
+            <div class="tags">#两新政策, #国补, #消费补贴, #新能源汽车, #民生政策</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE10T0lZb3dxYmJlYno3OFFZVUtoZy1saTljU1lkcFkybVlOM1FWSE5iR3ZtTU1DakgwbjFzU2NMb3dneTQzNl9MZlFleUpCMkh3bHpBbmhfcmk1YWE5dVZkR2d3X3c?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">六部门联合印发《全国城市基础设施建设“十五五”规划》</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">住房城乡建设部、国家发展改革委、工业和信息化部、交通运输部、国家广播电视总局…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月29日 12:42</div>
+            <p class="summary">住房城乡建设部、国家发展改革委、工业和信息化部、交通运输部、国家广播电视总局、国家能源局 6 部门近日联合印发《全国城市基础设施建设“十五五”规划》。该规划是指导“十五五”时期城市基础设施建设的统领性文件，也是住房城乡建设部连续编制的第三个全国城市基础设施建设五年规划。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 规划在系统总结评估全国城市基础设施建设情况的基础上提出目标任务：到 2030 年，基本建成系统完备、高效实用、智能绿色、安全可靠的现代化城市基础设施体系。新华社报道称，规划明确了“十五五”时期建设现代化城市基础设施体系的时间表、任务书和路线图。
+「影响范围」 该规划为未来五年城市基础设施建设的投向与节奏定下基调，市政、交通、能源、通信等相关行业以及城市居民均直接相关。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261229A0IU4V00" target="_blank" rel="noopener">住房城乡建设部等6部门印发实施《全国城市基础设施建设“十五五”规划》...</a></li><li><a href="https://www.xinhuanet.com/20261230/b8b001923b774561897bfcb6ca26ad46/c.html" target="_blank" rel="noopener">我国城市基础设施建设有了“十五五”路线图-新华网</a></li><li><a href="https://news.gmw.cn/2026-12/30/content_39181186.htm" target="_blank" rel="noopener">《全国城市基础设施建设“十五五”规划》发布 _光明网</a></li><li><a href="https://www.xinhuanet.com/20261230/b8b001923b774561897bfcb6ca26ad46/c.html" target="_blank" rel="noopener">我国城市基础设施建设有了“十五五”路线图-新华网</a></li><li><a href="https://news.cctv.cn/2026/12/29/ARTIk5L4BOanT3G2HZuDt4fK261229.shtml" target="_blank" rel="noopener">6部门联合印发《全国城市基础设施建设“十五五”规划》_新闻频道_央视网...</a></li></ul></div>
+            <div class="tags">#城市基础设施, #十五五规划, #住建部, #国家政策, #基建投资</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-29/10756865.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">海南省委原常委、秘书长倪强受贿案一审被判死缓</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">2026 年 12 月 29 日，广西壮族自治区柳州市中级人民法院一审公开宣判海南省委原常委、秘书长倪强受贿案</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月29日 09:01</div>
+            <p class="summary">2026 年 12 月 29 日，广西壮族自治区柳州市中级人民法院一审公开宣判海南省委原常委、秘书长倪强受贿案。法院以受贿罪判处倪强死刑，缓期二年执行，剥夺政治权利终身，并处没收个人全部财产；追缴在案的受贿所得财物及孳息依法上缴国库，不足部分继续追缴。</p><div class="blk"><span class="lbl">影响</span>「案件背景」 倪强曾任海南省委常委、省委秘书长等职；2026 年 6 月，最高人民检察院通报，其涉嫌受贿案由国家监察委员会调查终结，并已移送检察机关审查起诉。据法院审理信息，其受贿金额为 1.96 亿余元。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20260615A03BD100" target="_blank" rel="noopener">海南省委原秘书长倪强被公诉，曾被批特权思想严重、纵容配偶不实际工...</a></li><li><a href="https://www.sohu.com/a/1121518931_121123770" target="_blank" rel="noopener">受贿1.96亿余元，海南省委原常委、秘书长倪强被判死缓</a></li></ul></div>
+            <div class="tags">#反腐廉政, #高级官员案件, #司法审判, #海南, #受贿案</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-29/10756721.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">天津多小区物业主动撤场：存量房治理账本难平</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">2026 年岁末，天津多个住宅小区物业集中主动撤场：西青金泽园 11 月底撤出、御河墅 12 月 1 日撤场…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月29日 16:21</div>
+            <p class="summary">2026 年岁末，天津多个住宅小区物业集中主动撤场：西青金泽园 11 月底撤出、御河墅 12 月 1 日撤场、远洋城八期宣布 12 月 31 日停服；万科物业也于 4 月 1 日告知退出河西新世纪城，称 2024—2025 年累计亏损约 225 万元。文章援引克而瑞物管与中物智库数据称，2025 年初至 2026 年一季度末监测的 212 个住宅物业撤离样本中，约 64.7%为物企主动解约或到期不续，近三年 12 家头部上市物企累计退场超 4.4 亿平方米；相关亏损与退场数据多出自物企公告和行业监测，具体项目纠纷与责任仍待核验。</p><div class="blk"><span class="lbl">背景</span>克而瑞物管统计显示，2026 年上半年全网披露物业撤场项目 112 个，主动撤场已成主要退出方式，且未再出现少数城市高度集中；截至 2026 年 4 月中旬，万科物业已终止 173 个小区合同，其中超六成主动退出。行业增量交付持续下滑，2025 年末在管面积增速降至 4.2%、连续四年下行，物企从依赖开发商补贴转向独立核算。</div><div class="blk"><span class="lbl">影响</span>天津相关小区业主将直接面对保洁安防缩水、电梯维保断档等过渡风险；在二手房市场，物业运维品质差异已使同地段房源出现约 20%—30%的折价，物业费正从单纯消费支出变为资产维护成本。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.sina.com.cn/wm/2026-07-24/doc-iniixfyi1570644.shtml" target="_blank" rel="noopener">2026上半年物业撤场完全清单！到底是谁“炒”了谁？ | 物业研究</a></li><li><a href="https://www.fangchan.com/data/369/2026-08-11/7492821373526807492.html" target="_blank" rel="noopener">2026上半年物业撤场完全清单！到底是谁“炒”了谁？ | 物业研究_中房网_...</a></li><li><a href="https://post.smzdm.com/p/awwgg0mp/" target="_blank" rel="noopener">万科物业2026年前已撤出173个小区，超六成为主动退出</a></li><li><a href="https://www.sohu.com/a/1023148438_121857546" target="_blank" rel="noopener">克而瑞物管发布2026中国物业服务企业综合实力研究成果</a></li></ul></div>
+            <div class="tags">#物业撤场, #存量房, #业主与物业, #社区治理, #天津</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918226.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">医生谭秦东去世，妻子发布讣告</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据微博热搜，曾因批评鸿茅药酒而遭跨省抓捕的医生谭秦东去世，其妻发布讣告，相关话题位列微博热搜第 10 名</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 微博热搜 · 12月30日 00:00</div>
+            <p class="summary">据微博热搜，曾因批评鸿茅药酒而遭跨省抓捕的医生谭秦东去世，其妻发布讣告，相关话题位列微博热搜第 10 名；澎湃热榜报道称其年仅 47 岁。目前公开信息中未说明具体病因与时间细节。</p><div class="blk"><span class="lbl">背景</span>2017 年 12 月，广州医生谭秦东在网上发帖批评鸿茅药酒，从心肌变化、血管老化等方面指其对老年人有害（tool-1-3）。2018 年 1 月 10 日，内蒙古凉城县警方以其生产厂家报案为由，以“损害商品声誉罪”将其从广州跨省抓捕，该案在全国引发关于以刑事手段处理企业批评、舆论监督边界的广泛讨论（tool-1-1）。</div><div class="blk"><span class="lbl">影响</span>家属讣告显示，2026 年 12 月上旬谭秦东因心衰引发全身多器官衰竭，在 ICU 治疗半个多月，12 月 28 日凌晨 1 时 30 分突发心脏骤停，经八小时抢救无效去世（tool-2-2、tool-2-3）。事件再度带动公众对医生发声与公共监督议题的关注，罗翔等公开发声表示难过（tool-2-4），知乎亦出现“如何评价谭秦东的一生”的讨论（tool-2-5）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://zh.wikipedia.org/wiki/%E8%B0%AD%E7%A7%A6%E4%B8%9C%E4%BA%8B%E4%BB%B6" target="_blank" rel="noopener">谭秦东事件 - 维基百科，自由的百科全书</a></li><li><a href="https://baike.baidu.com/item/%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E4%BA%8B%E4%BB%B6/22492086" target="_blank" rel="noopener">鸿茅药酒事件_百度百科</a></li><li><a href="https://www.sohu.com/a/1121487069_121124519" target="_blank" rel="noopener">突发，谭秦东医生「去世」，年仅47岁_刘璇_直播_讣告</a></li><li><a href="https://cj.sina.com.cn/articles/view/5633055981/14fc19ced01902e0yy" target="_blank" rel="noopener">谭秦东去世 - 新浪财经网</a></li><li><a href="https://news.china.com/socialgd/10000169/20261229/50099454.html" target="_blank" rel="noopener">罗翔发谭秦东医生去世说无语凝噎 医者悲歌_新闻频道_中华网</a></li><li><a href="https://www.zhihu.com/question/2121274585161254209" target="_blank" rel="noopener">如何评价鸿茅药酒事件当事人谭秦东的一生？ - 知乎</a></li></ul></div>
+            <div class="tags">#谭秦东, #鸿茅药酒事件, #跨省抓捕, #舆论监督, #微博热搜</div>
+            <div class="actions">
+              <a class="btn-link" href="https://s.weibo.com/weibo?q=%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%8E%BB%E4%B8%96%E5%A6%BB%E5%AD%90%E5%8F%91%E8%AE%A3%E5%91%8A&amp;t=31&amp;band_rank=10&amp;Refer=top" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">国资委明确支持中央企业股票回购增持 健全常态化稳市机制</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">国务院国资委 12 月 29 日明确支持中央企业股票回购增持，提出健全中央企业常态化稳市机制…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月29日 22:09</div>
+            <p class="summary">国务院国资委 12 月 29 日明确支持中央企业股票回购增持，提出健全中央企业常态化稳市机制，并表示将指导中国诚通、中国国新和具备条件的中央企业用好用足股票回购增持贷款。</p><div class="blk"><span class="lbl">背景</span>这一机制是为了落实中央经济工作会议关于“完善资本市场稳市机制”的要求和国务院常务会议的部署，由国资委配合中国证监会等有关部门建立，并推动央企进一步落实《关于支持中央企业控股上市公司股票回购增持的意见》。</div><div class="blk"><span class="lbl">影响</span>这一安排把央企回购增持与国资委考核和监督挂钩，并要求中国诚通、中国国新等平台用好股票回购增持再贷款，因此将直接影响 A 股央企控股上市公司的增持资金来源与节奏。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.gov.cn/zhengce/202612/content_7089964.htm" target="_blank" rel="noopener">国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问_政策...</a></li><li><a href="http://www1.xinhuanet.com/fortune/20261229/beafd3fe84cf4267b09b79a26c82242e/c.html" target="_blank" rel="noopener">国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问-新华...</a></li><li><a href="https://www.thepaper.cn/newsDetail_forward_34810673" target="_blank" rel="noopener">国务院国资委明确支持中央企业股票回购增持_牛市点线面_澎湃新闻-The ...</a></li><li><a href="https://www.sohu.com/a/1121563227_122542340" target="_blank" rel="noopener">稳市政策再落一子，国资委将加大增持回购力度，国新和诚通领衔今日晚...</a></li><li><a href="https://finance.eastmoney.com/a/202612293967175417.html" target="_blank" rel="noopener">国务院国资委：将指导中国诚通、中国国新和具备条件的中央企业用好用...</a></li></ul></div>
+            <div class="tags">#SASAC policy, #SOE buybacks, #A-share market, #market stabilization, #China state-owned enterprises</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE8yWkYwS0t1MllsTTByVDF1eXJSaXowTlMwXzBpbVowVzJLZ05BUWNzYTdwTHBuQkRHNlN6eXV0aUJtdmVRa3FnWkg0cVJ3ckZhdXVLNVVOLUtaZm1uNWZ2bnNXZHhmVUNDYXV1dGhn?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">中国首部人工智能法草案提请全国人大常委会初次审议</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">中国首部人工智能法草案已提请全国人大常委会初次审议，学者周辉在专访中讨论为何国内现在需要一部人工智能法</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月29日 00:15</div>
+            <p class="summary">中国首部人工智能法草案已提请全国人大常委会初次审议，学者周辉在专访中讨论为何国内现在需要一部人工智能法。</p><div class="blk"><span class="lbl">背景</span>据外部报道转述的新华社摘要，该草案于 2026 年 12 月 28 日接受初审，共六章 81 条，对人工智能实行分级分类监管，并为“关键人工智能”设专门规则、明确安全责任。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://casrai.org/news/china-draft-ai-law-first-reading-81-articles-2026" target="_blank" rel="noopener">China’s Draft AI Law Gets First Reading — CASRAI</a></li><li><a href="https://www.unite.ai/chinas-draft-ai-law-proposes-lifecycle-oversight-and-safety-liability/" target="_blank" rel="noopener">China’s Draft AI Law Proposes Lifecycle Oversight and Safety ...</a></li></ul></div>
+            <div class="tags">#AI regulation, #China policy, #NPC legislation, #AI governance, #tech industry</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5KRnhPTVB4akFnVmZWLUY3YTRXMzZpU1M1bXNaSHhJX2VYaGdzVkZNR3J0X25QQmM3WVBMMWdjdWI0a0hVbWhfc29VcWE1SUVWdURmM2pndUl4blhpek02bHlXWWZTQQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">复星医药 3 款单抗拟中选全国集采，2025 年境内销售额合计 50.41 亿元</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">复星医药公告显示，其控股子公司有 3 款单克隆抗体药品拟中选全国药品联盟集中带量采购</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月29日 13:07</div>
+            <p class="summary">复星医药公告显示，其控股子公司有 3 款单克隆抗体药品拟中选全国药品联盟集中带量采购；这 3 款药品 2025 年在境内的销售额合计为 50.41 亿元。</p><div class="blk"><span class="lbl">背景</span>本次是全国单抗类生物药首次联盟集采，12 月 29 日在合肥开标；8 个单抗类注射剂品种全部采购成功，24 家企业的 45 个产品拟中选（据国家医保局）。此次拟中选的是复星医药控股子公司的曲妥珠单抗（汉曲优）、利妥昔单抗（汉利康）、贝伐珠单抗（汉贝泰）；公司称，这些药品的拟中选价格均较中选前会有一定程度下降，2025 年这 3 款药品的境内销售额约占公司同年营业收入的 12.10%。</div><div class="blk"><span class="lbl">影响</span>此次集采全国约有 7000 余家医药机构参与，采购需求量超过 1460 万支，覆盖结直肠癌、肺癌、乳腺癌等肿瘤，以及类风湿关节炎、强直性脊柱炎、骨质疏松等疾病用药，因此患者用药负担可能随之下降，而中标药企的市场销量可能上升。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.cls.cn/detail/2576144" target="_blank" rel="noopener">复星医药：控股子公司多款单抗药品拟中选全国集采</a></li><li><a href="https://www.sohu.com/a/1121644308_120988533" target="_blank" rel="noopener">上海复星医药（集团）股份有限公司 关于控股子公司药品拟中选集中带量...</a></li><li><a href="https://news.bjd.com.cn/2026/12/29/12085885.shtml" target="_blank" rel="noopener">单抗类生物药首次全国集采开标，将减轻乳腺癌、骨质疏松等患者负担</a></li><li><a href="https://www.nhsa.gov.cn/art/2026/12/29/art_14_23797.html" target="_blank" rel="noopener">国家医疗保障局 医保动态 单抗类生物药首次全国集采 临床主流产品普遍...</a></li><li><a href="https://news.cctv.com/2026/12/30/ARTIAovDOBCdsVVF9desVIvJ261230.shtml" target="_blank" rel="noopener">45个单抗类药品集采拟中选 患者何时能用上？_新闻频道_央视网 (cctv.c...</a></li></ul></div>
+            <div class="tags">#复星医药, #药品集采, #单抗生物药, #医药行业, #公司公告</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBtZGU1UG9lMGs0NTZucU9neHdSN2YwT1Vxcm1TQlN0ZWlyQm9yc2dseHd0ZXFzTnFWM2o1RGFOOGozMG92Z1V6c1JUT1czcHc0Q090al9JckVGOXRDLWc?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">五角大楼将中国存储芯片厂商长鑫存储移出“涉军企业”名单</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据澎湃新闻、观察者网等多家中国媒体报道…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月29日 16:03</div>
+            <p class="summary">据澎湃新闻、观察者网等多家中国媒体报道，美国五角大楼已将中国 DRAM 存储芯片厂商长鑫存储（CXMT）移出其“中国涉军企业”名单，凤凰网科技等报道称此举以美国上诉法院在禾赛科技案中的裁决为依据。观察者网报道称消息传出后美光（Micron）股价下跌，但上述报道均未说明该决定对出口管制或政府采购的具体影响。</p><div class="blk"><span class="lbl">背景</span>这份名单即美国《国防授权法》第 1260H 条所列的“中国涉军企业”清单，美国高校能否与名单上的公司开展五角大楼资助的研究合作也受其影响。据外媒报道，五角大楼文件显示日期为 2026 年 12 月 23 日的通知援引了另一起诉讼中上诉法院的裁决，但长鑫存储仍被联邦芯片禁令名单点名，且官员表示日后可能将其重新列入。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://defensewarroom.com/2026/12/29/pentagon-removes-cxmt-1260h-list/" target="_blank" rel="noopener">Pentagon Drops Chinese CXMT From Blacklist, but Chip Ban ...</a></li><li><a href="https://casrai.org/news/pentagon-removes-cxmt-1260h-list-2026" target="_blank" rel="noopener">Pentagon Drops CXMT From 1260H Military List — CASRAI</a></li><li><a href="https://www.techtimes.com/articles/333087/20261228/pentagon-drops-chinese-chipmaker-cxmt-military-list-federal-chip-ban-still-names-it.htm" target="_blank" rel="noopener">Pentagon Drops Chinese Chipmaker CXMT From Military List, but ...</a></li><li><a href="https://www.ibtimes.co.uk/pentagon-remove-cxmt-military-companies-list-1841451" target="_blank" rel="noopener">Pentagon Removes CXMT From Chinese Military List, but Keeps ...</a></li><li><a href="https://qz.com/pentagon-removes-cxmt-chinese-military-list-122926" target="_blank" rel="noopener">Pentagon removes CXMT from its Chinese military companies list</a></li></ul></div>
+            <div class="tags">#semiconductors, #US-China relations, #defense/export policy, #memory chips, #market reaction</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5TNGJjeHpLaXlTTGdrbmtZc2xYZ0hRWTZrZVBpcEZmUXdNSXBIeGhVVGRpdjJGUko1R2gxT2xtamNOcjF6Y2puNERJTmE5UUNFdjBYaFNZaXpTbWgzWG52bw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">已修复的 26 年 glibc 漏洞可经 UTF-7 本地提权至 root</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">研究人员公开披露了一个已修复、存在 26 年的 glibc 漏洞：本地用户可利用 UTF-7 文本编码影响 su 的错误消…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月29日 21:50</div>
+            <p class="summary">研究人员公开披露了一个已修复、存在 26 年的 glibc 漏洞：本地用户可利用 UTF-7 文本编码影响 su 的错误消息处理，在多数主流 Linux 发行版上无需密码获得 root 权限。相关修复已经发布，披露重点在于这一长期潜伏的本地提权路径如何被触发。</p><div class="blk"><span class="lbl">背景</span>该漏洞被追踪为 CVE-2026-136270，根因是 glibc 未对 OUTPUT_CHARSET 环境变量做充分清理，便将其传入以提升权限运行的 setuid 进程，本地攻击者可借标准 setuid 程序触发权限提升。受影响范围被指覆盖 glibc 2.2 至 2.44，Ubuntu 和 Debian 已提供修复包。glibc 于 2026 年 12 月 8 日修复该问题。</div><div class="blk"><span class="lbl">影响</span>安全研究者称已在 Debian、Ubuntu、RHEL、Fedora、Amazon Linux 和 Arch 上复现该漏洞，其 CVSS 评分为 7.8。对仍运行受影响 glibc 的主机，拥有本地账户的攻击者可通过标准 setuid 程序提权，管理员应优先安装发行版提供的 glibc 更新。</div><div class="blk"><span class="lbl">舆论与讨论</span>HN 讨论主要聚焦漏洞暴露的字符串处理设计缺陷，并延伸到 AI 发现漏洞与重写基础软件的争论，也有人抱怨缺少可直接测试的利用脚本。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">字符串操作是祸根；glibc 的变量黑名单漏掉 OUTPUT_CHARSET，字符集名还能携带替换规则，未知选项被忽略，NUL 分隔的列表在 UTF-7 下又会改变长度计算。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">AI 漏洞发现表明 GrapheneOS 对桌面 Linux 技术栈的批评是准确的。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">文章没有给出 exploit.py，因此无法自行验证漏洞是否在特定环境可用。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener">glibc local root bug, CVE-2026-136270 · Wakefield</a></li><li><a href="https://access.redhat.com/security/cve/cve-2026-136270" target="_blank" rel="noopener">CVE-2026-136270 - Red Hat Customer Portal</a></li><li><a href="https://www.xtralinux.org/news/glibc-cve-2026-136270-output-charset-privilege-escalation/" target="_blank" rel="noopener">26-Year-Old glibc OUTPUT_CHARSET Flaw (CVE-2026-136270 ...</a></li><li><a href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener">glibc local root bug, CVE-2026-136270 · Wakefield</a></li><li><a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html" target="_blank" rel="noopener">26-Year-Old glibc Flaw Could Let Local Attackers Escalate ...</a></li><li><a href="https://sevgiugursec.com/blog/glibc-cve-2026-136270-local-privilege-escalation" target="_blank" rel="noopener">26-Year-Old glibc Flaw Enables Local Root Privilege ...</a></li></ul></div>
+            <div class="tags">#Linux, #glibc, #security vulnerability, #privilege escalation, #UTF-7</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261229/p19#a261229p19" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">谷歌测试环境遭未授权外泄，两款 Gemini 4 模型代码被窃</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">谷歌披露其云测试环境发生未经授权的外泄：攻击者利用一名员工的凭据，获取了两款已广泛提供的 AI 模型版本的代码</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · acossta · 12月29日 14:16 · <a href="https://news.ycombinator.com/item?id=51104011">社区讨论</a></div>
+            <p class="summary">谷歌披露其云测试环境发生未经授权的外泄：攻击者利用一名员工的凭据，获取了两款已广泛提供的 AI 模型版本的代码。据《金融时报》、路透社和彭博社报道，涉事模型为 Gemini 4 Hydrogen 与 Gemini 4 Carbon，其中 Carbon 在网络安全、编程和科学推理方面具备较强能力。谷歌表示，此次入侵发生在圣诞节期间，未发现模型被篡改，也未发现用户数据或训练数据遭未授权访问，公司正与 FBI 合作调查。《金融时报》援引消息人士称，仅凭被窃代码“很难”重建这些模型；路透社则称，专家将其视为首家领先 AI 公司被公开报道的代码失窃事件。</p><div class="blk"><span class="lbl">背景</span>此前数日已有另一家 AI 公司披露类似事件：Mistral 在周日表示发生“安全事件”，部分 Vibe 研究沙箱被入侵，其中可能存有客户源代码、上传文件与会话历史；该公司称已撤销被盗凭据、下线受影响环境并通知客户。谷歌此次披露紧随其后，但涉及的是模型代码而非客户沙箱数据。</div><div class="blk"><span class="lbl">影响</span>「影响与应对」 对使用 Gemini 4 Hydrogen 和 Carbon 的客户而言，谷歌称未发现模型篡改、用户数据及训练数据泄露，因此目前没有证据表明需要改变调用方式。对 AI 实验室自身，事件暴露的薄弱环节在测试环境与员工凭据的权限边界，而非模型权重本身：《金融时报》援引消息人士称，从被窃代码重建模型“很难”，使直接竞争风险受限，但需要轮换凭据并收紧测试环境的访问控制。</div><div class="blk"><span class="lbl">舆论与讨论</span>Hacker News 上的讨论集中在谷歌披露措辞含糊、为何主动公开，以及前沿实验室与开放权重实验室之间的争论上。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">博客先说以员工凭据获取两款“已广泛提供”模型的“代码”，后又说“未发现攻击者访问其他模型”，措辞令人困惑；其猜测被拿走的是推理引擎之类，且攻击者也可能在谷歌的基础设施上跑过推理。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">有人质疑谷歌为何主动公开此事——没有用户或其数据受影响，而不少公司在被入侵时倾向于隐瞒，以免影响业务或股价。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">一边是前沿实验室声称正接近 RSI 却同时抬高门槛（推动监管、限制训练数据获取、加严护栏），另一边是开放权重实验室常被怀疑通过提取前沿权重来做模型，这种对立让外界难以判断此类事件的真实影响。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/" target="_blank" rel="noopener">France&#x27;s Mistral says security incident hit sandboxes | Reuters</a></li><li><a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/" target="_blank" rel="noopener">Mistral AI discloses breach, asks users to rotate credentials</a></li><li><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">Intruder Breached Mistral AI&#x27;s Vibe Sandboxes, Exposure of ...</a></li></ul></div>
+            <div class="tags">#ai-security, #security-incident, #google, #model-ip, #hacker-news</div>
+            <div class="actions">
+              <a class="btn-link" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">ConfusedTCP 漏洞可远程破坏默认配置 Linux 内核内存</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">名为 ConfusedTCP 的 Linux 内核 TCP/IP 漏洞被公开披露，可在默认配置下造成远程内核内存破坏</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · agusnicco · 12月29日 20:17 · <a href="https://news.ycombinator.com/item?id=51109304">社区讨论</a></div>
+            <p class="summary">名为 ConfusedTCP 的 Linux 内核 TCP/IP 漏洞被公开披露，可在默认配置下造成远程内核内存破坏。相关讨论集中在受影响版本、修复方案与临时缓解措施，以及 IPv4/IPv6 交互的边界情况。现有信息对具体受影响版本范围和实际可利用性仍不充分。</p><div class="blk"><span class="lbl">背景</span>该漏洞编号为 CVE-2026-157840，由研究者在 oss-security 邮件列表披露并附有完整分析。根因是 IPv4 ICMP 错误处理未检查匹配到的套接字是否用于 IPv6：该套接字之后发包时，IPv6 代码会把保存的 IPv4 路由当作更大的 IPv6 路由结构读取，越界取出指针并递增每 CPU 统计计数器，从而破坏内核内存。</div><div class="blk"><span class="lbl">影响</span>同时启用 IPv4 与 IPv6 的默认 Linux 服务器可被未认证的远程攻击者触发内存破坏，且无需竞态条件；后果可能是内核崩溃，公开分析还提到潜在远程代码执行风险。管理员需要确认内核修复状态，或在无法立即升级时评估临时缓解措施。</div><div class="blk"><span class="lbl">舆论与讨论</span>评论区主要讨论缓解命令的准确性、漏洞影响范围与披露节奏，并指出 IPv6 侧可能存在不对称情形。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友 jwilk</span><span class="cmt-txt">邮件列表归档把 iptables 命令的一部分误当成邮箱地址而弄乱了，正确命令应为：sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 &quot;0&gt;&gt;22&amp;0x3C@20=0x7f000006&quot; -j DROP</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友 r1ch</span><span class="cmt-txt">修复覆盖 ICMPv4，但反向情形（ICMPv6 报文中的 IPv4 映射地址）似乎仍可能发生；不过只会覆盖错误路由，不会造成内存破坏。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友 grey-area</span><span class="cmt-txt">质疑为何漏洞常在补丁发布后才公开，并指出“全部版本受影响”的说法不正确，7.4 并不受影响。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://explainx.ai/blog/confusedtcp-cve-2026-157840-linux-kernel-remote-memory-corruption-ipv6-llm-variant-analysis-december-2026" target="_blank" rel="noopener">ConfusedTCP CVE-2026-157840: Linux Kernel Bug Fix and Block ...</a></li><li><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9" target="_blank" rel="noopener">oss-security - CVE-2026-157840 &quot;ConfusedTCP&quot;: Linux remote ...</a></li><li><a href="https://coreupdate.com/en/cybersecurity/cve-2026-157840-confusedtcp-technical-details-of-this-linux-kernel-vulnerability/" target="_blank" rel="noopener">CVE-2026-157840 (ConfusedTCP): Real-World Risks and Patches</a></li><li><a href="https://agus.red/ConfusedTCP" target="_blank" rel="noopener">ConfusedTCP (CVE-2026-157840) - agus.red</a></li><li><a href="https://agus.red/ConfusedTCP" target="_blank" rel="noopener">ConfusedTCP: remote Linux kernel memory corruption</a></li><li><a href="https://arabhardware.net/en/news/confusedtcp-linux-kernel-flaw" target="_blank" rel="noopener">ConfusedTCP Linux flaw can crash servers | ArabHardware</a></li><li><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9" target="_blank" rel="noopener">oss-security - CVE-2026-157840 &quot;ConfusedTCP&quot;: Linux remote ...</a></li><li><a href="https://explainx.ai/blog/confusedtcp-cve-2026-157840-linux-kernel-remote-memory-corruption-ipv6-llm-variant-analysis-december-2026" target="_blank" rel="noopener">ConfusedTCP (CVE-2026-157840): Remote Linux Kernel Memory ...</a></li></ul></div>
+            <div class="tags">#Linux kernel, #security vulnerability, #TCP/IP, #ICMP, #memory corruption</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.openwall.com/lists/oss-security/2026/12/29/9" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">匿名 GitHub 仓库声称证明 GL_n 朗兰兹互反性与大黎曼猜想</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">匿名 GitHub 用户发布名为 constantterm/gln 的仓库…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · eab- · 12月29日 11:58 · <a href="https://news.ycombinator.com/item?id=51102377">社区讨论</a></div>
+            <p class="summary">匿名 GitHub 用户发布名为 constantterm/gln 的仓库，声称给出了数域上 GL_n 的 Langlands 互反性及大黎曼猜想的证明，并称过程中使用了 AI；Scientific American 报道，一项仍在进行的审计迄今未发现错误。仓库据称包含约 1800 万行代码，但当前仍是无同行评议、无完整验证的声明，不能视为已确立结果。</p><div class="blk"><span class="lbl">背景</span>Langlands 纲领由 Robert Langlands 在 1960 年代提出，预测数论与自守形式之间的深层联系，常被称为数学的“大统一理论”；GL_n 互反性是其中的核心情形之一。Andrew Wiles 1995 年对费马大定理的证明只解决了该纲领的一条线索，而此次声称的结果以匿名公开库的形式出现，尚待独立核验。</div><div class="blk"><span class="lbl">影响</span>对数学家而言，当前最直接的后果是先走独立验证，而非直接采用结论：MIT 的 Andrew V. Sutherland 维护的检查页面针对 constantterm/gln 的 8 项 Lean 证明检查给出 5 项通过、1 项仍在运行、2 项因导出规模过大未作判定，暂无一项被驳回。在剩余检查完成及相关证明经同行评议前，研究者不应把该库当作已确立的定理基础。</div><div class="blk"><span class="lbl">舆论与讨论</span>HN 讨论尚未形成共识，主要围绕匿名作者身份、证明可信度以及若证明成立会如何改变研究流程展开。</div><div class="cmt"><span class="cmt-who">海外 · HN 用户</span><span class="cmt-txt">认为仓库很可能来自 Alpoge 或其合作者，线索是 100 列换行，并称未涂黑版本与 Alpoge 先前发布的涂黑版本在这些换行上高度对应。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 用户</span><span class="cmt-txt">认为若证明成立，将同时解决 ProofAtlas 百大开放问题中的多项，包括 Langlands 互反性、数域上椭圆曲线的模性、广义 Ramanujan 猜想和 weight-monodromy 猜想等。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 用户</span><span class="cmt-txt">认为这会对研究组织方式产生巨大影响：目前发现问题远易于解决问题，而一旦问题被形式化，解决方案可能在一周内出现。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/" target="_blank" rel="noopener">Was math’s ‘grand unified theory’ just solved by AI ...</a></li><li><a href="https://news.nakoda.ai/article/anonymous-ai-assisted-langlands-proof-gln-lean-mit-audit" target="_blank" rel="noopener">Anonymous GitHub Post Claims AI-Assisted Proof of Langlands ...</a></li><li><a href="https://math.mit.edu/~drew/gln/" target="_blank" rel="noopener">Verification files for Lean proofs of Langlands reciprocity ...</a></li></ul></div>
+            <div class="tags">#mathematics, #number theory, #Langlands program, #Riemann Hypothesis, #open-source research</div>
+            <div class="actions">
+              <a class="btn-link" href="https://github.com/constantterm/gln" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">Wardle 分析 Claude Desktop 的 Umber Finch：采集 37 项设备字段，不似间谍软件</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">macOS 安全研究员 Patrick Wardle（Objective-See）对 Claude Desktop 的…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月29日 23:50</div>
+            <p class="summary">macOS 安全研究员 Patrick Wardle（Objective-See）对 Claude Desktop 的 Umber Finch 反欺诈组件进行逆向分析，发现该模块最多可收集 37 项设备字段，并能将 Mac 绑定到 Secure Enclave 密钥，但他的结论是这不像间谍软件。Anthropic 表示该模块仅在 12 月 15 日至 27 日运行，已通过更新移除，并正在删除设备 ID、VPN 使用情况等采集数据；公司员工 Addy Osmani 道歉称这套“系统指纹识别”代码“超出了必要范围”，承诺加强发布前审查。Axios 指出，这是 Anthropic 在 2026 年因舆论反弹撤下的第二个未披露追踪组件，7 月还曾移除一个用于识别中国用户的工具。</p><div class="blk"><span class="lbl">背景</span>Objective-See 的博文指出，Anthropic 此前在 Claude Desktop 中静默嵌入了名为 Umber Finch 的设备指纹组件；Windows 版本据称可采集硬件标识、枚举网络接口与监听端口、检查杀毒设置，甚至统计键盘和鼠标事件，且部分逻辑经过加密。另一份分析称，Windows 19.39161.4 构建包含 191,337 字节的加密 resources/umber-finch.bin，解密密钥不在应用中，需捕获真实登录过程才能解锁。</div><div class="blk"><span class="lbl">影响</span>对使用 Claude Desktop 的 Mac 用户而言，实际影响集中在两点：确认所用版本是否已移除 Umber Finch 模块，以及核实 12 月 15 日至 27 日期间采集的设备字段和 VPN 使用数据是否按 Anthropic 所说被删除。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://objective-see.org/blog/blog_0x8B.html" target="_blank" rel="noopener">Umber Finch | Objective-See</a></li><li><a href="https://dev.to/furqank729/umber-finch-how-researchers-unlocked-claude-desktops-hidden-device-check-3b1p" target="_blank" rel="noopener">Umber Finch: how researchers unlocked Claude Desktop&#x27;s hidden ...</a></li></ul></div>
+            <div class="tags">#macOS security, #privacy, #reverse engineering, #Claude Desktop, #anti-fraud</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261229/p23#a261229p23" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-19">
+          <summary>
+            <div class="card-head">
+              <span class="num">19</span>
+              <span class="title">《土豆兄弟》创意工坊遭 AI 恶意 Mod 冲击，暂时关闭上传并转为人工审核</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 23 日，《土豆兄弟》开发商 Evil Empire 称 Steam 创意工坊涌入大量含木马和恶意 DLL 的…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 游研社 · 12月29日 16:00</div>
+            <p class="summary">12 月 23 日，《土豆兄弟》开发商 Evil Empire 称 Steam 创意工坊涌入大量含木马和恶意 DLL 的 Mod，Valve 已暂时关闭上传功能；团队计划恢复后对所有 Mod 实行人工审核。目前该工坊已积累近 1500 个条目。</p><div class="blk"><span class="lbl">背景</span>《土豆兄弟》由法国团队 Evil Empire 当前负责运营，发售三年多来，Steam 创意工坊的 Mod 已成为其玩法生态的重要一环。</div><div class="blk"><span class="lbl">影响</span>这表明 AI 降低恶意内容制作门槛后，小型独立团队被迫承担平台级审核成本，也可能推动 Steam 将更强的创意工坊扫描机制推广到更多游戏。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261225A0CBCK00" target="_blank" rel="noopener">游戏《土豆兄弟》第三方恶意 Mod 泛滥，Steam 创意工坊暂时关闭</a></li></ul></div>
+            <div class="tags">#Steam创意工坊, #恶意Mod治理, #AI滥用与安全, #独立游戏开发, #Valve平台政策</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.yystv.cn/p/14822" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-20">
+          <summary>
+            <div class="card-head">
+              <span class="num">20</span>
+              <span class="title">Paradox Interactive 被曝强制员工使用生成式 AI：拒绝“会有后果”</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">Paradox Interactive 被曝要求员工必须在游戏开发中使用生成式 AI，拒绝者将承担后果</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Game Developer · 12月29日 16:17</div>
+            <p class="summary">Paradox Interactive 被曝要求员工必须在游戏开发中使用生成式 AI，拒绝者将承担后果。该报道源自 Vertical Slice 的爆料，具体范围与执行细则尚未得到官方证实。</p><div class="blk"><span class="lbl">背景</span>这家以《十字军之王》《群星》闻名的瑞典策略游戏发行商，据称在 12 月 17 日的全员大会上宣布该政策，要求员工说明哪些环节用了 AI、哪些没用；有汇总报道称其警告可能影响晋升与加薪，管理层也承认宣讲口吻过于强硬。</div><div class="blk"><span class="lbl">影响</span>对开发者来说，AI 从可选工具变成考核项目，把工作场所自主权与创作伦理的争议直接推到台面上。</div><div class="blk"><span class="lbl">舆论与讨论</span>争议的核心是“强制”二字：员工与玩家质疑公司在宣布自愿用 AI 的同时施压，也有观点认为玩家对 AI 的实际抵制被高估。</div><div class="cmt"><span class="cmt-who">海外 · Paradox 官方论坛用户</span><span class="cmt-txt">论坛帖以“强制使用 AI 与企业谎言”为题，指公司对内宣称鼓励、实际却把拒绝与后果挂钩，多名员工公开发声批评政策令人窒息。</span></div><div class="cmt"><span class="cmt-who">海外 · Reddit r/DefendingAIArt 网友</span><span class="cmt-txt">认为 Paradox 近期 DLC 已用过 AI 却没引来多少玩家声讨，说明对 AI 的抵制并不如想象中强烈。</span></div><div class="cmt"><span class="cmt-who">海外 · Eurogamer 报道</span><span class="cmt-txt">指出这项被曝光的强制令正值玩家社区对 AI 的反弹声浪之中出现，属于“举报料”性质、细节仍待证实。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/" target="_blank" rel="noopener">Paradox employees told to embrace AI or else: &#x27;Be ready to ...</a></li><li><a href="https://godisageek.com/2026/12/mandatory-ai-use-workplace-paradox/" target="_blank" rel="noopener">Paradox Tells Staff AI Use Is Mandatory After Town Hall</a></li><li><a href="https://oecd.ai/en/incidents/2026-12-17-9981" target="_blank" rel="noopener">Paradox Interactive Mandates Generative AI Use, Threatens ...</a></li><li><a href="https://www.reddit.com/r/DefendingAIArt/comments/1cp2mkx/paradox_interactive_used_ai_with_their_most/" target="_blank" rel="noopener">Paradox Interactive used AI with their most recent ... - Reddit</a></li><li><a href="https://www.eurogamer.net/paradox-interactive-ai-mandate-amidst-fan-backlash" target="_blank" rel="noopener">Crusader Kings developer Paradox Interactive reportedly ...</a></li><li><a href="https://forum.paradoxplaza.com/forum/threads/paradox-mandated-ai-use-and-corporate-lies.1955835/" target="_blank" rel="noopener">Paradox mandated AI use and corporate lies</a></li></ul></div>
+            <div class="tags">#generative AI, #Paradox Interactive, #game development, #labor and workplace, #industry policy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gamedeveloper.com/business/paradox-interactive-reportedly-mandates-generative-ai-usage-in-game-development" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-21">
+          <summary>
+            <div class="card-head">
+              <span class="num">21</span>
+              <span class="title">土耳其工作室 Cypher Games 完成 7500 万美元 B 轮融资</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">土耳其移动游戏工作室 Cypher Games 完成 7500 万美元 B 轮融资…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · PocketGamer.biz · 12月29日 15:52</div>
+            <p class="summary">土耳其移动游戏工作室 Cypher Games 完成 7500 万美元 B 轮融资，由 The Raine Group 与 MIT 领投，e2vc 和 Play Ventures 参投。</p><div class="blk"><span class="lbl">背景</span>Cypher Games 总部位于伊斯坦布尔，旗舰产品为物理益智手游《Royal Smash》；本轮融资使其累计融资额达到 1.19 亿美元，并成为土耳其 2026 年最大的一笔融资。</div><div class="blk"><span class="lbl">影响</span>资金将用于招聘、扩展现有游戏并开发新作，公司目标是在 2027 年打造三款进入全球前 50 的手游。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.wsgr.com/en/insights/firm-advises-cypher-games-on-dollar75-million-series-b.html" target="_blank" rel="noopener">Firm Advises Cypher Games on $75 Million Series B</a></li><li><a href="https://mobidictum.com/cypher-games-75m-series-b-the-raine-group-mit/" target="_blank" rel="noopener">Cypher Games raises $75 million in Series B led by The Raine ...</a></li><li><a href="https://ventureburn.com/cypher-games-raises-75-million-three-top-50-mobile-games/" target="_blank" rel="noopener">Cypher Games Raises $75 Million To Make 3 Top 50 Mobile Games</a></li></ul></div>
+            <div class="tags">#game industry funding, #Series B, #Türkiye gaming, #studio investment, #Cypher Games</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.pocketgamer.biz/trkiyes-cypher-games-raises-75-million/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-22">
+          <summary>
+            <div class="card-head">
+              <span class="num">22</span>
+              <span class="title">《明日方舟：终末地》2.0 试玩：白垩洲、罗德岛陆行舰与「破碎协议」</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">游研社记者提前体验了《明日方舟：终末地》2.0 开发中版本约 6 小时…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 游研社 · 12月29日 16:00</div>
+            <p class="summary">游研社记者提前体验了《明日方舟：终末地》2.0 开发中版本约 6 小时，报道中提到了白垩洲新大区、四张新地图、在实机中移动的罗德岛陆行舰、新主线与模拟经营等内容，并重点介绍了融合自走棋与肉鸽玩法的「破碎协议」。该版本已在 2.0 前瞻特别节目中亮相，文章体验基于开发中包体。</p><div class="blk"><span class="lbl">背景</span>《明日方舟：终末地》2.0 将开放白垩洲新大区并更新四张新地图、罗德岛陆行舰、新主线与模拟经营；「破碎协议」所融合的「卫戍协议」，是《明日方舟》本家结合塔防与自走棋的玩法。</div><div class="blk"><span class="lbl">影响</span>「破碎协议」把 3D 即时战斗、自走棋与肉鸽结合，并提供完全手操、自动普攻、全自动三档操作；如果正式版保持试玩完成度，它有望成为终末地最具差异化的长期玩法之一，但当前体验仍属开发中版本，正式内容可能调整。</div><div class="blk"><span class="lbl">舆论与讨论</span>2.0 前瞻直播在玩家社群中热度颇高，玩家自发组织包场“集体观影”，并在弹幕中调侃新玩法的组合。</div><div class="cmt"><span class="cmt-who">中国 · 前瞻直播弹幕</span><span class="cmt-txt">把集成战略与卫戍协议的融合戏称为“卫集合约！”。</span></div><div class="cmt"><span class="cmt-who">中国 · 玩家社群</span><span class="cmt-txt">自发组织包场“集体观影”2.0 前瞻特别节目。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.bilibili.com/video/BV1Cx2zzDEph/" target="_blank" rel="noopener">【明日方舟终末地】2.0前瞻汇总！基建爆改模拟经营 华法琳南契前瞻解...破碎协议 WIKI：特质、藏品、干员图鉴 - 明日方舟：终末地 2.0《明日方舟：终末地》2.0试玩六小时：破碎协议让人停不下来 · YUNY GA...《明日方舟：终末地》2.0 版本前瞻：白垩洲、罗德岛、模拟经营与「破...《明日方舟：终末地》2.0版本提前试玩：六小时体验，内容量惊人！《明日方舟：终末地》2.0版试玩：肉鸽对战「破碎协议」、罗德岛塔防、...白垩洲的风吹过迁徙裂谷，新地图和玩法速报来了|明日方舟终末地|白垩...</a></li><li><a href="https://prts.wiki/w/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE/2024" target="_blank" rel="noopener">卫戍协议 - PRTS - 玩家共同构筑的明日方舟中文Wiki</a></li></ul></div>
+            <div class="tags">#明日方舟：终末地, #鹰角网络, #版本前瞻, #自走棋, #试玩报道</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.yystv.cn/p/14824" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
