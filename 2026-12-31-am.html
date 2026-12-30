@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-31 早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-31 早报</h1>
+    </div>
+    <div class="sub">从 322 条内容中精选 21 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-31-am.html" selected>2026-12-31 早报</option><option value="2026-12-30-pm.html" >2026-12-30 晚报</option><option value="2026-12-30-daily.html" >2026-12-30 每日早报</option><option value="2026-12-30-am.html" >2026-12-30 早报</option><option value="2026-12-29-pm.html" >2026-12-29 晚报</option><option value="2026-12-29-daily.html" >2026-12-29 每日早报</option><option value="2026-12-29-am.html" >2026-12-29 早报</option><option value="2026-12-28-pm.html" >2026-12-28 晚报</option><option value="2026-12-28-daily.html" >2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">美国空袭古巴 加勒比原油航道风险上升</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">多家中国媒体报道，美国对古巴发动空袭，哈瓦那港口一带遭到打击，联合国安理会为此发生激烈交锋</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月30日 18:05</div>
+            <p class="summary">多家中国媒体报道，美国对古巴发动空袭，哈瓦那港口一带遭到打击，联合国安理会为此发生激烈交锋；报道同时警告原油航运可能受阻、航道风险加剧。有报道称，美国两党民意对打击古巴的支持率分别为 6%与 60%，分歧明显。上述内容来自聚合的新闻标题，行动细节与伤亡情况未获独立证实。</p><div class="blk"><span class="lbl">背景</span>据维基百科条目，美国于 2026 年 12 月 28 日空袭古巴哈瓦那港，这是 1961 年猪湾事件以来美国对古巴最直接的军事行动，此前美国对古巴已实施近一年的燃料封锁，造成经济与人道危机。据美联社、CBS 等报道，特朗普总统称行动摧毁了一处军事设施和一座海军船坞及攻击型无人机，美军将领确认出动四架 F-35A 执行打击并配合情报与加油机。</div><div class="blk"><span class="lbl">影响</span>古巴周边水域承载美国相当大比例的能源运输，分析人士认为紧张局势可能推高保险费与运价；袭击地点距繁忙的佛罗里达海峡航道仅数英里，安保机构已评估商业航运面临的加勒比海风险。</div><div class="blk"><span class="lbl">舆论与讨论</span>美国国内民意与国际场合反应明显对立：两党选民对动武支持率相差悬殊，美国网民质疑动武理由，安理会多国则批评美方。</div><div class="cmt"><span class="cmt-who">美国 · 两党民意</span><span class="cmt-txt">财新报道称，对打击古巴的支持率在两党间分别为 6%和 60%，立场严重分化。</span></div><div class="cmt"><span class="cmt-who">美国 · 网民</span><span class="cmt-txt">中华网报道称，美国网民对动武理由愤怒质疑，出现“为这个 200 来美元的东西袭击古巴”之类的质问。</span></div><div class="cmt"><span class="cmt-who">古巴 · 驻联合国代表</span><span class="cmt-txt">据中国日报网，古巴代表在安理会称“美国的谎言骗不了任何人”。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba" target="_blank" rel="noopener">2026 United States attack on Cuba - Wikipedia</a></li><li><a href="https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk" target="_blank" rel="noopener">What we know about the US strikes on Cuba | CNN PoliticsU.S. military launches strikes against Cuba following weeks ...World leaders denounce U.S. airstrikes on Cuba despite Trump ...US launches airstrikes on Cuba | AP NewsUS used refueling, intelligence, fighter aircraft in Cuba ...What we know so far about US strikes on Cuba | Reuters</a></li><li><a href="https://www.cbsnews.com/news/cuba-us-military-strikes/" target="_blank" rel="noopener">U.S. military launches strikes against Cuba following weeks ...World leaders denounce U.S. airstrikes on Cuba despite Trump ...US launches airstrikes on Cuba | AP NewsUS used refueling, intelligence, fighter aircraft in Cuba ...What we know so far about US strikes on Cuba | Reuters</a></li><li><a href="https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/" target="_blank" rel="noopener">World leaders denounce U.S. airstrikes on Cuba despite Trump ...</a></li><li><a href="https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1" target="_blank" rel="noopener">US launches airstrikes on Cuba | AP News</a></li><li><a href="https://www.nytimes.com/2026/12/29/business/trump-cuba-strikes-us-oil-gas-shipping.html" target="_blank" rel="noopener">Cuba Strike Threatens Key U.S. Oil and Gas Shipping Route</a></li><li><a href="https://ambrey.com/operations/event/us-cuba-escalating-tensions-and-implications-for-commercial-shipping-update-001/" target="_blank" rel="noopener">US Airstrikes on Cuba: Escalation and Shipping Risks | Ambrey</a></li><li><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/busy-shipping-lanes-run-just-miles-from-site-of-havana-attack-yCIWMTBa0vLoaohLu1jl" target="_blank" rel="noopener">Busy Shipping Lanes Run Just Miles From Site of Havana Attack</a></li></ul></div>
+            <div class="tags">#Cuba, #US military action, #oil shipping, #UN Security Council, #geopolitics</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5hd2JGNlk5S0JjZHY2V2VMZUo4LTRRSjNtbDB5T0pHdkJMWjJ5Mm80NEhjZnA4bHAyWXU2dWoxdlI1c18yUmR5bzl5ZENXU3FKamp4b3RzS0stMG83WnBrMHlXb1o2OFNjOUFVREpWek8?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">特朗普称与普京通话讨论俄乌战事，俄方称寻求“全面”解决</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普表示已与俄罗斯总统普京通电话，讨论俄乌战事</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月30日 16:09</div>
+            <p class="summary">美国总统特朗普表示已与俄罗斯总统普京通电话，讨论俄乌战事。据中国媒体报道，特朗普称他“强烈感到”普京希望结束战争，俄方则表示寻求“持久、全面”的和平解决。双方均未公布通话的具体成果或后续安排。</p><div class="blk"><span class="lbl">背景</span>这是两人在俄乌战事期间多轮接触中的又一次通话：2025 年 2 月 12 日两人进行了开战以来首次直接通话；2026 年 4 月 29 日、6 月 14 日、7 月 4 日及 9 月 9 日前后，双方也都有过通话（tool-1-1、tool-1-2、tool-1-3、tool-1-4、tool-1-5）。</div><div class="blk"><span class="lbl">影响</span>此前 12 月 11 日，特朗普称普京同意在新年和东正教圣诞期间实施临时停火，并敲定涉及 3404 人的换俘安排，俄方随后予以确认（tool-2-1、tool-2-2、tool-2-3）；此次通话是否推动上述停火与换俘落地，仍待后续确认。</div><div class="blk"><span class="lbl">舆论与讨论</span>舆论关注的是美俄双方对“和平意愿”的表述并不完全一致：美方强调特朗普对普京意图的个人判断，俄方则强调“持久、全面”解决而非临时性停火。</div><div class="cmt"><span class="cmt-who">美方 · 特朗普本人表态</span><span class="cmt-txt">我与普京通电话，强烈感到他希望结束战争。</span></div><div class="cmt"><span class="cmt-who">俄方 · 普京本人表态</span><span class="cmt-txt">俄方寻求持久、全面、和平解决乌克兰问题，而非仅仅暂停。</span></div><div class="cmt"><span class="cmt-who">中国 · 媒体转述</span><span class="cmt-txt">普京与特朗普还就古巴等问题进行电话交谈，双方均表示寻求和平解决。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/February_2025_Putin%E2%80%93Trump_phone_call" target="_blank" rel="noopener">February 2025 Putin–Trump phone call - Wikipedia</a></li><li><a href="https://www.cnn.com/2026/07/05/europe/putin-trump-call-independence-day-intl" target="_blank" rel="noopener">Putin and Trump held ‘businesslike’ 90-minute July 4 call ...</a></li><li><a href="https://www.cnn.com/2026/06/14/europe/trump-putin-phone-call-birthday" target="_blank" rel="noopener">Trump holds phone calls with Putin and Zelensky on birthday | CNN</a></li><li><a href="https://www.politico.com/news/2026/04/29/trump-putin-call-ukraine-iran-00899016" target="_blank" rel="noopener">Trump, Putin talk about each other’s wars in Wednesday phone call</a></li><li><a href="https://www.cbsnews.com/news/trump-putin-phone-call-russia-ukraine/" target="_blank" rel="noopener">Trump says he had &quot;great conversation&quot; with Putin, but Putin ...</a></li><li><a href="https://www.politico.com/news/2026/12/11/trump-putin-holiday-cease-fire-russia-ukraine-01206976" target="_blank" rel="noopener">Trump says Ukraine and Russia have reached holiday ceasefires ...</a></li><li><a href="https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html" target="_blank" rel="noopener">Trump says Putin agreed to ‘Holiday Ceasefire’ in war on Ukraine</a></li><li><a href="https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call" target="_blank" rel="noopener">Ukraine war briefing: Putin agrees to holiday ceasefire and ...</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine War, #Trump-Putin Call, #Diplomacy, #Peace Talks, #Geopolitics</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WdE1jS3pvODc2Q0ppTmh0MVpsYkdXMHN3cXpNMlhiZHJzSzVFemFIbElubEp0WjV0QVdaMUlsRk04UDM5U0ZtLUFScWtRbVZNTzFIUUVnbW9GRWN3SGZYX3gzSWtOUUZi?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">美副总统万斯会见以色列国安委主席 讨论对伊战事走向</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国副总统会见以色列官员，讨论对伊朗战事下一步走向</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月30日 10:16</div>
+            <p class="summary">美国副总统会见以色列官员，讨论对伊朗战事下一步走向；同期媒体报道称，特朗普召集伊朗议题会议，评估是否发动新一轮打击。目前相关报道均引述消息人士说法，尚无已确认的政策决定公布。</p><div class="blk"><span class="lbl">背景</span>据美国 Axios 新闻网 12 月 29 日援引两名美国消息人士报道，万斯在俄亥俄州辛辛那提与以色列国家安全委员会主席尼赞·阿隆举行约 3 小时闭门会谈，讨论“深入且严肃”，重点涉及美伊战事未来走向，万斯办公室与以色列总理办公室事后均未公开回应。上述消息人士还称，特朗普仍在考虑未来数周内恢复对伊朗的大规模军事行动；特朗普近日亦召集部长级官员与国家安全委员会核心官员开会，12 月 28 日已就伊朗问题召开国家安全团队会议。此前，美国中央司令部司令库珀曾向特朗普汇报恢复打击的行动选项，特朗普在 11 月则公开表示局势正朝结束战事方向发展，当前没有必要重启军事行动。</div><div class="blk"><span class="lbl">影响</span>如果美方真的恢复大规模军事行动，将直接影响美伊后续谈判的推进以及中东地区的安全态势，但根据目前的公开信息，相关决定尚未正式作出。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261230A0A47I00" target="_blank" rel="noopener">美媒爆：万斯与以色列官员举行“3小时深入会谈”，特朗普仍考虑未来几周...</a></li><li><a href="https://military.china.com/news/13004177/20261230/50103933.html" target="_blank" rel="noopener">曝万斯与以色列官员举行3小时深入会谈 讨论美伊战事走向</a></li><li><a href="https://www.toutiao.com/article/7725004541065839114/" target="_blank" rel="noopener">美媒：万斯与以色列官员举行“3小时深入会谈”，特朗普仍考虑未来几周恢...</a></li><li><a href="https://www.cls.cn/detail/2576740" target="_blank" rel="noopener">万斯被曝与以色列官员举行“3小时深入会谈” 特朗普仍考虑未来几周恢复...</a></li><li><a href="https://www.sohu.com/a/1121866946_122074349" target="_blank" rel="noopener">美以再度磋商！万斯和以色列官员密谈三小时，特朗普还在盘算对伊朗动...</a></li><li><a href="https://www.sohu.com/a/1122116850_122014422" target="_blank" rel="noopener">特朗普召集伊朗议题会议，评估是否发动新一轮打击</a></li><li><a href="https://www.ajudaily.com/view/20261231071670719" target="_blank" rel="noopener">特朗普在马阿拉戈召开伊朗安全会议，考虑数日内恢复军事行动</a></li><li><a href="https://www.al-monitor.com/zh-hans/originals/2026/10/zhongyangsilingbusilingxiangtelangpuhuibaoyilangdajixuanxiang" target="_blank" rel="noopener">中央司令部司令向特朗普汇报伊朗打击选项 - AL-MONITOR: The Middle E...</a></li><li><a href="https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%9C%8B%E9%9A%9B/60408914/%E7%89%B9%E6%9C%97%E6%99%AE-%E4%BC%8A%E6%9C%97%E5%B1%80%E5%8B%A2%E6%9C%9D%E7%B5%90%E6%9D%9F%E6%88%B0%E4%BA%8B%E6%96%B9%E5%90%91%E7%99%BC%E5%B1%95-%E7%8F%BE%E7%84%A1%E5%BF%85%E8%A6%81%E9%87%8D%E5%95%9F%E8%BB%8D%E4%BA%8B%E8%A1%8C%E5%8B%95" target="_blank" rel="noopener">特朗普：伊朗局势朝结束战事方向发展 现无必要重启军事行动</a></li></ul></div>
+            <div class="tags">#Iran, #Israel, #United States, #Middle East, #Military Conflict</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5IN2dzTkJlRHdHU3RDUWhwSlFKZE5iVExjN2Q4SHdnbFZvTFZvNUxKZVRCaFpwOEJpbjNISUxNWmNvTGxhbmFmdmI0QmNwQlduZGRQdjAxRjg2X2JHUVIxYzc2SnFuUEVp?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">俄军大规模袭击乌克兰能源设施 克里维里赫断电数百矿工受困</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">12 月 30 日凌晨，俄军以导弹和无人机大规模袭击乌克兰能源系统，乌克兰国家电力公司称造成首都基辅及多个地区大范围停电</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月30日 13:02</div>
+            <p class="summary">12 月 30 日凌晨，俄军以导弹和无人机大规模袭击乌克兰能源系统，乌克兰国家电力公司称造成首都基辅及多个地区大范围停电。基辅的袭击造成 1 人死亡、5 人受伤；中部城市克里维里赫（克利福洛）全市断电，当地官员称有 223 名矿工被困井下。</p><div class="blk"><span class="lbl">背景</span>克里维里赫是乌克兰总统泽连斯基的家乡，此前曾多次成为俄军导弹和无人机打击的目标。俄方称此次打击对象为乌克兰军工与能源设施；另有媒体报道，此轮袭击发生在美方支持的跨年停火生效前数小时。</div><div class="blk"><span class="lbl">影响</span>乌克兰方面表示，救援行动正在进行，以救出井下矿工（tool-2-2）；克里维里赫位于第聂伯罗彼得罗夫斯克州，距前线约 60 公里，其供电中断还引发外界对核电站等设施的担忧（tool-2-5）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://nypost.com/2026/12/30/world-news/russian-strikes-trap-223-miners-in-zelenskys-hometown-hours-before-holiday-ceasefire/" target="_blank" rel="noopener">Russian strikes trap 223 miners in Zelensky&#x27;s hometown hours ...</a></li><li><a href="https://www.euronews.com/2026/12/30/ukrainian-miners-trapped-underground-by-blackout-in-kryvyi-rih-rescue-ongoing" target="_blank" rel="noopener">Ukrainian miners trapped underground by blackout in Kryvyi ...</a></li><li><a href="https://www.news24.com/world/blackout-traps-223-miners-underground-after-russian-strike-on-zelenskys-hometown-20261230/" target="_blank" rel="noopener">Blackout traps 223 miners underground after Russian strike on ...</a></li></ul></div>
+            <div class="tags">#Russia-Ukraine War, #Energy Infrastructure, #Civilian Impact, #Power Outage, #European Security</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijANBVV95cUxQcHd4SENSbEFHcVF1cjhLQl84ajJlc1lmR2dkOUw4X1V4eDZTaWVyRnBhOHplSDN1Y1hXWVlabk9MUW9HRFNtbDZwLW9Ob1I2UFVVNkhjZHRUeVZod0w0QktZUFg5d1BFb19HaFphT05IWF9qSy1VbmZfb2hHenFFeUNNUjdoWDlNYXFQNU1RbzM2SVN6TXp0NW1tWXFzLVREN0RRSnFESzg0TkNaQmZqalNJSE5fYmpGcURGT1FhMGhrVVhOZ3dJVlZ2TjhQd05tZGJYZVNBTVRBNGtUMWtkVTZpaXlVMlVEaFJ1a192LXVsLWZyWmZ0dWszOTBIaG9ySzFOOEV1NF9XalJ1dmJoMFB4UE91VDdmajZFdW9KcEdsYnlNUi14RnVKNm53dFEyZU5UaHQtY0hIcjU4Z2xBRk00V3RLekRjeENCQmFJMkc3VzZrdkNYM3pWS0N4Wm9ZOE5yV2NmM1FkU011TkNpR3ZmYjJhSEdlb09oeG5mSWZJWTF1Q0tieEdPNzA?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">孔子没说的那一半</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">2026 年 12 月 21 日，22 岁的华为财经员工许艺馨在深圳员工宿舍坠亡</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月30日 16:09</div>
+            <p class="summary">2026 年 12 月 21 日，22 岁的华为财经员工许艺馨在深圳员工宿舍坠亡；12 月 25 日晚，深圳龙岗警方通报排除刑事案件可能，相关情况仍在调查中。这篇评论由此引出讨论：应届生进入职场后，如果反馈系统失灵、离开的代价太高，会面临怎样的处境。</p><div class="blk"><span class="lbl">影响</span>「事件背景」 许艺馨是香港中文大学（深圳）会计学专业 2026 届毕业生，2026 年 9 月入职华为财经，定级 14A，事发时仍在试用期。她的家人和朋友公开了她生前的备忘录与聊天记录，指控其带教长期打压她；这些说法属于单方陈述，调查尚无结论。相关话题一度冲上微博热搜，并衍生出“买咖啡缓和关系却无人敢收”等未见可靠证实的细节。
+「直接影响」 评论援引数据称，11 月 16 至 24 岁城镇青年（不含在校生）失业率为 16.7%，是同期全国城镇调查失业率的三倍多，而整理资料、核对数据等入门岗位正被 AI 取代；对大厂祛魅快、摆脱依赖慢的应届生，承受的是“退出即清零”的现实压力。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.indiatimes.com/trending/who-was-xu-yixin-22-year-old-cuhk-shenzhen-graduate-dies-three-months-after-joining-huawei-father-alleges-workplace-bullying/articleshow/137038884.html" target="_blank" rel="noopener">Who was Xu Yixin? 22-year-old CUHK-Shenzhen graduate dies ...</a></li><li><a href="https://www.thestandard.com.hk/china/article/352328/Young-Huawei-employee-dies-in-apparent-fall-amid-family-allegations-of-workplace-bullying" target="_blank" rel="noopener">Young Huawei employee dies in apparent fall amid family ...</a></li><li><a href="https://www.chinadaily.com.cn/a/202612/26/WS6b2fb07be4b03ebf851a48f0.html" target="_blank" rel="noopener">Investigation ongoing after woman falls to her death in Shenzhen</a></li><li><a href="https://www.dimsumdaily.hk/22-year-old-huawei-finance-employee-dies-in-fall-from-24th-floor-of-company-dormitory-in-shenzhen/" target="_blank" rel="noopener">22-year-old Huawei finance employee dies in fall from 24th ...</a></li><li><a href="https://tradingeconomics.com/china/youth-unemployment-rate" target="_blank" rel="noopener">China Youth Unemployment Rate - TRADING ECONOMICS</a></li><li><a href="https://tradingeconomics.com/china/youth-unemployment-rate/news/610925" target="_blank" rel="noopener">China Youth Jobless Rate Falls to 16.7% in November</a></li><li><a href="https://www.theguardian.com/business/2026/jul/13/china-graduate-glut-young-people-job-market-tech-ai" target="_blank" rel="noopener">China’s graduate glut: millions enter a job market with ...</a></li></ul></div>
+            <div class="tags">#华为, #职场霸凌, #青年失业, #AI就业冲击, #企业责任</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918605.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">大理通报女孩精神病院住院期间被猥亵：嫌疑人被公诉，多人被问责</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">云南大理官方通报，一名女孩在大理州第二人民医院住院期间被猥亵，嫌疑人已被依法提起公诉，涉事医院院长、民警等被立案审查</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 澎湃热榜 · 12月30日 23:00</div>
+            <p class="summary">云南大理官方通报，一名女孩在大理州第二人民医院住院期间被猥亵，嫌疑人已被依法提起公诉，涉事医院院长、民警等被立案审查。</p><div class="blk"><span class="lbl">影响</span>「事件背景」 据通报，童某某（2011 年 12 月生）于 2025 年 10 月 4 日至 11 月 4 日在大理州第二人民医院住院，家属申请不留院陪护并签署声明书。2025 年 11 月 3 日其母报警；此前警方曾按治安案件对嫌疑人行政拘留 15 日，女童母亲提出异议，大理州随后成立多部门联合调查组。
+「问责与影响」 官方通报认定警方未及时、全面审查证据，共 16 人被追责，精神专科医院未成年人住院看护和基层受案审查成为问责焦点。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.toutiao.com/article/7725044285795566141/" target="_blank" rel="noopener">云南大理通报“女孩在精神病专科医院住院期间被猥亵”事件：多人被追责...</a></li><li><a href="https://mobile.bjd.com.cn/pages/article/detail?id=s6b34cb6ee4b039a8e2f57210" target="_blank" rel="noopener">云南大理通报“女孩在精神病专科医院住院期间被猥亵”事件</a></li><li><a href="https://baike.baidu.com/item/2025%E5%B9%B4%E5%A4%A7%E7%90%86%E5%A5%B3%E7%AB%A5%E4%BD%8F%E9%99%A2%E8%A2%AB%E7%8C%A5%E4%BA%B5%E4%BA%8B%E4%BB%B6/70023584" target="_blank" rel="noopener">2025年大理女童住院被猥亵事件 - 百度百科</a></li><li><a href="https://news.qq.com/rain/a/20261230A0FJYA00" target="_blank" rel="noopener">“13岁女孩在精神病院被猥亵”，云南大理通报：16人被追责</a></li><li><a href="https://feng.ifeng.com/c/8zHZu7x810t" target="_blank" rel="noopener">云南大理通报“女孩在精神病专科医院住院期间被猥亵”事件</a></li></ul></div>
+            <div class="tags">#性侵案件, #医疗安全, #公职人员问责, #大理, #社会热点</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.thepaper.cn/newsDetail_forward_34815844" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">《反间谍法实施条例》公布，2027 年 2 月 1 日起施行</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">国务院总理李强签署国务院令，公布《中华人民共和国反间谍法实施条例》，自 2027 年 2 月 1 日起施行</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月30日 11:46</div>
+            <p class="summary">国务院总理李强签署国务院令，公布《中华人民共和国反间谍法实施条例》，自 2027 年 2 月 1 日起施行。条例共 6 章 46 条，明确了反间谍工作的总体要求。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 据央视新闻报道，条例明确反间谍工作坚持党中央集中统一领导，坚持总体国家安全观，实行集中统一、高效权威的领导体制。联合早报报道称，条例细化了间谍和危害国家安全行为的认定，并涉及人工智能、无人航空器相关情形。
+「直接影响」 条例施行后，境内企业、科研机构、涉外人员及公民涉及国家安全的行为将适用新规。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.cctv.com/2026/12/30/ARTInWQFaaPoDqcmNzAUzsXY261230.shtml" target="_blank" rel="noopener">《中华人民共和国反间谍法实施条例》公布 自2027年2月1日起施行_新闻...</a></li></ul></div>
+            <div class="tags">#反间谍法实施条例, #国家安全, #行政法规, #法治建设, #涉外营商环境</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-30/10757481.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">拓竹 CEO 陶冶回应竞业纠纷，晒出涉及 202 家企业的竞业协议</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">12 月 30 日晚，拓竹科技 CEO 陶冶在知乎回应大疆前员工跳槽引发的竞业限制纠纷，并晒出自己当年在大疆签署的竞业协议…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 界面新闻 · 12月30日 15:17</div>
+            <p class="summary">12 月 30 日晚，拓竹科技 CEO 陶冶在知乎回应大疆前员工跳槽引发的竞业限制纠纷，并晒出自己当年在大疆签署的竞业协议，称名单涉及 202 家企业，“不做解读”供外界评判。他还指控大疆自由定义“竞争”以扩大竞业限制的追查范围，并雇佣水军影响网络讨论。</p><div class="blk"><span class="lbl">影响</span>此案直接影响涉事前员工的职业选择与赔偿负担，也关系到硬科技行业人才流动和竞业限制的合规边界。</div><div class="blk"><span class="lbl">舆论与讨论</span>这场争论的核心在于竞业限制是否被泛化为限制工程师流动的工具；目前大疆与拓竹各执一词，多项指控仍待独立核实。</div><div class="cmt"><span class="cmt-who">官方/当事方回应 · 拓竹 CEO 陶冶（知乎发文）</span><span class="cmt-txt">大疆试图通过自由定义“竞争”决定员工如何选择职业路径，本轮“竞业扩大化追捕”不止拓竹，只是拓竹创始人敢站出来反抗。</span></div><div class="cmt"><span class="cmt-who">官方/当事方回应 · 拓竹 CEO 陶冶（知乎发文）</span><span class="cmt-txt">自己 2012 年进入大疆、2020 年出来创业，此次晒出当年协议“不做解读”，并指责大疆组织大量账号影响网络讨论。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.10jqka.com.cn/20261229/c683383473.shtml" target="_blank" rel="noopener">大疆诉前员工竞业限制案未了局，拓竹称将支持员工上诉</a></li><li><a href="https://www.toutiao.com/article/7724333157842993727/" target="_blank" rel="noopener">大疆竞业限制纠纷后续：拓竹科技回应将承担涉事员工相应的经济负担</a></li><li><a href="https://news.10jqka.com.cn/20261228/c683319905.shtml" target="_blank" rel="noopener">大疆竞业纠纷仲裁出炉：三名前员工被认定违约 取证合法性与“名单泛化”...</a></li><li><a href="http://www.legaldaily.com.cn/Company/content/2026-12/28/content_9516120.html" target="_blank" rel="noopener">大疆竞业限制纠纷迎仲裁结果：取证目的及手段正当，竞业限制协议合法...</a></li><li><a href="https://www.163.com/digi/article/LF7R1P7J001680P9.html" target="_blank" rel="noopener">大疆竞业案仲裁落槌：前员工违约事实认定，竞业协议合法有效|仲裁委|...</a></li><li><a href="https://www.stcn.com/article/detail/4397870.html" target="_blank" rel="noopener">大疆竞业纠纷仲裁出炉：三名前员工被认定违约 取证合法性与“名单泛化”...</a></li><li><a href="https://www.sohu.com/a/1122055762_121423427" target="_blank" rel="noopener">拓竹CEO陶冶回应大疆竞业纠纷 晒出竞业协议称名单涉202家企业</a></li><li><a href="https://www.iyiou.com/briefing/202612311953716" target="_blank" rel="noopener">大疆竞业协议曝光：202家企业在列，拓竹科技CEO陶冶晒协议反击前东家“...</a></li><li><a href="https://www.163.com/dy/article/LFEHTC9405317R9M.html" target="_blank" rel="noopener">大疆和拓竹这事儿，拓竹创始人陶冶亲自下场开喷了|竞业|无人机|大疆创...</a></li></ul></div>
+            <div class="tags">#竞业限制, #大疆, #拓竹科技, #科技行业劳动纠纷, #知乎讨论</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.jiemian.com/article/15507413.html" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">个人消费贷贴息延长落地，2027 年首批“国补”资金下达</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">东方财富“今日数据精选”汇总，个人消费贷款财政贴息政策已明确延长，2027 年第一批“国补”资金下达…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月30日 20:19</div>
+            <p class="summary">东方财富“今日数据精选”汇总，个人消费贷款财政贴息政策已明确延长，2027 年第一批“国补”资金下达，六大商业银行就落实六部门通知集体发声。多项动向共同指向财政金融协同扩大内需。</p><div class="blk"><span class="lbl">影响</span>六部门 12 月 29 日发布通知，自 2027 年 1 月 1 日起延续并优化实施财政金融协同促内需政策，涉及中小微企业贷款贴息、设备更新贷款贴息、服务业经营主体贷款贴息等，直接关系到居民消费和大额设备更新相关行业的融资成本。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://dfjrjgj.hunan.gov.cn/dfjrjgj/jrbk/jrzs/202603/t20260313_33933419.html" target="_blank" rel="noopener">2026年3月15日|政策法规通：2026个人消费贷贴息政策优化升级</a></li><li><a href="https://mdj.gov.cn/mdjsrmzf/c100097/202602/1037042/files/%E8%B4%A2%E6%94%BF%E9%83%A8+%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C+%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1%E6%80%BB%E5%B1%80%E5%85%B3%E4%BA%8E%E4%BC%98%E5%8C%96%E5%AE%9E%E6%96%BD%E4%B8%AA%E4%BA%BA%E6%B6%88%E8%B4%B9%E8%B4%B7%E6%AC%BE%E8%B4%A2%E6%94%BF%E8%B4%B4%E6%81%AF%E6%94%BF%E7%AD%96%E6%9C%89%E5%85%B3%E4%BA%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5%EF%BC%88%E8%B4%A2%E9%87%91%E3%80%942026%E3%80%951%E5%8F%B7%EF%BC%89.pdf" target="_blank" rel="noopener">财政部 中国人民银行文件 金融监管总局</a></li><li><a href="https://www.creditchina.gov.cn/toutiaoxinwen/202602/t20260203_474045.html" target="_blank" rel="noopener">【三部门：个人消费贷贴息政策加快落地】_信用中国</a></li><li><a href="https://news.qq.com/rain/a/20261230A0HYCV00" target="_blank" rel="noopener">400亿元！2027年第一批国补资金已下达 买这些消费品有补贴</a></li><li><a href="https://www.stdaily.com/web/gdxw/2026-12/30/content_638448.html" target="_blank" rel="noopener">890亿元！2027年第一批“国补”资金已下达</a></li><li><a href="https://www.gov.cn/lianbo/202612/content_7089974.htm" target="_blank" rel="noopener">明年起财政金融协同促内需政策延续并优化__中国政府网</a></li><li><a href="https://www.chinanews.com.cn/cj/2026/12-29/10756805.shtml" target="_blank" rel="noopener">中国六部门：延续并优化实施财政金融协同促内需政策</a></li></ul></div>
+            <div class="tags">#消费贷贴息, #国补, #扩大内需, #财政金融政策, #宏观数据</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GZkdUcV9PRDZwQ240SWJzUGNCYXVzWVJrOHc4cUF2cGxIRVVETS1hQTlxNk9HWUhMdEtPZE5IdlpsbG5HcU41eUhyRkhFVzhodUlVbE5EQkRGU2MxcFFLRA?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">工商银行完成 A 股定增，募资净额约 999.7 亿元、财政部持股升至 32.26%</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">工商银行宣布完成向特定对象发行 A 股，募集资金净额约 999.7 亿元</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月30日 11:10</div>
+            <p class="summary">工商银行宣布完成向特定对象发行 A 股，募集资金净额约 999.7 亿元；发行完成后，财政部持股比例升至 32.26%。</p><div class="blk"><span class="lbl">背景</span>发行前财政部持有该行约 31.14%股份；此次共新增约 105.49 亿股 A 股，发行价为 9.48 元/股，其中财政部认购约 73.84 亿股，认购金额 700 亿元，募集资金全部用于补充核心一级资本，也就是银行吸收损失能力最强的资本。</div><div class="blk"><span class="lbl">影响</span>据独立报道，这是六大国有银行本轮资本补充的收官环节：此前四家大型银行已于 2025 年完成注资；高盛分析认为，此类注资提升了银行资本充足率，但并未显著加快贷款增长。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.sina.com.cn/stock/zqgd/2026-12-30/doc-inkfxmke0780968.shtml" target="_blank" rel="noopener">工商银行：完成A股发行，募资净额约999.7亿元_新浪财经_新浪网</a></li><li><a href="https://finance.sina.cn/2026-12-30/detail-inkfxmke0756239.d.html?vt=4" target="_blank" rel="noopener">工商银行：财政部认购定增股份 持股比例升至32.26%|A股|控制权|要约|...</a></li><li><a href="https://bank.eastmoney.com/a/202612303968209088.html" target="_blank" rel="noopener">工商银行：财政部持股比例由31.14%升至32.26% _ 东方财富网</a></li><li><a href="https://www.macrostream.ai/articles/6a9e14d01684520b2b7f4296" target="_blank" rel="noopener">China&#x27;s Banking Sector: Navigating the Second Wave of Capital ...</a></li><li><a href="https://news1.fr/news/china-icbc-agricultural-bank-260-billion-yuan-capital-december-2026" target="_blank" rel="noopener">ICBC and Agricultural Bank of China raise 260 billion yuan in ...</a></li></ul></div>
+            <div class="tags">#ICBC, #A-share issuance, #bank recapitalization, #China Ministry of Finance, #Chinese banks</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxObTVEX3pVOWFyTWo5d0UwYW5JVTRSN2FoeWtLNVJQUTFFcHk2MTRqV0xCRl9SQ0JmOUNmNGlIUXVmWE9DLVVoamxrN2RET0JNN19LS01JTzZuclFxd19BdTctTjBBQ0psOVk4QVZLeUZUS2FvZWhaeldaX0t2X1JpVGZNczFfRXluM1dJag?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">三井住友银行拟注资至多 57 亿美元控股印度耶斯银行</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据《华尔街日报》报道，日本三井住友银行计划将其印度分行与印度耶斯银行合并，并注资至多 57 亿美元，以取得耶斯银行控股权</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · WSJ Markets · 12月30日 11:09</div>
+            <p class="summary">据《华尔街日报》报道，日本三井住友银行计划将其印度分行与印度耶斯银行合并，并注资至多 57 亿美元，以取得耶斯银行控股权。</p><div class="blk"><span class="lbl">背景</span>三井住友银行已是耶斯银行最大股东；据路透社报道，这笔交易总价值最高达 75 亿美元，将成为印度迄今规模最大的跨境金融服务投资。</div><div class="blk"><span class="lbl">影响</span>据《金融时报》报道，这将是外资对印度银行的最大规模收购；交易完成后，三井住友银行对耶斯银行的持股将从 24.9%升至 62%，控制权转由日方掌握。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.reuters.com/world/india/japans-smbc-invest-57-bln-indias-yes-bank-take-majority-stake-2026-12-30/" target="_blank" rel="noopener">Japan&#x27;s SMBC set to invest up to $5.7 billion in India&#x27;s Yes ...</a></li><li><a href="https://timesofindia.indiatimes.com/business/india-business/yes-bank-approves-smbc-deal-to-hike-stake-to-62-through-rs-70k-crore-investment/articleshow/137167339.cms" target="_blank" rel="noopener">Yes Bank Smbc Investment: Yes Bank approves SMBC deal to hike ...</a></li><li><a href="https://www.ft.com/content/6cd08a58-e98e-4795-9ab3-cc37560d3ef0?syn-25a6b1a6=1" target="_blank" rel="noopener">Japan’s SMFG to take control of India’s Yes Bank in $5.7bn deal</a></li><li><a href="https://www.freemalaysiatoday.com/category/business/2026/12/30/japan-s-sumitomo-mitsui-to-take-control-of-india-s-yes-bank-in-us-5-7bil-deal" target="_blank" rel="noopener">Japan’s Sumitomo Mitsui to take control of India’s Yes Bank ...</a></li></ul></div>
+            <div class="tags">#banking, #M&amp;A, #India, #Japan, #cross-border finance</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.wsj.com/finance/banking/sumitomo-mitsui-to-take-control-of-indias-yes-bank-4f838dae?mod=rss_markets_main" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">“国家队”出手：中国诚通、中国国新累计增持约 1300 亿元</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">12 月 30 日，中国诚通与中国国新公告称，已累计增持约 1300 亿元中国股票资产，并表示坚定看好中国资本市场发展前景</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月30日 11:55</div>
+            <p class="summary">12 月 30 日，中国诚通与中国国新公告称，已累计增持约 1300 亿元中国股票资产，并表示坚定看好中国资本市场发展前景；同日国务院国资委明确支持中央企业股票回购增持。</p><div class="blk"><span class="lbl">背景</span>此前，两家公司提出将用好用足股票回购增持再贷款政策，加力支持科技类央企上市公司，而国资委同期明确支持央企股票回购增持并推动常态化稳市机制落地。</div><div class="blk"><span class="lbl">影响</span>约 1300 亿元增持资金重点投向战略性新兴产业和央企科技上市公司，为相关 A 股公司带来来自国有资本的增量买盘。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.eastmoney.com/a/202612313968490565.html" target="_blank" rel="noopener">中国诚通、中国国新同日公告： 加力支持央企科技上市公司 累计增持约...</a></li><li><a href="https://cj.sina.com.cn/articles/view/7095179294/1a6e7d81e06802x6gb" target="_blank" rel="noopener">中国国新、中国诚通通过股票回购增持再贷款合计向A股投入超1300亿元</a></li></ul></div>
+            <div class="tags">#China A-shares, #state-owned capital, #SASAC policy, #share buybacks, #market stabilization</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1zTzNnNVV0bnVnczlINlM4em8zVThXRVRIaXNZYzAzamdmN2FXWjdwQWlGX2pRTVUwb3N1NDhoLWNISEQzTUxlczhkX2J2MlMtaDBKY1N3MkRsWkRmT1o4eg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">工信部与市场监管总局赴比亚迪等车企和电池企业督导账期管理</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">12 月 30 日，工业和信息化部会同市场监管总局组织第三方机构专家赴比亚迪、赛力斯、上汽集团、欣旺达、中创新航等企业…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月30日 15:17</div>
+            <p class="summary">12 月 30 日，工业和信息化部会同市场监管总局组织第三方机构专家赴比亚迪、赛力斯、上汽集团、欣旺达、中创新航等企业，开展优化账期管理专题督导调研。</p><div class="blk"><span class="lbl">背景</span>据工信部通报，此次现场督导重点核查企业的货款支付方式、管理机制和实际付款周期，并督促其及时支付供应商账款、规范账期管理。</div><div class="blk"><span class="lbl">影响</span>2025 年 6 月《保障中小企业款项支付条例》施行后，17 家重点车企承诺供应商账期不超过 60 天；据媒体在 2026 年 9 月基于 14 家上市车企财报所作的估算，没有一家达标，最长账期达 280 天，而 31 家动力和储能电池上市公司 2025 年年报的平均应付账款周转天数也超过 97 天，供应商回款快慢直接决定这些中小企业的现金流。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.thepaper.cn/newsDetail_forward_34815969" target="_blank" rel="noopener">工信部：组织第三方机构专家赴比亚迪、上汽集团、欣旺达等企业，开展...</a></li><li><a href="https://www.ithome.com/1/049/884.htm" target="_blank" rel="noopener">工信部会同市场监管总局赴比亚迪、赛力斯、上汽、欣旺达、中创新航等...</a></li><li><a href="https://www.huxiu.com/article/4891734.html" target="_blank" rel="noopener">汽车公司承诺“60天账期”一年后，财报显示没有一家能够达标</a></li><li><a href="https://www.guancha.cn/qiche/2026_07_01_822241.shtml" target="_blank" rel="noopener">60天供应商账期治理，由整车企业延伸至电池行业</a></li></ul></div>
+            <div class="tags">#China policy, #auto industry, #battery supply chain, #payment terms, #regulatory supervision</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBNTHl2RlUydS00U3VyeUJCLWtjZ3lHTXAxZzdTajlJVHVMb3hYUmtMQVMyNWdzODBhX1dqbkdrajBWV1BLSjNtbVB0X0tKZXRwaGxBeVVMWkItaERiMmZLUA?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">NSA 点名 P-256 类与 Ed25519 易受 AI 辅助发现影响，呼吁加快 PQC 迁移</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">美国国家安全局（NSA）周三公开列出了其认为易受新型 AI 辅助密码分析发现影响的密码算法…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月30日 22:30</div>
+            <p class="summary">美国国家安全局（NSA）周三公开列出了其认为易受新型 AI 辅助密码分析发现影响的密码算法，其中包括基于 P-256 的算法和 Ed25519，并敦促相关机构加快摆脱这些算法、转向抗量子密码（PQC）标准。路透社记者 Raphael Satter 报道称，这一表态出现在数周猜测之后。不过，当前可获得的报道摘要被截断，未给出具体攻击方法、受影响参数范围、严重程度评估或迁移时间表，因此目前无法从中核实这些算法是否已被实际破解，或只是被判定为风险。</p><div class="blk"><span class="lbl">背景</span>这并非孤立表态：12 月初，NSA 已要求企业加快向抗量子密码迁移，称 AI 实验室取得的密码学发现可能影响量子环境下的安全；随后一批美国科技公司也罕见地联名呼吁尽快采用“先进加密”（tool-2-2、tool-2-4）。另有报道称，NSA 是在 AI 实验室披露新的密码学发现后点名 P-256 与 X25519 的（tool-2-5）。Horizon 12 月 29 日的日报曾报道，OpenSSH 10.7 把版本内大量修复描述为对“古典密码学不确定性”的初步回应，并特别提及有限域密码学和 256 位素数域上的椭圆曲线密码学（tool-1-1）。</div><div class="blk"><span class="lbl">影响</span>对仍在 TLS、数字签名等环节使用基于 P-256 的曲线和 Ed25519 的组织来说，NSA 的这一公开定性意味着，相关迁移需要从长期规划中提上日程，进入清点和排期阶段。替换为 PQC 或混合方案，不仅涉及协议与证书链，还涉及客户端、服务端与硬件加速支持的兼容性，因此需要在切换前完成算法使用面清点和双栈过渡安排。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.openssh.org/releasenotes.html" target="_blank" rel="noopener">2026-12-29 — OpenSSH 10.7 发布：大量安全修复并回应古典密码学不确定性</a></li><li><a href="https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html" target="_blank" rel="noopener">NSA urges post-quantum cryptography shift after AI discovery</a></li><li><a href="https://www.reuters.com/business/retail-consumer/us-tech-companies-tell-organizations-migrate-advanced-encryption-as-soon-2026-12-03/" target="_blank" rel="noopener">NSA and Big Tech sound alarm over AI threat to encryption</a></li><li><a href="https://hackernoon.com/nsa-flags-p-256-and-x25519-after-ai-labs-disclose-cryptography-discoveries" target="_blank" rel="noopener">NSA Flags P-256 and X25519 After AI Labs Disclose ...</a></li></ul></div>
+            <div class="tags">#cryptography, #post-quantum cryptography, #cybersecurity, #NSA, #AI-assisted discovery</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261230/p32#a261230p32" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">Ladybird 发布 Windows Alpha 构建</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Ladybird 发布 Windows alpha 构建…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · frabjoused · 12月30日 16:50 · <a href="https://news.ycombinator.com/item?id=51120999">社区讨论</a></div>
+            <p class="summary">Ladybird 发布 Windows alpha 构建，使这款从零自研、独立于 Chromium 的浏览器引擎首次提供官方 Windows 预览版。该版本面向愿意试用未稳定软件的早期用户，功能与稳定性仍需后续打磨。</p><div class="blk"><span class="lbl">背景</span>Ladybird 是一个从零编写渲染引擎的开源浏览器项目，目标是提供不依赖 Chromium 或 Firefox 的独立实现。它目前以 alpha 形式分发，Windows 构建扩大了可试用该引擎的平台范围。</div><div class="blk"><span class="lbl">影响</span>对 Windows 上的早期采用者而言，此前只有非官方 Windows 构建可供尝试，现在可直接获取官方 alpha 构建；不过官方仍将其定位为 alpha，尚不能视为稳定版或主流浏览器替代品。</div><div class="blk"><span class="lbl">舆论与讨论</span>社区整体对 Ladybird 的技术路线和“不靠默认搜索协议等变现”的立场表示兴奋，但也有早期测试者指出其在重负载网页和 WebAssembly 场景下仍落后于 Chrome。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">认为 Ladybird 是目前少有的适合嵌入的非 Chromium 引擎，性能好、运行时小、API 与许可证合适，预期未来会出现基于它的 Electron 或 Tauri 方案。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">在 macOS 上试用发现部分重度 canvas 网站略慢于 Chrome，某个重度 WebAssembly 乐器延迟多约 50–100 毫秒，但作为从零写起的独立浏览器仍令人印象深刻；随后确认已有可用的 uBlock Origin 扩展。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">希望 2027 年成为 Ladybird 被广泛采用的一年，并特别认可其“没有默认搜索交易、加密代币或其他用户变现”的承诺。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://ladybird.org/posts/windows-alpha/" target="_blank" rel="noopener">Ladybird is now available for Windows - Ladybird</a></li><li><a href="https://github.com/ElRobaMichis/ladybird-browser-windows" target="_blank" rel="noopener">GitHub - ElRobaMichis/ladybird-browser-windows: Unofficial ...</a></li></ul></div>
+            <div class="tags">#browser engines, #Ladybird, #open source, #Windows, #software engineering</div>
+            <div class="actions">
+              <a class="btn-link" href="https://ladybird.org/posts/windows-alpha/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">USB-C 兼容性问题与线缆检测工具</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">这篇技术解析聚焦 USB-C 生态中的合规与线缆能力识别陷阱，涉及不合规充电器和设备、电阻配置问题…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · speckx · 12月30日 17:21 · <a href="https://news.ycombinator.com/item?id=51121362">社区讨论</a></div>
+            <p class="summary">这篇技术解析聚焦 USB-C 生态中的合规与线缆能力识别陷阱，涉及不合规充电器和设备、电阻配置问题，以及用于判断线缆能力的调试工具。讨论区补充了具体表现：部分廉价 USB-C 设备无法从符合 USB Power Delivery 的充电器取电，并推荐了 macOS 的 whatcable 与 Linux 的 usbeehive 等检测项目。文章属于技术解释，并非新标准发布或产品变更。</p><div class="blk"><span class="lbl">背景</span>USB-C 只是物理接口形态，实际供电需要设备与充电器通过 USB Power Delivery 协商，线缆本身也分为不同的供电和数据传输能力等级；因此接口相同并不保证可以互换。</div><div class="blk"><span class="lbl">影响</span>对希望只带一套 USB-C 线缆的用户，兼容性仍取决于设备是否遵守相关电阻与 PD 规范以及线缆能力。排查时可借助 whatcable 或 usbeehive 识别线缆，遇到拒绝 PD 充电的设备则可用 USB-A 转 USB-C 线绕行。</div><div class="blk"><span class="lbl">舆论与讨论</span>讨论整体欢迎 USB-C 统一接口带来的便利，但集中抱怨不合规设备造成的充电兼容问题，并希望有工具和登记表来判断线缆与设备能力。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">不少廉价 USB-C 设备无法从符合 PD 的充电器取电，可能是因为只与同样不合规的充电器测试过，根源在两个电阻；其绕行方案是携带一根 USB-A 转 USB-C 短线。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">推荐用 macOS 的 whatcable 和 Linux 上的 Rust 项目 usbeehive 查看已插入线缆的能力，后者还有 GNOME 扩展 usbee。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">希望有一个可按型号查询 USB-C 及其他重要标准合规性的公开登记表。</span></div>
+            <div class="tags">#USB-C, #USB Power Delivery, #hardware interoperability, #charging standards, #consumer electronics</div>
+            <div class="actions">
+              <a class="btn-link" href="https://chuck.is/usb-c/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">纽约时报：SpaceX 被指秘密用 Anthropic 模型训练 Grok 逾一年</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">《纽约时报》援引匿名信源报道称，SpaceX 的工程师在一年多时间里秘密使用 Anthropic 的 AI 模型来训练其…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月30日 15:45</div>
+            <p class="summary">《纽约时报》援引匿名信源报道称，SpaceX 的工程师在一年多时间里秘密使用 Anthropic 的 AI 模型来训练其 Grok 聊天机器人。Anthropic 发现并提出异议后，SpaceX 切断了本公司员工以及 Tesla 员工对 Anthropic 模型的访问权限。报道没有披露使用的是哪些具体模型、调用方式、训练数据规模或时间线，相关说法也尚未得到公开证实。</p><div class="blk"><span class="lbl">背景</span>转述该报道的路透社称，Anthropic 提出异议后，SpaceX 在“上月”切断了上述访问权限；The Decoder 的转述则把涉事模型点名为 Anthropic 的 Claude，并称这种使用持续了一年多。Electrek 报道称，Tesla 因此有数天无法访问 Claude。此前在 12 月 8 日，《纽约时报》还曾起诉 SpaceX 的 AI 部门未经授权使用其新闻文章开发 AI。</div><div class="blk"><span class="lbl">影响</span>报道显示，被切断访问权限的人员除了 SpaceX 员工，还包括其旗下 Tesla 的员工；这说明模型供应商可以在提出异议后直接停止下游公司获取模型的访问权限，而受影响方的人员也会同时被切断访问。报道未说明被切断的是哪些账号或接口、是否已有恢复安排，也未提及替代方案。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html" target="_blank" rel="noopener">How Elon Musk Copied Anthropic’s A.I. and Got Caught</a></li><li><a href="https://finance.yahoo.com/technology/ai/articles/spacex-covertly-used-anthropic-ai-165400431.html?fr=sycsrp_catchall" target="_blank" rel="noopener">SpaceX covertly used Anthropic AI to train Grok, New York ...</a></li><li><a href="https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/" target="_blank" rel="noopener">Tesla lost access to Claude after SpaceX used it to train ...</a></li><li><a href="https://www.explainx.ai/blog/spacex-trained-grok-on-claude-nyt-anthropic-complained-claimed-vs-verified-december-2026" target="_blank" rel="noopener">SpaceX Trained Grok on Claude? NYT Report Explained ...</a></li><li><a href="https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html" target="_blank" rel="noopener">The New York Times Sues SpaceX’s A.I. Unit for Copyright ...</a></li></ul></div>
+            <div class="tags">#AI, #Anthropic, #Grok, #model training, #tech industry</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261230/p26#a261230p26" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">FBI 调查谷歌 Gemini 4 模型代码失窃案</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">《金融时报》援引知情人士报道，FBI 正在调查一起针对谷歌的网络攻击：黑客从谷歌新发布的 Gemini 4…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · The Verge · 12月30日 14:28</div>
+            <p class="summary">《金融时报》援引知情人士报道，FBI 正在调查一起针对谷歌的网络攻击：黑客从谷歌新发布的 Gemini 4 Hydrogen 和 Gemini 4 Carbon 模型中窃取了代码，谷歌正配合调查。报道没有确认被盗代码的具体范围，也没有证实是否涉及模型权重或其他资产。在缺乏细节的情况下，X 和 Reddit 上已出现“模型权重可能被盗”的猜测，但该说法未获证实。</p><div class="blk"><span class="lbl">背景</span>《金融时报》报道称，谷歌本周二披露了这起入侵并主动向 FBI 报告；The Verge 此前的报道则将源头指向谷歌的 AI 测试环境。该报道还把 Gemini 4 Carbon 描述为在网络安全、编程和科学推理方面具备先进能力的模型。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54?syn-25a6b1a6=1" target="_blank" rel="noopener">FBI investigates theft of Google’s state of the art AI model</a></li><li><a href="https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft" target="_blank" rel="noopener">FBI investigates theft of Google’s Gemini code, Financial ...</a></li><li><a href="https://www.aol.com/articles/report-fbi-investigating-hacking-theft-224035000.html" target="_blank" rel="noopener">REPORT: FBI Investigating Hacking Theft Of Proprietary Code ...</a></li></ul></div>
+            <div class="tags">#AI security, #Google Gemini, #cybersecurity, #IP theft, #law enforcement investigation</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-19">
+          <summary>
+            <div class="card-head">
+              <span class="num">19</span>
+              <span class="title">《Dreams on a Pillow》：巴勒斯坦开发者称发行商与投资人视当地为“高风险战区”</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">巴勒斯坦开发者 Rasheed Abueideh 用了近十年时间推进以“Nakba”（1948 年巴勒斯坦人流离失所）为题…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · PocketGamer.biz · 12月30日 12:00</div>
+            <p class="summary">巴勒斯坦开发者 Rasheed Abueideh 用了近十年时间推进以“Nakba”（1948 年巴勒斯坦人流离失所）为题材的游戏《Dreams on a Pillow》，如今已“比以往任何时候都更接近完成”。这位常驻纳布卢斯的创意总监表示，发行商与投资人往往把巴勒斯坦视作风险叠加的战区，令融资与发行长期受阻；他此前以 2016 年获奖作品《Liyla and the Shadows of War》为人所知。</p><div class="blk"><span class="lbl">背景</span>《Dreams on a Pillow》是一款 2.5D 潜行游戏，讲述一名女性在 Nakba 期间逃离家园的故事，计划先在 Windows 推出，后续再登陆主机。项目 2025 年初通过众筹平台 LaunchGood 筹得 240,502 美元，超过 194,800 美元的目标，并于 2026 年 5 月进入全面制作阶段。</div><div class="blk"><span class="lbl">影响</span>这一案例折射出冲突地区开发者的现实困境：当传统发行商与资本因地缘风险回避时，众筹与社群支持往往成为项目能否继续推进的关键。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/Dreams_on_a_Pillow" target="_blank" rel="noopener">Dreams on a Pillow - Wikipedia</a></li><li><a href="https://www.gamedeveloper.com/production/dreams-on-a-pillow-raises-240-000-to-spotlight-two-decades-of-untold-palestinian-history-" target="_blank" rel="noopener">Dreams on a Pillow raises $240,000 to spotlight &#x27;two decades ...</a></li><li><a href="https://www.thenationalnews.com/arts-culture/2026/05/15/nakba-inspired-palestinian-game-dreams-on-a-pillow-enters-full-production/" target="_blank" rel="noopener">Nakba-inspired Palestinian game Dreams on a Pillow enters ...</a></li></ul></div>
+            <div class="tags">#indie games, #Palestine, #game funding, #developer profile, #Nakba</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.pocketgamer.biz/dreams-on-a-pillows-rasheed-abueideh-publishers-and-investors-often-see-palestine-as-a-war-zone-with-multiple-risks/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-20">
+          <summary>
+            <div class="card-head">
+              <span class="num">20</span>
+              <span class="title">《原子之心》CEO 专访：从被疑“诈骗”到押注 60 人新作 The CUBE</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">Mundfish 创始人兼 CEO Robert Bagratuni 在专访中回顾《原子之心》从被质疑“只做假预告”到…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 游研社 · 12月30日 16:00</div>
+            <p class="summary">Mundfish 创始人兼 CEO Robert Bagratuni 在专访中回顾《原子之心》从被质疑“只做假预告”到 2023 年正式发售的历程，并提到系列第四部、也是最后一部 DLC《血染水晶》已于今年 4 月推出。他同时解释了团队为何在单机成功后转向支持 60 人共享世界的买断制 RPG 射击新作《The CUBE》。</p><div class="blk"><span class="lbl">背景</span>Mundfish 早年以 VR 游戏《苏维埃月亮公园 VR》起家，2018 年该项目停止更新、团队转向《原子之心》[tool-1-1]；新作《The CUBE》则是《原子之心》世界观下的共享世界 RPG 射击游戏，Steam 页面已上线但尚未公布发售日[tool-2-1][tool-2-3]。</div><div class="blk"><span class="lbl">影响</span>对玩家而言，系列大故事将先由《The CUBE》承接、再由《原子之心 2》展开；对独立团队而言，这是从单机爆款跨向大规模共享世界玩法的一次关键试验。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.uploadvr.com/soviet-lunapark-vr-cancelled-atomic-heart/" target="_blank" rel="noopener">Soviet Lunapark VR Cancelled As Dev Doubles Down On Atomic Heart</a></li><li><a href="https://www.techpowerup.com/355711/the-game-awards-reveals-atomic-heart-the-cube-gameplay-new-fps-with-puzzle-platformer-elements" target="_blank" rel="noopener">The Game Awards Reveals Atomic Heart The Cube Gameplay: New ...</a></li><li><a href="https://store.steampowered.com/app/3230430/Atomic_Heart_The_CUBE/" target="_blank" rel="noopener">Atomic Heart: The CUBE on Steam</a></li></ul></div>
+            <div class="tags">#原子之心, #Mundfish, #游戏访谈, #独立游戏开发, #游戏行业</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.yystv.cn/p/14831" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-21">
+          <summary>
+            <div class="card-head">
+              <span class="num">21</span>
+              <span class="title">机核开播《中国单机游戏 30 年》：从 80 年代记忆讲到《神鹰突击队》</span>
+              <span class="score">6.0</span>
+            </div>
+            <div class="oneliner">机核上线播客《中国单机游戏 30 年》第一期，由火狼、白广大回顾上世纪 80 年代中国孩子在计算机起步阶段玩什么…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月30日 13:00</div>
+            <p class="summary">机核上线播客《中国单机游戏 30 年》第一期，由火狼、白广大回顾上世纪 80 年代中国孩子在计算机起步阶段玩什么，以及哪些人通过模仿、跟随尝试制作国产游戏。节目以金盘电子与杨南征的《神鹰突击队》为后续里程碑，开启 30 年系列回顾。</p><div class="blk"><span class="lbl">背景</span>公开资料显示，《神鹰突击队》由金盘公司于 1994 年发行，是一款 PC 平台模拟飞行空战游戏，被称为中国大陆首款自主研发的原创电子游戏；其制作者杨南征也被视为中国游戏业早期代表人物。</div><div class="blk"><span class="lbl">影响</span>对玩家和从业者来说，这期节目补上国产单机在《神鹰突击队》之前的“前史”，把早期模仿、跟随的路径放回 80 年代的技术与社会语境中。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://zh.wikipedia.org/wiki/%E7%A5%9E%E9%B9%B0%E7%AA%81%E5%87%BB%E9%98%9F" target="_blank" rel="noopener">神鹰突击队 - 维基百科，自由的百科全书</a></li><li><a href="https://zhuanlan.zhihu.com/p/2056993383369945375" target="_blank" rel="noopener">中国游戏口述史03：金盘往事（上） - 知乎</a></li><li><a href="https://baike.baidu.com/item/%E7%A5%9E%E9%B9%B0%E7%AA%81%E5%87%BB%E9%98%9F/6321588" target="_blank" rel="noopener">神鹰突击队（金盘公司在1994年发行的游戏）_百度百科</a></li></ul></div>
+            <div class="tags">#Chinese game industry, #Gaming history, #Podcast, #Retro gaming, #Gcores</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/radios/221877" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
