@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2026-12-30 晚报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2026-12-30 晚报</h1>
+    </div>
+    <div class="sub">从 562 条内容中精选 22 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2026-12-30-pm.html" selected>2026-12-30 晚报</option><option value="2026-12-30-daily.html" >2026-12-30 每日早报</option><option value="2026-12-30-am.html" >2026-12-30 早报</option><option value="2026-12-29-pm.html" >2026-12-29 晚报</option><option value="2026-12-29-daily.html" >2026-12-29 每日早报</option><option value="2026-12-29-am.html" >2026-12-29 早报</option><option value="2026-12-28-pm.html" >2026-12-28 晚报</option><option value="2026-12-28-daily.html" >2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option><option value="2026-12-25-daily.html" >2026-12-25 每日早报</option><option value="2026-12-25-am.html" >2026-12-25 早报</option><option value="2026-12-24-pm.html" >2026-12-24 晚报</option><option value="2026-12-24-am.html" >2026-12-24 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">中俄在联合国谴责美国空袭古巴，古特雷斯指美方违反国际法</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">美国于周一（12 月 28 日）对古巴发动空袭，最新卫星影像显示首都哈瓦那港内的造船厂受损</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · BBC中文 · 12月30日 04:14</div>
+            <p class="summary">美国于周一（12 月 28 日）对古巴发动空袭，最新卫星影像显示首都哈瓦那港内的造船厂受损；俄罗斯与中国代表在联合国谴责此次打击，联合国秘书长古特雷斯指美方行动违反国际法，美方则为自身行动辩护。</p><div class="blk"><span class="lbl">背景</span>此次空袭是自 1961 年猪湾事件以来美国对古巴最直接的军事行动，发生在美国对古巴实施近一年燃料封锁、造成严重经济与人道危机之后。美方称打击对象为古巴的无人机与导弹项目及哈瓦那港军事设施，古巴则否认正与美国谈判，也否认发展进攻性武器。</div><div class="blk"><span class="lbl">影响</span>美国国会民主党人表示将推动战争权力决议，要求国务卿鲁比奥与国防部长就古巴军事行动出席听证，以限制进一步动武。</div><div class="blk"><span class="lbl">舆论与讨论</span>报道显示，国际反应以谴责与质疑为主，美国国内民意与党派立场则明显分歧。</div><div class="cmt"><span class="cmt-who">美国 · 部分民众</span><span class="cmt-txt">欢迎这次军事行动，也有民众担心美国可能因此卷入另一场冲突。</span></div><div class="cmt"><span class="cmt-who">古巴 · 官方/当事方</span><span class="cmt-txt">否认正与美国谈判、否认发展进攻性武器，并称绝不放弃自卫权，武装部队处于全面战备状态。</span></div><div class="cmt"><span class="cmt-who">美国 · 民主党国会议员</span><span class="cmt-txt">拟推动战争权力决议，要求鲁比奥就古巴军事行动出席作证。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba" target="_blank" rel="noopener">2026 United States attack on Cuba - Wikipedia</a></li><li><a href="https://zh.wikipedia.org/zh-hant/2026%E5%B9%B4%E7%BE%8E%E5%9B%BD%E8%A2%AD%E5%87%BB%E5%8F%A4%E5%B7%B4" target="_blank" rel="noopener">2026年美国袭击古巴 - 维基百科，自由的百科全书</a></li><li><a href="https://news.qq.com/rain/a/20261228A0CL3X00" target="_blank" rel="noopener">美军突袭哈瓦那港，古巴尚未公开回应_腾讯新闻</a></li><li><a href="https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%9C%8B%E9%9A%9B/60426725/%E7%BE%8E%E8%BB%8D%E8%A5%B2%E5%8F%A4%E5%B7%B4-%E7%BE%8E%E6%B0%91%E4%B8%BB%E9%BB%A8%E5%B0%87%E6%8E%A8%E6%88%B0%E7%88%AD%E6%AC%8A%E5%8A%9B%E6%B1%BA%E8%AD%B0%E6%A1%88-%E5%8F%A6%E4%BF%83%E9%AD%AF%E6%AF%94%E5%A5%A7%E5%8F%8A%E9%98%B2%E9%95%B7%E4%BD%9C%E8%AD%89" target="_blank" rel="noopener">美军袭古巴｜美民主党将推战争权力决议案 另促鲁比奥及防长作证</a></li><li><a href="https://www.singtaousa.com/2026/12/28/news/usa/congress-cuba-democrats-push-back/" target="_blank" rel="noopener">民主党誓言接掌国会后迅速制衡特朗普在古巴问题上的政策</a></li><li><a href="https://www.singtao.ca/7724406/2026-12-28/news-%E7%BE%8E%E5%9C%8B%E7%AA%81%E8%A5%B2%E5%8F%A4%E5%B7%B4+%7C+%E6%B0%91%E4%B8%BB%E9%BB%A8%E6%8E%A8%E5%8B%95%E6%88%B0%E7%88%AD%E6%AC%8A%E5%8A%9B%E6%B1%BA%E8%AD%B0+%E7%A6%81%E6%AD%A2%E5%B0%8D%E5%8F%A4%E5%B7%B4%E6%8E%A1%E9%80%B2%E4%B8%80%E6%AD%A5%E8%A1%8C%E5%8B%95/" target="_blank" rel="noopener">美国突袭古巴 | 民主党推动战争权力决议 禁止对古巴采进一步行动 | 多...</a></li></ul></div>
+            <div class="tags">#美国, #古巴, #中俄关系, #联合国, #国际法, #军事冲突</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.bbc.com/zhongwen/articles/cmvggezz7wn5o/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">胡塞武装称沙特空袭也门穆哈港，致 37 人死亡</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">胡塞武装控制的卫生部门称，沙特对红海港口城市穆哈的空袭已造成 37 人死亡，遇难者包括渔民和救援人员</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月30日 05:21</div>
+            <p class="summary">胡塞武装控制的卫生部门称，沙特对红海港口城市穆哈的空袭已造成 37 人死亡，遇难者包括渔民和救援人员；这一伤亡数字来自胡塞方面，沙特方面尚未公开确认。</p><div class="blk"><span class="lbl">背景</span>穆哈位于曼德海峡附近，胡塞方面公布的死亡人数在过去两天内由约 35 人上升至 37 人，另有十余人受伤，其中包括三名儿童[tool-1-1][tool-1-2]。胡塞方面还称，24 小时内沙特对也门多地发动了 238 次袭击，并在达利省、塔伊兹省等地实施空袭。</div><div class="blk"><span class="lbl">影响</span>胡塞方面随后要求沙特从吉达至尼奥姆的七个红海港口疏散，并称已袭击沙特境内的能源设施和阿卜哈机场，红海航运与港口运营面临进一步扰动风险。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/" target="_blank" rel="noopener">Yemen&#x27;s Houthis say Saudi airstrike kills 37 in Mocha | Reuters</a></li><li><a href="https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html" target="_blank" rel="noopener">Dozens Killed in Saudi Strikes on Red Sea Port City in Yemen ...</a></li></ul></div>
+            <div class="tags">#Yemen, #Houthis, #Saudi Arabia, #Red Sea, #Conflict</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPV05JbXRZZFJSd0ZKRmhFdWlWVVNFODNwNDMtdDVGME9rVDdua1M3b0gtSUwzMDFwb1NuTEptbndfdTRaSmJnNmpIVmI2eVVLZF9Yb21Ya1hiVU5QM0xDbkNEdUE3WUhubkhUeUhCMXAxRTlIc2dtTkRoWmhiUlZzMHMzdldXWEp2N1dZVw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">伊朗革命卫队称两艘油轮在霍尔木兹海峡爆炸起火</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">伊朗革命卫队海军称，两艘油轮在霍尔木兹海峡海域发生爆炸并起火</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月30日 08:12</div>
+            <p class="summary">伊朗革命卫队海军称，两艘油轮在霍尔木兹海峡海域发生爆炸并起火。这一说法目前主要由伊方发布，具体爆炸原因、伤亡以及船舶所属等信息尚未获得独立核实。</p><div class="blk"><span class="lbl">背景</span>近几个月来，伊朗革命卫队已多次发布类似声明，称油轮在霍尔木兹海峡触雷或进行船对船转运时爆炸起火。2026 年 12 月 23 日、12 月 9 日等时间点均出现过内容高度相似的报道。因此，这次声明是否属于新一轮独立事件，还是惯性通报，仍需进一步核实。</div><div class="blk"><span class="lbl">影响</span>市场方面，霍尔木兹海峡再度传出航运遇袭消息后，国际原油价格在早盘止跌回升，市场对波斯湾供应链中断的担忧升温。航运数据显示，该海峡本月类似事件频发；有统计称，累及卡塔尔 LNG 船的情况也包括在内，相关水域已累计发生多起针对商船的袭击。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261228A0FX9K00" target="_blank" rel="noopener">伊朗称两艘油轮在霍尔木兹海峡发生爆炸_腾讯新闻</a></li><li><a href="https://news.sina.com.cn/w/2026-12-24/doc-inkfekrx6455502.shtml" target="_blank" rel="noopener">伊朗称两艘油轮在霍尔木兹海峡触雷起火_新浪新闻</a></li><li><a href="https://www3.xinhuanet.com/world/20261210/126c99f048fe45598169946b86779c8f/c.html" target="_blank" rel="noopener">伊朗称两艘油轮在霍尔木兹海峡爆炸起火-新华网</a></li><li><a href="https://news.sina.com.cn/w/2026-11-28/doc-inkaftxr2789689.shtml" target="_blank" rel="noopener">伊朗称两艘油轮在霍尔木兹海峡发生爆炸_新浪新闻</a></li><li><a href="https://news.qq.com/rain/a/20261215A0BE2C00" target="_blank" rel="noopener">霍尔木兹海峡商船遇袭事件频发，160起袭击事件重创中东航运通道安全_...</a></li><li><a href="https://www.sohu.com/a/1121260222_122014422" target="_blank" rel="noopener">霍尔木兹海峡两艘油轮遇袭，国际油价止跌小幅攀升</a></li><li><a href="https://www.shipxy.com/special/hormuz" target="_blank" rel="noopener">霍尔木兹海峡&amp;波斯湾_实时航运动态_原油价格 | 船讯网</a></li></ul></div>
+            <div class="tags">#Strait of Hormuz, #Iran, #Oil Tankers, #Maritime Security, #Middle East Tensions</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Za1JyWEZOUHpDd2FxZmNQQmFwLUlvNG9Obm1nbmRaYnNYMVZkVFhQdE5aOXVYRllZZ0dqZjRHQ1pDQ0l1UVhpWDZlWkZZaHVOLTV3cTl2cENBb3hObTRkWFhvbw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">俄乌节日停火生效，和平前景仍不明朗</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据中国网等媒体报道，俄乌在节日期间实施临时停火，但多方分析认为实际执行面临挑战、和平仍遥遥无期</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月30日 08:12</div>
+            <p class="summary">据中国网等媒体报道，俄乌在节日期间实施临时停火，但多方分析认为实际执行面临挑战、和平仍遥遥无期。首轮停火期间前线仍发生交火，双方互相指责对方违反停火；俄外长拉夫罗夫则公开表示“不存幻想”，称将打到底直至实现所有目标。</p><div class="blk"><span class="lbl">背景</span>俄国防部此前公布三轮停火安排：2026 年 12 月 24 日至 26 日、12 月 31 日至 2027 年 1 月 2 日、2027 年 1 月 6 日至 8 日；第一阶段结束后，克宫发言人佩斯科夫表示希望后两轮也能奏效（tool-1-3）。12 月 28 日，拉夫罗夫在接受塔斯社年终采访时称，在达成协议前俄方不会同意永久停火，指乌方意在借停火窗口重整兵力并恢复作战能力（tool-1-1、tool-1-5）。</div><div class="blk"><span class="lbl">影响</span>「直接影响」 首轮 48 小时停火期间，针对彼此纵深地区的大规模远程打击基本停止（tool-2-2），但俄方称记录了 3556 起乌军违反停火的行为（俄方单方面说法，tool-2-1），双方互指违约使后续两轮停火的可执行性存疑。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261228A0EQ5200" target="_blank" rel="noopener">俄外长拉夫罗夫：达成协议前，俄罗斯不会同意与乌克兰永久停火，乌方...</a></li><li><a href="https://news.china.com/socialgd/10000169/20261229/50098908.html" target="_blank" rel="noopener">俄乌后续临时停火前景如何 实际执行面临挑战_新闻频道_中华网</a></li><li><a href="https://3g.china.com/act/news/10000169/20261228/50095962.html" target="_blank" rel="noopener">俄称不接受乌克兰“长期停火”方案 拒绝乌军重新集结机会_中华网</a></li></ul></div>
+            <div class="tags">#俄乌冲突, #临时停火, #国际外交, #拉夫罗夫, #国际安全</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE1URExkY01XY2dVclVweVZuekNTNk5RQmdraFc5Znh0SzFMbmV3STdnWUpVQy1zSDZnRHVGTXlzQk01c3Rjb3paRkhtNDZXclhDMTJwOWY0ajRmODB1MTZ6ZGkzdWxERUtfSThxZWdXaExNbm90WnN3V1FB?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">银企直联支付通道遭 AI 黑客攻击：企业资金被窃，多家机构预警排查</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">2026 年 12 月下旬，多地企业银企直联账户遭黑客借 AI 工具入侵后被大量转出资金…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月30日 10:05</div>
+            <p class="summary">2026 年 12 月下旬，多地企业银企直联账户遭黑客借 AI 工具入侵后被大量转出资金，上海警方披露有企业账户被转 400 多笔、损失逾 1800 万元，乌鲁木齐一企业在 17 小时内出现数百笔异常转出。金蝶、用友、杭州银行、泉州银行及公安部刑侦局、中国支付清算协会相继预警并提示排查，但攻击具体攻破哪个环节目前尚无定论，业界猜测指向第四方代理商搭建的银企直连接口。</p><div class="blk"><span class="lbl">背景</span>据财新 12 月 26 日报道，50 多家第三方支付机构的银企直连业务端口结算账户遭 AI 工具入侵，个别企业被盗划数百万元，最近一波攻击发生在 12 月 24 日夜间。12 月 29 日公安部刑侦局发布风险提示，称黑客借助 AI 工具批量扫描企业 OA、ERP 系统、查找漏洞获取控制权限并伪造付款指令。</div><div class="blk"><span class="lbl">影响</span>受影响最直接的是开通银企直连的企业：据财新报道，受害企业多数使用金蝶、用友等 ERP 系统，攻击波及 50 多家第三方支付机构端口；不少企业已紧急关闭银企直连，付款改回人工操作并通过网银逐笔提交复核，付款效率明显下降。</div><div class="blk"><span class="lbl">舆论与讨论</span>攻击到底攻破了哪一环尚无定论，支付机构、ERP 厂商与第四方代理商相互排查，企业则质疑银行只验数字签名、不核贸易背景。</div><div class="cmt"><span class="cmt-who">中国 · 第三方支付机构 IT 部门主管</span><span class="cmt-txt">支付机构系统并未被攻破，第四方代理商自建的接口安全自担，价格战下安全投入减少、软件未必及时迭代，可能是突破口。</span></div><div class="cmt"><span class="cmt-who">中国 · 金融机构网络安全部门负责人</span><span class="cmt-txt">目前没有确凿证据指向第四方代理商的接口漏洞，但黑客在付款指令进入自动校验机制前就篡改收款账户、金额和贸易背景资料，使校验机制形同虚设。</span></div><div class="cmt"><span class="cmt-who">中国 · 华东制造企业财务人员</span><span class="cmt-txt">银行审核只是验证负责人数字证书签名和报文合规，未必核对贸易背景；公司已叫停银企直连，待额外风控措施演练验证后再考虑恢复。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.thepaper.cn/newsDetail_forward_34808992" target="_blank" rel="noopener">公安部刑侦局：银企直联遭AI攻击，请企事业单位立即排查安全风险_金改...</a></li><li><a href="https://finance.caixin.com/2026-12-26/102519369.html" target="_blank" rel="noopener">黑客借助AI攻击多家银企直联支付账户 有企业被盗划数百万元</a></li><li><a href="https://news.qq.com/rain/a/20261227A0FFF600" target="_blank" rel="noopener">AI黑客攻破50多家支付机构银企直联端口，有企业被盗划数百万元</a></li><li><a href="https://finance.caixin.com/2026-12-26/102519369.html" target="_blank" rel="noopener">黑客借助AI攻击多家银企直联支付账户 有企业被盗划数百万元_金融频道_...</a></li></ul></div>
+            <div class="tags">#网络安全, #金融风险, #银企直联, #企业资金安全, #AI黑客</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918485.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">谭秦东去世，鸿茅药酒药店零售额七年缩水逾九成</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">2026 年 12 月 28 日，曾因发文质疑鸿茅药酒被内蒙古凉城警方跨省抓捕的医生谭秦东病逝，终年 47 岁</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月30日 07:54</div>
+            <p class="summary">2026 年 12 月 28 日，曾因发文质疑鸿茅药酒被内蒙古凉城警方跨省抓捕的医生谭秦东病逝，终年 47 岁。回顾文章援引券商数据称，鸿茅药酒药店零售额已从 2017 年的 36.05 亿元降至 2024 年的 2.56 亿元，缩水逾九成。</p><div class="blk"><span class="lbl">背景</span>2017 年 12 月，谭秦东发文质疑鸿茅药酒广告夸大疗效，随后鸿茅报案称其损害商品声誉。2018 年 1 月，凉城警方在广州将其抓获；同年 4 月，内蒙古自治区检察院以事实不清、证据不足为由，要求退回补充侦查并变更强制措施。5 月，谭秦东就文章标题用词欠妥致歉，鸿茅接受致歉并撤回报案和侵权诉讼。</div><div class="blk"><span class="lbl">影响</span>这起旧案因当事人去世再次引发关注，药品广告监管与跨省执法边界重回公共讨论；鸿茅则转向“健康驿站”、多品类配制酒和网店渠道，试图弥补药店渠道的流失。</div>
+            <div class="tags">#鸿茅药酒, #谭秦东, #跨省抓捕, #药品广告监管, #舆论监督</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918421.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">福建省委原常委、省纪委原书记魏晓奎被查</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据中央纪委国家监委网站 12 月 30 日消息，福建省委原常委、省纪委原书记魏晓奎涉嫌严重违纪违法…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月30日 02:37</div>
+            <p class="summary">据中央纪委国家监委网站 12 月 30 日消息，福建省委原常委、省纪委原书记魏晓奎涉嫌严重违纪违法，正接受中央纪委国家监委纪律审查和监察调查。多家媒体在报道中称其为纪检系统“内鬼”，并称这是年末三天内第三名被处理的省部级官员。</p><div class="blk"><span class="lbl">背景</span>魏晓奎 1969 年 1 月生，江西德安人，长期在江西任职，曾任江西省纪委副书记、省纪委常务副书记，2023 年 3 月任抚州市委书记（tool-1-4）。2024 年 10 月，他赴福建任省政府党组成员，同年 11 月任福建省副省长；2026 年 6 月任福建省委常委、省纪委书记，7 月任福建省监察委员会副主任（tool-1-1、tool-1-5）。从担任省纪委书记到此次被查仅约半年。</div><div class="blk"><span class="lbl">影响</span>被查的是省级纪委书记，该案涉及纪检系统自身，福建纪检监察系统的人事与工作安排预计将作出调整；审查结论尚待官方通报。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://zh.wikipedia.org/wiki/%E9%AD%8F%E6%99%93%E5%A5%8E" target="_blank" rel="noopener">魏晓奎 - 维基百科，自由的百科全书</a></li><li><a href="https://m.thepaper.cn/newsDetail_forward_33331996" target="_blank" rel="noopener">魏晓奎任福建省委常委、省纪委书记</a></li><li><a href="https://news.qq.com/rain/a/20261230A0DHJI00" target="_blank" rel="noopener">福建省委原常委、省纪委原书记魏晓奎被查_腾讯新闻</a></li></ul></div>
+            <div class="tags">#反腐, #纪检监察, #福建, #官员落马, #中共人事</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3NndvM1FfbUlRX0lkMGs5eXBDc0VxVEkwVElNY2NMcG1aSmZjUWU0eXNDcGtfX2xqYTJzU0J4RDdlS0RINm1aWG9TTjRLYkdUUGZBdXc1UUtkSDVMR3NRZg?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">云账户致歉并清退近 7000 家企业客户，部分灵活用工人员需补税</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">2026 年 12 月，灵活用工头部结算平台云账户对外公开致歉，表示基于业务真实性核查…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月30日 10:11</div>
+            <p class="summary">2026 年 12 月，灵活用工头部结算平台云账户对外公开致歉，表示基于业务真实性核查，已陆续结束与近 7000 家企业客户的合作。同时，平台向部分灵活用工人员发短信，要求其就 2023、2024 年通过云账户取得的收入补缴税款，主要涉及单月结算超过 3 万元的人员。云账户 2026 年已三次上调费率，首次调价后基础服务费率为 6.75%。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 税务信息长期不透明的情况已被制度打破：2025 年 6 月 20 日，国务院公布并施行《互联网平台企业涉税信息报送规定》，国家税务总局配套发布 2025 年第 15 号公告，明确平台报送涉税信息的范围与要求。此前不少灵工平台将劳务收入按“个体工商户经营所得”适用低核定税率，依托地方返税压低价格；这一做法在统一大市场与公平竞争审查推进后收窄。企查查等媒体报道称，云账户近期出现 48 条欠税公告，欠税所属期集中在 2023 年、2024 年。
+「影响范围」 部分劳动者若未注册个体工商户，就可能要补税，平台服务费率与合规成本上升也会传导到使用灵活用工的企业；失去返税补贴的中小“开票型”平台正加速退出。</div><div class="blk"><span class="lbl">舆论与讨论</span>争议主要集中在补税责任归谁：这是平台当年的申报认定失误，是否应让个人和企业埋单。</div><div class="cmt"><span class="cmt-who">中国 · 灵活用工人员（社交媒体）</span><span class="cmt-txt">拒接天津来电，认为平台当年的政策判断有误，不应再回头让个人承担。</span></div><div class="cmt"><span class="cmt-who">中国 · 灵活用工人员（社交媒体）</span><span class="cmt-txt">与品牌方合作时明确约定为税后收入，且由品牌方通过云账户结算，不应再向个人追缴。</span></div><div class="cmt"><span class="cmt-who">平台口径</span><span class="cmt-txt">此前按“经营所得”申报，并叠加 200 万元以下经营税减半政策；现获知减免须具备个体工商户身份，故需补回差额，并提示逾期可能产生滞纳金，但未给出截止期限。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qcc.com/postnews/2b6755ee432fd47d639338d215d31308.html" target="_blank" rel="noopener">48条欠税公告！云账户结束与近7000家企业客户的合作-企查查</a></li><li><a href="https://www.toutiao.com/article/7723130054864749082/" target="_blank" rel="noopener">48条欠税公告！云账户结束与近7000家企业客户的合作</a></li><li><a href="https://www.gov.cn/zhengce/zhengceku/202506/content_7029727.htm" target="_blank" rel="noopener">国家税务总局关于互联网平台企业报送涉税信息有关事项的公告_国务院部...</a></li><li><a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5241238/content.html" target="_blank" rel="noopener">国家税务总局政策法规库</a></li></ul></div>
+            <div class="tags">#灵活用工, #税务合规, #平台经济, #零工经济, #企业监管</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918488.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">美国会通过法案：ASML 对华光刻机维修、软件升级须获许可</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国众议院 12 月 21 日以 331 票赞成、0 票反对通过《2026 年出口管制现代化法案》…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 12月30日 09:35</div>
+            <p class="summary">美国众议院 12 月 21 日以 331 票赞成、0 票反对通过《2026 年出口管制现代化法案》，其中《MATCH 法案》要求法案生效后 90 天内，由美国商务部列出受控设备与客户清单。浸没式 DUV 光刻机全系以及 TSV 沉积刻蚀、混合键合、热压键合等先进封装设备被列入清单；已售设备今后更换零部件、上门维修、远程排查故障、软件升级乃至相关技术培训，都须先获许可，荷兰、日本等盟友须参照美方标准跟进。</p><div class="blk"><span class="lbl">背景</span>该法案由共和党参议员 Tom Cotton 提出，参议院已于 12 月 20 日以一致同意方式通过，随后送交总统；特朗普本月 24 日称会签署，三天后改口说该法案“有害且危险”，但表示不会阻止它生效。12 月初已有报道称美方拟将光刻机维修纳入许可，ASML 随后表示将游说国会修改实施规则，并预计中国市场占其 2026 年净销售额约 20%，低于 2025 年的 29%。</div><div class="blk"><span class="lbl">影响</span>直接受影响的是在华晶圆厂，尤其那些靠更换工件台、镜头、传感器等零部件，把 NXT:1980i 等十年前的老款 DUV 继续用于 AI 芯片产线的企业；停机一分钟就可能造成数千欧元损失，备件与工程师到位的节奏将成为问题。
+「各方反应」 争议的焦点在于：把管制延伸到已售设备的维修与升级，究竟是拖慢中国芯片产能，还是倒逼国产服务与替代设备成长、并让美国盟友企业先受损。 • [美国 · 总统表态]：特朗普称该法案对美国及其国家安全“有害且危险”，自己不会签字，但也不会阻止它生效，并称中国原本准备将美国农产品采购量翻倍，这笔大订单可能落空。 • [荷兰 · ASML 官方声明]：一旦无法继续提供售后服务，维修技术、零部件和客户资源会流向中国本土供应商，甚至可能加速中国替代方案出现；但公司明年仍计划将浸没式 DUV 产能提高 30%。 • [荷兰 · 政府]：法案通过前，首相亲自与特朗普交涉，外贸大臣专程飞往华盛顿，试图拦下这项法案。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://en.wikipedia.org/wiki/Export_Controls_Modernization_Act_of_2026" target="_blank" rel="noopener">Export Controls Modernization Act of 2026 - Wikipedia</a></li><li><a href="https://news.qq.com/rain/a/20261209A09ZJL00" target="_blank" rel="noopener">芯片管制再出新招！ASML在中国维修光刻机竟要美国批准</a></li><li><a href="https://news.qq.com/rain/a/20261224A00LLT00" target="_blank" rel="noopener">ASML计划游说美国国会修改MATCH法案实施规则，争取放宽对华设备销售及...</a></li></ul></div>
+            <div class="tags">#半导体, #光刻机, #出口管制, #中美科技竞争, #ASML</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4918468.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">人工智能法草案首次提请全国人大常委会审议，拟建立分级分类治理机制</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">12 月 28 日，《中华人民共和国人工智能法（草案）》首次提请十四届全国人大常委会第二十六次会议审议…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月30日 09:40</div>
+            <p class="summary">12 月 28 日，《中华人民共和国人工智能法（草案）》首次提请十四届全国人大常委会第二十六次会议审议，草案拟建立人工智能分级分类治理机制，被视为中国人工智能综合性立法的关键进展。</p><div class="blk"><span class="lbl">背景</span>人工智能法是中国人工智能领域的基础性、综合性法律，此前处于制定阶段，本次为草案初次审议。清华大学法学院教授申卫星在接受央视网专访时称，当前正处于人工智能“需要立法、也可以立法”的关键窗口期。</div><div class="blk"><span class="lbl">影响</span>草案若最终通过并建立分级分类治理机制，在境内开发或提供人工智能技术和产品的企业将按类别面对不同程度的要求，而非适用同一套规则。</div><div class="blk"><span class="lbl">舆论与讨论</span>公开评论主要围绕两点：为何此刻推进综合性立法，以及草案为何没有采用欧盟式的高额罚款。</div><div class="cmt"><span class="cmt-who">中国 · 清华大学法学院教授申卫星（央视网专访）</span><span class="cmt-txt">当前是人工智能需要立法、也可以立法的关键窗口期，综合性立法正当其时。</span></div><div class="cmt"><span class="cmt-who">中国 · 风闻评论文章</span><span class="cmt-txt">欧盟按全球营业额 7%处罚的思路引发关注，而中国草案文本暂未设置重罚条款。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="http://society.people.com.cn/n1/2026/1228/c1008-40859091.html" target="_blank" rel="noopener">人大常委会丨人工智能法草案提请全国人大常委会会议初次审议--社会·法...</a></li><li><a href="https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202612/t20261228_543518.html" target="_blank" rel="noopener">人大常委会丨人工智能法草案提请全国人大常委会会议初次审议_智慧普法...</a></li><li><a href="https://news.cctv.cn/2026/12/29/ARTIaNod7358tWMNYR7iZRfq261229.shtml" target="_blank" rel="noopener">清华法学院教授申卫星：为何当下是人工智能立法的关键窗口期_新闻频道...</a></li></ul></div>
+            <div class="tags">#人工智能立法, #中国政策, #科技监管, #人大常委会, #人工智能</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE0ybFhLQS1XMTJIRUxVeFlZNFRGSkhsbW4xNEg2WUZhSGgwMHZ4RjJFTTY3N0E5eWVmQTM1MjRTalZENEN1Ym1UU24tN0xMN2c4M094bE94WUdkX0J3MGZHY2VOMzVSZkp6S3hmcFU4VC14NHlzaEsxNDZIX09tQQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">四类贷款贴息政策延续至 2027 年底</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">财政部等六部门 12 月 29 日发布通知…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月30日 06:12</div>
+            <p class="summary">财政部等六部门 12 月 29 日发布通知，将中小微企业、设备更新、服务业经营主体和个人消费四类贷款贴息政策延续实施至 2027 年 12 月 31 日，并优化经办机构、拓展支持范围。</p><div class="blk"><span class="lbl">背景</span>这套贴息政策属于此前财政金融协同促内需“组合拳”的接续安排，六部门明确自 2027 年 1 月 1 日起延续，到期后可视情研究延长实施期限。</div><div class="blk"><span class="lbl">影响</span>中央财政向国家融资担保基金增加注资 100 亿元，旨在增强政府性融资担保体系为中小微民营企业贷款提供担保的能力；经办机构范围进一步放开，被第一财经称为本次调整中力度较突出的亮点、超市场预期。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="http://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261229_3346647.shtml" target="_blank" rel="noopener">延期到2027年底 财政金融协同促内需政策迎来最新利好</a></li><li><a href="https://www.chinanews.com.cn/cj/2026/12-29/10756805.shtml" target="_blank" rel="noopener">中国六部门：延续并优化实施财政金融协同促内需政策</a></li><li><a href="https://m.gmw.cn/2026-12/30/content_1304599488.htm" target="_blank" rel="noopener">四项贷款贴息政策延续实施至2027年底 - 光明网</a></li><li><a href="https://finance.caixin.com/2026-12-30/102520452.html" target="_blank" rel="noopener">四项贷款贴息延续一年 中央财政增加100亿元促内需_金融频道_财新网</a></li><li><a href="https://m.yicai.com/news/103512104.html" target="_blank" rel="noopener">四类贷款贴息延至2027年末，经办机构再扩围助力内需扩容</a></li></ul></div>
+            <div class="tags">#China economy, #fiscal policy, #domestic demand, #loan subsidies, #central finance</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SZlRBY2dtOFp6cTFmSWZXdkxOQ2ZWNUZ1Y04wTVI1V3ozOG9XUl9UV1NDMVJTeVlNRGVQZVp0Qjh4Qi1KT0M0OUdXVnlrOFVCZVE3RzNCUEhrU19ZMTNzS3F1dkZ6dw?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">详解 2027 年“国补”政策：新购新能源车纳入、更重资金效益</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">国家发展改革委、财政部印发通知，明确 2027 年消费品以旧换新“国补”不再覆盖冰箱、电视、手机、平板、电脑等家电数码产品…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月30日 09:02</div>
+            <p class="summary">国家发展改革委、财政部印发通知，明确 2027 年消费品以旧换新“国补”不再覆盖冰箱、电视、手机、平板、电脑等家电数码产品，支持范围收窄为新能源乘用车、家庭安全节能适老及清洁机器人、北方煤改气壁挂炉等类别；其中新购新能源乘用车和皮卡车按车价 6%补助、每辆最高 1.3 万元。报废旧车并购置新能源乘用车、皮卡仍补车价 12%、最高 2 万元，置换补 8%、最高 1.5 万元，后两项延续 2026 年标准。</p><div class="blk"><span class="lbl">背景</span>“国补”即消费品以旧换新财政补贴，2024 年启动时覆盖 8 类家电，2025 年扩至 12 类家电并首次纳入手机等 3 类数码产品，2026 年已缩至 6 类家电、单件上限降至 1500 元，2027 年进一步让家电和数码退出全国统一目录。</div><div class="blk"><span class="lbl">影响</span>消费者购买上述家电、数码产品将不再享受全国统一国补；业内分析认为，依赖国补营销的中小家电品牌和下沉市场经销商将面临更大竞争压力。</div>
+            <div class="tags">#财政政策, #新能源汽车, #消费补贴, #以旧换新, #中国汽车市场</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1xTEFXYW5WeFQzT09LSk5UakVLcGR5cUFneTNMZFBHOWJ2b285QUVROXBhMHB5SmxCbTF6MDBhT2s2WS1wbmFDNWpmdUFsZzV1X0ptckFubDViQQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">证监会研究推出主动 ETF 联接基金，并筹备第二批主动 ETF</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据中国证券报 12 月 29 日从证监会获悉，证监会正在研究推出一批主动 ETF 联接基金…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月30日 07:46</div>
+            <p class="summary">据中国证券报 12 月 29 日从证监会获悉，证监会正在研究推出一批主动 ETF 联接基金，并在此基础上研究推出第二批主动 ETF。证监会同时表示，首批主动 ETF 上市首月运行平稳、市场认可度较高。</p><div class="blk"><span class="lbl">背景</span>首批 18 只主动 ETF 于 2026 年 11 月 23 日在沪深交易所上市，这类基金在交易所交易、由基金经理主动选股，并且每天披露持仓；联接基金则主要投资于对应的 ETF，通常用于让没有股票账户的投资者在场外，通过银行或互联网渠道间接持有。</div><div class="blk"><span class="lbl">影响</span>市场人士表示，推出联接基金有望打通场外资金进入主动 ETF 市场的通道，改善其流动性和资金来源结构，也为银行、互联网渠道投资者提供费率较低、透明度较高的主动管理产品；这一渠道此前对场外投资者并不开放。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.eastmoney.com/a/202612303967868483.html" target="_blank" rel="noopener">首批主动ETF上市满月交卷即将扩容，透明运作支撑价值成长</a></li><li><a href="https://news.qq.com/rain/a/20261124A07XEB00" target="_blank" rel="noopener">首批18只主动ETF上市，带来的绝不仅是360亿元增量资金？</a></li><li><a href="https://cj.sina.com.cn/articles/view/9028722496/21a275f4007201e3g6" target="_blank" rel="noopener">以后在银行渠道，也能买到主动ETF联接基金吗？_新浪财经</a></li><li><a href="https://www.chnfund.com/article/ARe96d905a-b384-1def-88a1-3a25d37539bf" target="_blank" rel="noopener">证监会：研究推出主动ETF联接基金及第二批主动ETF 中国基金报</a></li></ul></div>
+            <div class="tags">#China CSRC, #Active ETFs, #ETF feeder funds, #Fund industry regulation, #Capital markets policy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxORDFxSzFzbHRRVHNIdU5uajdyZWpET2F2MHNfNjRPZXVNOGFXSjJRLVdic2xuMERhMWg3RFlxdHItZDBTemU1bTdnbElCaHc0cXB4VkcxM3dHbkRZQ1pKMUxPUV9PRFJVcjRGZzhLMkR6MUpxU3loRkEyVnJmdmhCZC13?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">DeLaViña 图论猜想集一年收到约 200 份证明</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">数学教授 Ermelinda DeLaViña 维护的 500 多条图论猜想清单在 2026 年收到约 200 份证明…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月30日 10:15</div>
+            <p class="summary">数学教授 Ermelinda DeLaViña 维护的 500 多条图论猜想清单在 2026 年收到约 200 份证明，而此前通常每年只有 1 至 2 份。据《华尔街日报》报道，这一变化被归因于 AI，报道特别提到研究人员使用 OpenAI 与 Anthropic 的前沿大模型来研究这些猜想。所给摘要和报道片段未说明这些证明的验证状态、具体模型版本或提交者构成，因此目前能确认的是报道所述的数量变化，而非逐份证明的可靠性结论。</p><div class="blk"><span class="lbl">背景</span>DeLaViña 的猜想清单并非新近建立，其中一些图论猜想可追溯到 2006 年；公开报道称，《华尔街日报》专栏作家 Ben Cohen 曾借助 AI 帮助证明其中一条这样的猜想，休斯顿市中心大学的猜想数据库将该问题列为已证明，并提供了 Lean 4 形式化证明。2026 年 8 月的一篇 arXiv 论文也声称，为清单中的三条猜想给出了完整的、可由机器检验的 Lean 4 证明。</div><div class="blk"><span class="lbl">影响</span>对 DeLaViña 和协助维护、审核这类猜想清单的数学同行而言，一年约 200 份提交远高于此前的 1 至 2 份，直接后果是工作重点会从等待证明转向筛选、核对与验证；但媒体报道尚未说明这些提交中有多少最终被确认并正式收录。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://insight.tmcnet.com/insight/ai-helps-a-journalist-prove-a-20-year-old-math-conjecture-my93xkt1" target="_blank" rel="noopener">AI Helps Journalist Prove 20-Year-Old Math Conjecture | TMC ...</a></li><li><a href="https://arxiv.org/abs/2608.01396" target="_blank" rel="noopener">[2608.01396] Three Graffiti.pc Conjectures on Largest Induced ...</a></li></ul></div>
+            <div class="tags">#AI-for-math, #graph theory, #automated theorem proving, #OpenAI, #Anthropic</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261230/p14#a261230p14" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-15">
+          <summary>
+            <div class="card-head">
+              <span class="num">15</span>
+              <span class="title">Visible Alpha：五大公司 2027 年资本开支预计达 1.2 万亿美元</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Visible Alpha 预测，亚马逊、Alphabet、Meta…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月30日 07:10</div>
+            <p class="summary">Visible Alpha 预测，亚马逊、Alphabet、Meta、微软和 Oracle 五家公司 2027 年的资本开支合计约为 1.2 万亿美元，超过标普 500 指数中其余所有公司的总和。该数字来自《金融时报》的报道，并经 Techmeme 转引，反映 AI 驱动的基础设施投资规模及其集中度。这是机构预测，而非已经发生的支出或经独立核实的实际结果。</p><div class="blk"><span class="lbl">背景</span>这一预测把市场关注点放在超大规模云厂商为 AI 数据中心、芯片和电力持续扩张资本开支的能力上。Horizon 12 月 28 日的日报曾报道，为 Oracle、Meta、Nvidia 等公司债券提供违约保险的信用违约互换价格在 12 月创下历史新高，分析认为这反映了投资者对 AI 基础设施大规模举债融资的担忧；该报道也指出相关债务的统计范围仍不明确，且报道的是市场定价变化，并非已经发生违约。</div><div class="blk"><span class="lbl">影响</span>若该预测兑现，2027 年 AI 基础设施资本开支将高度集中在上述五家公司，其他标普 500 企业合计资本开支的占比相对下降；为这些公司提供数据中心、芯片和电力的供应商，其订单集中度和产能规划将更多取决于这五家公司的支出节奏。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de" target="_blank" rel="noopener">2026-12-28 — AI 相关债务违约保险成本升至历史高位</a></li></ul></div>
+            <div class="tags">#AI infrastructure, #capex, #hyperscalers, #datacenters, #industry analysis</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261230/p8#a261230p8" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-16">
+          <summary>
+            <div class="card-head">
+              <span class="num">16</span>
+              <span class="title">消息人士：Google 预计 2027 年在代工厂 AI 芯片产量追平 Nvidia</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">路透社援引知情人士报道，Google 预计到 2027 年…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月30日 07:00</div>
+            <p class="summary">路透社援引知情人士报道，Google 预计到 2027 年，其在台积电等代工厂的 AI 芯片产量将大致与 Nvidia 相当，理由是 Nvidia 客户对竞争产品的接受度正在提高。同一篇报道还指出，在黄仁勋突然卸任、随后又回到 Nvidia 首席执行官职位一个月后，这家芯片公司正面临日益加剧的竞争。需要说明的是，这些说法均来自未具名消息人士，描述的是 2027 年的产能预期，并非已经实现或经独立核实的产量数据。</p><div class="blk"><span class="lbl">背景</span>Google 的 TPU 长期主要自建自用、服务自家数据中心，近年才开始向外部客户出售，这使得它的产量与 Nvidia 直接比较变得有意义。其他媒体对同一报道的转述也指出，Google 这次预期与其此前只服务自有数据中心的定位形成了鲜明反差。另有报道将此事放在云厂商加大自研芯片投入、Nvidia 主导地位受到更多检验的背景下。</div><div class="blk"><span class="lbl">影响</span>如果这一预期成立，采购 AI 加速器的企业除了 Nvidia GPU 之外会有更多可选的供应来源，而台积电等代工厂的先进制程产能分配也会成为各方需要提前谈判的事项。不过，由于这一产量目标出自匿名消息人士，且到 2027 年仍可能存在变数；而对相关方来说，实际可交付的产能和可用时间点也应谨慎评估，不宜仅凭这份报道就调整采购计划。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.trendforce.com/news/2026/12/30/news-google-closes-in-on-nvidia-with-2027-tpu-production-reportedly-to-match-the-chip-giants-ai-gpu-volumes/" target="_blank" rel="noopener">[News] Google Closes In on NVIDIA, with 2027 TPU Production ...</a></li><li><a href="https://www.arageek.com/en/google-expects-to-match-nvidias-ai-chip-production-volumes-next-year" target="_blank" rel="noopener">Google Eyes Nvidia-Scale AI Chip Output in 2027 as Buyers ...</a></li></ul></div>
+            <div class="tags">#AI chips, #Google TPU, #Nvidia, #TSMC, #semiconductor supply chain</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261230/p7#a261230p7" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-17">
+          <summary>
+            <div class="card-head">
+              <span class="num">17</span>
+              <span class="title">Gate of the Era 将走私 B200 所得投入 AI 软件与数据中心</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">《金融时报》报道，中国公司 Gate of the Era 在销售了约 4 亿美元走私进入中国的英伟达 B200 GPU…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月30日 06:50</div>
+            <p class="summary">《金融时报》报道，中国公司 Gate of the Era 在销售了约 4 亿美元走私进入中国的英伟达 B200 GPU 后，正将利润和已有的算力资源用于开发 AI 软件、运营自有数据中心。报道称，该公司的企业关联关系显示，销售走私英伟达芯片的商家正在搭建合法的科技业务。报道未披露其 AI 软件的具体产品、数据中心位置或客户，相关业务的规模也尚未得到独立验证。</p><div class="blk"><span class="lbl">背景</span>英伟达 B200 属于美国对华出口限制范围，正规渠道无法向中国出售。此前《金融时报》2025 年 7 月的调查报道称，已有价值约 10 亿美元的英伟达 AI 芯片被走私进入中国，其中 B200 是最抢手的型号。</div><div class="blk"><span class="lbl">影响</span>这一模式意味着，部分被走私入境的 B200 可能不再只用于转售，而是进入该公司自营的数据中心和 AI 软件业务；出口管制执法若要追踪这些芯片，需要延伸到算力最终用途、公司关联方和下游客户。采购相关算力或软件服务的客户也可能需要核查芯片来源与合规状况。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.ft.com/content/6f806f6e-61c1-4b8d-9694-90d7328a7b54?sharetype=gift" target="_blank" rel="noopener">Nvidia AI chips worth $1bn smuggled to China after Trump ...</a></li><li><a href="https://dealroom.co/news/other-kllq4b-how-chinas-illicit-nvidia-chip-trade-intersects-with-its-ai-industry/" target="_blank" rel="noopener">How China’s illicit Nvidia chip trade intersects with its AI ...</a></li></ul></div>
+            <div class="tags">#Nvidia, #export controls, #chip smuggling, #AI infrastructure, #China tech</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261230/p6#a261230p6" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-18">
+          <summary>
+            <div class="card-head">
+              <span class="num">18</span>
+              <span class="title">甲骨文拟借 157 亿美元买 OpenAI Jalapeño 芯片</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">申报文件显示，甲骨文已安排从博通借款最高 157 亿美元</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 12月30日 06:10</div>
+            <p class="summary">申报文件显示，甲骨文已安排从博通借款最高 157 亿美元。两名知情人士对《The Information》称，甲骨文打算用这笔钱购买 OpenAI 与博通共同开发的 Jalapeño 定制数据中心芯片；报道将其称为 OpenAI 首笔此类融资安排。现有报道摘要未披露芯片交付时间、提款条件或最终采购数量，且采购意图来自匿名信源而非申报文件本身。</p><div class="blk"><span class="lbl">背景</span>Horizon 12 月 29 日的日报曾报道，OpenAI 投资者认为公司需要大幅提高收入，才能支撑明年可能超过 1 万亿美元的 IPO 估值；报道称 OpenAI 计划通过销售定制芯片等方式扩大收入（tool-1-1）。The Information 的这篇报道随后将相关定制芯片指向具体买方：甲骨文将从该芯片的联合开发者博通借款购买，且被描述为 OpenAI 首笔此类融资安排（tool-2-4）。</div><div class="blk"><span class="lbl">影响</span>若采购按报道推进，甲骨文将背负最高 157 亿美元债务来购买 OpenAI 定制芯片，而博通同时成为芯片联合设计者和贷款方；这一结构把甲骨文的算力投资与 OpenAI 的需求更紧地绑定。由于买方意图仍来自匿名信源，投资者需要区分已披露的借款额度与尚未确认的采购和部署细节。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.techmeme.com/261228/p14#a261228p14" target="_blank" rel="noopener">2026-12-29 — 投资者称 OpenAI 需大幅增收，拟售定制芯片支撑万亿美元 IPO</a></li><li><a href="https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips" target="_blank" rel="noopener">Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips</a></li></ul></div>
+            <div class="tags">#AI chips, #OpenAI, #Oracle, #Broadcom, #data centers</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/261230/p4#a261230p4" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🎮 游戏与文娱</h2>
+        <details class="card" id="item-19">
+          <summary>
+            <div class="card-head">
+              <span class="num">19</span>
+              <span class="title">Amir Satvat 预测：2027 年游戏行业裁员或达 2 万人</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">ASGC 创始人 Amir Satvat 预测，2027 年游戏行业裁员人数可能高达 20,000 人</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · PocketGamer.biz · 12月30日 10:50</div>
+            <p class="summary">ASGC 创始人 Amir Satvat 预测，2027 年游戏行业裁员人数可能高达 20,000 人。该机构的追踪数据显示，2026 年估计发生了 232 起裁员事件、共 13,924 人被裁，并有 67 家游戏公司关闭；需注意，2027 年数字仍是预测而非既成事实。</p><div class="blk"><span class="lbl">背景</span>ASGC 前身为 2022 年成立的 Amir Satvat Games Community，于 2025 年底更名，长期追踪行业裁员并为受影响从业者提供求职与职业支持。</div><div class="blk"><span class="lbl">影响</span>若预测成真，2027 年裁员规模将高于 2026 年估算，可能进一步加剧开发者对岗位稳定性和招聘前景的担忧。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://layoffs.asgc.gg/" target="_blank" rel="noopener">ASGC Games Industry Layoffs Tracker</a></li><li><a href="https://www.pocketgamer.biz/amir-satvats-industry-network-rebrands-to-always-supporting-the-games-community/" target="_blank" rel="noopener">Amir Satvat’s industry network rebrands to Always Supporting ...</a></li></ul></div>
+            <div class="tags">#games industry, #layoffs, #studio closures, #labor, #2027 forecast</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.pocketgamer.biz/amir-satvat-games-industry-layoffs-could-hit-20000-in-2027/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-20">
+          <summary>
+            <div class="card-head">
+              <span class="num">20</span>
+              <span class="title">《GTA 6》演员起诉 Rockstar，指控超范围使用其肖像</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">曾参与《GTA 6》制作的演员 George Anthony Richardson 在纽约起诉 Rockstar…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月30日 01:29</div>
+            <p class="summary">曾参与《GTA 6》制作的演员 George Anthony Richardson 在纽约起诉 Rockstar，称其自 2022 年 6 月起参与动作捕捉和配音，但成品角色 Boobie Ike 及宣传材料使用了他可识别的面部、身体和表演特征，超出协议授权范围。R 星据称否认角色外貌取自他，演员表显示脸模为 Mike Forbs，案件正以涉嫌违约为由推进。</p><div class="blk"><span class="lbl">背景</span>Rockstar 是《侠盗猎车手》系列开发商，这起诉讼已由 TMZ、IGN、Eurogamer 等媒体报道，公开报道称 R 星目前尚未就案件发表评论。</div><div class="blk"><span class="lbl">影响</span>该案凸显动作捕捉与配音合约中肖像授权范围、署名及宣传使用边界的重要性，可能影响游戏行业的演员合约实践。</div><div class="blk"><span class="lbl">舆论与讨论</span>目前争议集中在演员本人指控与 R 星及选角团队的否认之间，双方对是否存在面部扫描及角色外貌来源各执一词。</div><div class="cmt"><span class="cmt-who">当事演员 · George Anthony Richardson</span><span class="cmt-txt">称角色使用其可识别面部、身体和表演特征，超出协议授权，并要求修改演职员表署名。</span></div><div class="cmt"><span class="cmt-who">相关方 · 选角导演</span><span class="cmt-txt">否认扫描其面部或以他为基础设计 Boobie Ike，称项目只使用了他的声音。</span></div><div class="cmt"><span class="cmt-who">官方/当事方回应</span><span class="cmt-txt">R 星据称否认 Boobie Ike 的外貌取自 Richardson，演员表显示脸模为 Mike Forbs。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.ign.com/articles/actor-sues-rockstar-games-alleges-dev-used-his-likeness-for-gta-6-character-boobie" target="_blank" rel="noopener">Actor George Anthony Richardson Alleges GTA 6 Used His ...</a></li><li><a href="https://www.tmz.com/2026/12/28/rockstar-games-sued-by-actor-over-gta-vi/" target="_blank" rel="noopener">Rockstar Games Sued By Actor Who Claims His Likeness ... - TMZGTA 6 Actor Sues Rockstar Games, Claiming Boobie Ike ...Actor Claims Rockstar Stole His Likeness For - KotakuGTA 6&#x27;s credited Boobie Ike hits back at lawsuit claiming the ...Rockstar Officially Faces Lawsuit From Actor Over a GTA 6 ...One Of GTA 6&#x27;s Actors Is Suing Rockstar Games - Screen Rant</a></li><li><a href="https://www.eurogamer.net/gta-6-actor-lawsuit-rockstar-boobie-ike-likeness" target="_blank" rel="noopener">GTA 6&#x27;s credited Boobie Ike hits back at lawsuit claiming the ...</a></li><li><a href="https://www.ibtimes.co.uk/actor-sues-rockstar-over-gta-vi-character-likeness-1841519" target="_blank" rel="noopener">GTA 6 Actor Sues Rockstar Games, Claiming Boobie Ike ...</a></li></ul></div>
+            <div class="tags">#GTA6, #Rockstar Games, #lawsuit, #likeness rights, #voice acting</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/224180" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-21">
+          <summary>
+            <div class="card-head">
+              <span class="num">21</span>
+              <span class="title">《机动战士高达 激战任务 2》2027 年春季停服，官方筹备离线版</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">万代南梦宫宣布《机动战士高达 激战任务 2》将于 2027 年春季前后结束 PS4、PS5 及 Steam 版的在线服务…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 机核网 · 12月30日 01:25</div>
+            <p class="summary">万代南梦宫宣布《机动战士高达 激战任务 2》将于 2027 年春季前后结束 PS4、PS5 及 Steam 版的在线服务，军团与各对战模式出击功能一并停止。官方同时确认正在开发离线版，玩家届时仍可通过“MS 预览”查看已获得的机体，并在“自由演习”中操作机体。</p><div class="blk"><span class="lbl">背景</span>本作是万代南梦宫旗下的免费团队对战游戏，PS 版已运营约 8 年、Steam 版约 3 年；官方称离线版将以免费更新的形式推出，并在停服前调整 Steam 版运营日程，使可获取机体与 PlayStation 版保持一致。</div><div class="blk"><span class="lbl">影响</span>对长期玩家而言，这意味着数千小时积累的机体收藏将转为单机可查看与演习的“纪念版”，配乐包与 VR 通讯员等功能是否保留仍在评估；详细切换时间与数据继承方式待后续公告。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.ali213.net/news/html/2026-12/1065359.html" target="_blank" rel="noopener">万代宣布《高达激战任务2》27年春停服 改免费离线版</a></li><li><a href="https://www.msn.cn/zh-cn/gaming/%E9%80%9A%E7%94%A8/%E6%9C%BA%E5%8A%A8%E6%88%98%E5%A3%AB%E9%AB%98%E8%BE%BE-%E6%BF%80%E6%88%98%E4%BB%BB%E5%8A%A12%E9%A2%84%E8%AE%A12027%E5%B9%B4%E6%98%A5%E5%81%9C%E6%9C%8D-%E6%8E%A8%E5%85%8D%E8%B4%B9%E7%A6%BB%E7%BA%BF%E7%89%88/ar-AA2kzeeW" target="_blank" rel="noopener">机动战士高达 激战任务2预计2027年春停服，推免费离线版</a></li></ul></div>
+            <div class="tags">#高达, #激战任务2, #停服, #离线版, #服务型游戏</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.gcores.com/articles/224129" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-22">
+          <summary>
+            <div class="card-head">
+              <span class="num">22</span>
+              <span class="title">人民日报评《复联 5》：作品沦为自言自语，技术沦为机械表演</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">人民日报近日发文批评《复仇者联盟 5》票房自上映次日起显露疲态，认为系列为维持连续性不断堆叠人物与线索…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 知乎热榜 · 12月30日 11:00</div>
+            <p class="summary">人民日报近日发文批评《复仇者联盟 5》票房自上映次日起显露疲态，认为系列为维持连续性不断堆叠人物与线索，使单部作品失去完整性，最终「作品沦为自言自语，技术沦为机械表演」。文中还指出该系列第六部已提上日程，漫威式共享世界观正把创作者与观众裹挟进不断扩大的漩涡。</p><div class="blk"><span class="lbl">影响</span>「影片背景」 《复仇者联盟 5：毁灭之日》片长 151 分钟，集结至少 35 名超级英雄、同时打开 3 个宇宙并设计 6 场大场面；该片内地上映 3 天票房破 4 亿元，但豆瓣评分从 6.3 跌至 5.7—5.9，烂番茄新鲜度仅约 43%—51%，创下复联系列口碑新低。
+「行业影响」 在《复联 5》全球票房已超 15 亿美元、却因口碑拖累后续走势的背景下，这场批评折射出好莱坞系列电影过度依赖彩蛋与跨作品联动、把普通观众挡在「解码高墙」外的产业风险。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.thepaper.cn/newsDetail_forward_34805727" target="_blank" rel="noopener">人民日报评《复仇者联盟5》票房疲软：作品沦为自言自语，技术沦为机械...</a></li><li><a href="https://ent.sina.cn/2026-12-26/detail-inkfksqv6284599.d.html?vt=4" target="_blank" rel="noopener">复联5全球票房和口碑为什么反差这么大？|复仇者联盟5：毁灭之日|电影...</a></li><li><a href="https://news.qq.com/rain/a/20261228A05PAO00" target="_blank" rel="noopener">《复仇者联盟5》全球票房超15亿美元，受口碑拖累，后续走势越发疲软</a></li></ul></div>
+            <div class="tags">#漫威, #复联5, #电影产业, #超级英雄电影, #文化评论</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.zhihu.com/question/2121208133477590513" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
