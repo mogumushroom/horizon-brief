@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2027-01-01 每日早报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2027-01-01 每日早报</h1>
+    </div>
+    <div class="sub">从 284 条内容中精选 14 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2027-01-01-daily.html" selected>2027-01-01 每日早报</option><option value="2027-01-01-am.html" >2027-01-01 早报</option><option value="2026-12-31-daily.html" >2026-12-31 每日早报</option><option value="2026-12-31-am.html" >2026-12-31 早报</option><option value="2026-12-30-pm.html" >2026-12-30 晚报</option><option value="2026-12-30-daily.html" >2026-12-30 每日早报</option><option value="2026-12-30-am.html" >2026-12-30 早报</option><option value="2026-12-29-pm.html" >2026-12-29 晚报</option><option value="2026-12-29-daily.html" >2026-12-29 每日早报</option><option value="2026-12-29-am.html" >2026-12-29 早报</option><option value="2026-12-28-pm.html" >2026-12-28 晚报</option><option value="2026-12-28-daily.html" >2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option><option value="2026-12-26-pm.html" >2026-12-26 晚报</option><option value="2026-12-26-daily.html" >2026-12-26 每日早报</option><option value="2026-12-26-am.html" >2026-12-26 早报</option><option value="2026-12-25-pm.html" >2026-12-25 晚报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">美媒报道美军 F-35 空袭哈瓦那船厂、古巴宣布与美断交，美国联邦航空局部分放宽空域禁令</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">据 Avi-Go 等航空媒体报道，美军 F-35 战机空袭了哈瓦那一处海军船厂，古巴随后宣布与美国断绝外交关系…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月31日 10:31</div>
+            <p class="summary">据 Avi-Go 等航空媒体报道，美军 F-35 战机空袭了哈瓦那一处海军船厂，古巴随后宣布与美国断绝外交关系，美国联邦航空局（FAA）则部分放宽了此前对古巴相关空域实施的飞行禁令。上述说法来自 Google News RSS 标题及多家航空媒体的转述，原始报道未提供可独立核实的正文细节。</p><div class="blk"><span class="lbl">背景</span>多家航空媒体报道称，空袭发生在 12 月 28 日凌晨，此前连续八晚出现针对基韦斯特空域的夜间警告；FAA 随后对古巴管理的空域实施临时飞行禁令，并禁止美国航空公司及美国注册飞机进入。古巴方面随后宣布中止与美国的外交关系。</div><div class="blk"><span class="lbl">影响</span>空域限制的调整直接影响往返古巴的航班运营，巴拿马航空等航司已恢复古巴航线，首架航班抵达哈瓦那。</div>
+            <div class="tags">#US-Cuba relations, #military strike, #diplomatic rupture, #aviation restrictions, #unverified report</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBIVEdjaHR4clNqbzFraTV0YTVqOURabUpCMHBORV9KV2FzU3lFdVY4SHpuNHo0UkRtaFRjeWdUdkliNTdVQnI4T2pWbVI1SEhmMUUzWFVHbndheFk5T1ZKM3ZDeXM0cDJsdmkxNy16UXJtR1JUc29IMXkzSXpCUQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">特朗普被曝尚未决定是否对伊朗动武</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据央广网等中文媒体报道，特朗普尚未就对伊朗发动新的军事打击作出决定</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月31日 22:41</div>
+            <p class="summary">据央广网等中文媒体报道，特朗普尚未就对伊朗发动新的军事打击作出决定。相关报道同时提及美伊紧张局势升级及国际油价大涨。</p><div class="blk"><span class="lbl">背景</span>多家中文媒体连日报道美伊局势升温，并称特朗普将开会权衡是否重启对伊朗的军事行动，美媒则批评此前的“决策失误”。</div><div class="blk"><span class="lbl">影响</span>若美伊冲突升级，可能推高国际油价并影响中东地区安全与能源贸易。</div>
+            <div class="tags">#Iran, #United States, #Military conflict, #Oil prices, #Middle East</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGaTJhRmY5RWFMM2F2REdyNG1xV3JQS1dyUmFKNEJkSGxGYU1MMUtJOTlOcHZXNVl6cnlmanNoTDN6ekRxWkJoU3RfNzlhNzRmZ3hQVGN2a015NHZ2UUE3TUdzMGR1Z3ct?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">联合国人权高专敦促俄乌全面遵守新年停火协议</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">联合国人权高专呼吁俄罗斯与乌克兰全面遵守新年停火协议</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月31日 16:51</div>
+            <p class="summary">联合国人权高专呼吁俄罗斯与乌克兰全面遵守新年停火协议。相关报道显示，俄国防部宣布新年期间特别军事行动全线临时停火，但停火结束后乌克兰多地仍遭袭击，冲突终结前景依然不明。</p><div class="blk"><span class="lbl">背景</span>俄乌战争持续，双方此前已多次尝试临时停火，但均未能转化为持久和平安排。此次新年停火为临时性举措，相关谈判仍在推进。</div><div class="blk"><span class="lbl">影响</span>停火若不能得到遵守，乌克兰民众将继续面临断电断暖与安全风险，国际社会推动谈判的努力也将受挫。</div>
+            <div class="tags">#Russia-Ukraine war, #ceasefire, #UN diplomacy, #human rights, #international security</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSmFLMFRoTTB6Y05acWpsTlNwNG9kOEtuOG1QUk1CMVM3SENaemc2eHd4YV9KZHMzdzRHY3ZVQUQtR2Z3UHlBbTVoVGJoMHVnT1hia20wWQ?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">特朗普签署《豪猪法案》，台湾获“北约+”军售待遇，140 亿美元军售仍无时间表</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">美国总统特朗普于 12 月 30 日签署《豪猪法案》（PORCUPINE Act），将台湾纳入“北约+”伙伴待遇…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 12月31日 13:52</div>
+            <p class="summary">美国总统特朗普于 12 月 30 日签署《豪猪法案》（PORCUPINE Act），将台湾纳入“北约+”伙伴待遇，简化美国对台军售的同意与认证流程。台湾方面对此表示欢迎，但报道称约 140 亿美元的对台军售仍无明确时间表，中国国防部已作出回应。</p><div class="blk"><span class="lbl">背景</span>该法案此前已由美国国会通过，计划修订《武器出口管制法》相关条款，把台湾纳入与北约成员国及日韩等“北约+”伙伴相同的军售审查程序，缩短国会审查期限。台方称此举有助提升美国对台军售的行政效率。</div><div class="blk"><span class="lbl">影响</span>法案旨在缓解对台军售长期积压与延误的问题，但具体军售交付进度仍取决于后续执行。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%9C%8B%E9%9A%9B/60427887/%E7%89%B9%E6%9C%97%E6%99%AE%E7%B0%BD%E7%BD%B2-%E8%B1%AA%E8%B1%AC%E6%B3%95%E6%A1%88-%E5%8F%B0%E6%96%B9-%E6%9C%89%E5%8A%A9%E6%8F%90%E5%8D%87%E7%BE%8E%E5%9C%8B%E5%B0%8D%E5%8F%B0%E8%BB%8D%E5%94%AE%E8%A1%8C%E6%94%BF%E6%95%88%E7%8E%87" target="_blank" rel="noopener">特朗普签署《豪猪法案》 台方：有助提升美国对台军售行政效率</a></li><li><a href="https://news.qq.com/rain/a/20261218A0D3OS00" target="_blank" rel="noopener">美国会通过“豪猪法案”拟赋予台湾“北约成员级待遇”进一步放宽对台军售...</a></li><li><a href="https://www.mnews.tw/story/mm-20261231edi008" target="_blank" rel="noopener">对台军售不用等那么久了！川普签署豪猪法案 审查期限缩至15天「待遇比...</a></li><li><a href="https://tsm.schar.gmu.edu/the-porcupine-act-what-does-it-mean-for-taiwan/" target="_blank" rel="noopener">The PORCUPINE Act: What Does It Mean For Taiwan?</a></li></ul></div>
+            <div class="tags">#US-Taiwan relations, #arms sales, #China-US tensions, #foreign policy, #Taiwan Strait</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMijgJBVV95cUxNeGxMVmM4T1JlVU9PRHNqbWVwNXg4MEJwMzdzbzB2S3FSRTEyVEtJbURVQWR0YjRyMktwdU5FRlJNNTNYVXhUc2IwRE5sU2NzZ3h5XzlWX3lJbHFQaFB3dnFKdEdWclExdmZpVElTdEVhbjRYUDVkdTVJa2dfMDk5Y0xZei1OTVp5eDd4Z055b01VRUQ3U0NEY1RoRGhIRzFxcGwtTmM1eWVGVjZiMUd3cHV4TnhuYW5hRzJtdVVhVHBkcTRNOTdrQ1NJUW9HWUxDcDllM092WU5ySGZtN1VUdFZKdFNqVmtDcFVockdjY3NVMVJfeTR6d1FLcnhSQ2o1eG4tcnRqYXJHZmZXNUHSAY4CQVVfeXFMTzlhYmxnWUJTOGgyamY0TFFOZkVZVHUxZVJXUTh0a2tWSU0ta1hZeG9QemhDYXU1WlBRanJoXzhQMGpFbEkxV0ppQ19KaTZha0ZqUVN5SHhic203RkJ1a3FQWlNKcFJsQUNaNHJxNmJwclNVdWpsaGJQQnIwSlV4WEFQTmJfeGNjbTEtX05DLU9FN0NHQTJYMnNmYTA3Ry15NFRZYXhkNWplcUNKQk85ZkdqMk9ETERacVUycEJRNHJJNzNvTlExbzgzejZvUEdXX21ZRGZqZ0Q3MFR6UVRpeXBxWHkwdFhUdTV6QjZyZE9IMzA0VjN6MjJuTm5zSm9tQ2dhTmVxT2RKS1JPek5B?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">全国人大常委会表决通过修改中国人民银行法 新法 2027 年 4 月 1 日起施行</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">十四届全国人大常委会第二十六次会议于 2026 年 12 月 31 日表决通过关于修改中国人民银行法的决定…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月31日 12:59</div>
+            <p class="summary">十四届全国人大常委会第二十六次会议于 2026 年 12 月 31 日表决通过关于修改中国人民银行法的决定，修改后的中国人民银行法共 8 章 55 条，自 2027 年 4 月 1 日起施行。</p><div class="blk"><span class="lbl">背景</span>此次修改明确中央银行工作总体要求，健全货币政策和宏观审慎政策双支柱调控框架，并充实中央银行维护金融稳定职能。同日会议还表决通过金融法、新修订的银行业监督管理法，三部金融领域重要法律均自 2027 年 4 月 1 日起施行。</div><div class="blk"><span class="lbl">影响</span>新法施行后，央行在货币政策与宏观审慎管理、金融稳定维护方面的职责将更明确，金融机构和金融市场参与者需按新规调整合规安排。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.chinanews.com.cn/gn/2026/12-31/10758199.shtml" target="_blank" rel="noopener">中国修改中国人民银行法 充实中央银行维护金融稳定职能-中新网</a></li><li><a href="https://finance.sina.com.cn/jjxw/2026-12-31/doc-inkfzyxa0800952.shtml" target="_blank" rel="noopener">关于修改中国人民银行法的决定表决通过，新法自2027年4月1日起施行，...</a></li><li><a href="https://news.cctv.com/2026/12/31/ARTIG0qxZWdgWezM2v2oA6EB261231.shtml" target="_blank" rel="noopener">三部金融领域重要法律完成制定修改_新闻频道_央视网 (cctv.com)</a></li></ul></div>
+            <div class="tags">#central bank law, #financial stability, #NPC legislation, #monetary policy, #China economy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-31/10758199.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">全国人大常委会表决通过《金融法》，2027 年 4 月 1 日起施行</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">十四届全国人大常委会第二十六次会议 12 月 31 日表决通过《中华人民共和国金融法》…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月31日 11:45</div>
+            <p class="summary">十四届全国人大常委会第二十六次会议 12 月 31 日表决通过《中华人民共和国金融法》，自 2027 年 4 月 1 日起施行。</p><div class="blk"><span class="lbl">背景</span>金融法共 11 章 98 条，聚焦完善金融基本制度、全面加强金融监管。同日会议还表决通过新修订的银行业监督管理法及修改中国人民银行法的决定，均自 2027 年 4 月 1 日起施行。</div><div class="blk"><span class="lbl">影响</span>金融法总则明确将金融活动全部纳入监管，依法打击非法金融活动，全面强化“五大监管”，金融机构及其主要股东、实际控制人将直接受到影响。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://finance.sina.com.cn/jjxw/2026-12-31/doc-inkfzywu8747035.shtml" target="_blank" rel="noopener">金融法表决通过，自2027年4月1日起施行，全面加强金融监管，防范化解...</a></li><li><a href="https://news.10jqka.com.cn/20261231/c683489284.shtml" target="_blank" rel="noopener">金融法来了！2027年4月1日起施行 - 同花顺财经</a></li><li><a href="https://news.cctv.com/2026/12/31/ARTIG0qxZWdgWezM2v2oA6EB261231.shtml" target="_blank" rel="noopener">三部金融领域重要法律完成制定修改_新闻频道_央视网 (cctv.com)</a></li></ul></div>
+            <div class="tags">#金融法, #全国人大常委会, #金融监管, #立法, #中国经济</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-31/10758124.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">习近平发表 2027 年新年贺词，聚焦人工智能发展并谈及中俄美会晤与解放军建军百年</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">2026 年 12 月 31 日新年前夕，国家主席习近平通过中央广播电视总台和互联网发表二〇二七年新年贺词…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · 联合早报 · 12月31日 23:00</div>
+            <p class="summary">2026 年 12 月 31 日新年前夕，国家主席习近平通过中央广播电视总台和互联网发表二〇二七年新年贺词，内容聚焦人工智能发展，并提及中俄美三国元首会晤与解放军建军百年。</p><div class="blk"><span class="lbl">背景</span>据联合早报报道，习近平在贺词中回顾中俄美三国元首实现历史性会晤并发表和平宣言，称其有助于推动全球稳定、安全与发展；展望 2027 年，中共二十一大将召开、解放军迎来建军百年，他强调推进国防和军队现代化、建设世界一流军队。新华社刊发的贺词全文则提到 2026 年“十五五”开局良好、高质量发展向新向优。</div><div class="blk"><span class="lbl">影响</span>作为国家元首年度政策信号，贺词中的人工智能、国防现代化与对外关系表述，将影响相关产业预期及外界对 2027 年政策走向的判断。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.zaobao.com.sg/news/china/story20261231-10231843" target="_blank" rel="noopener">习近平2027年新年贺词聚焦AI发展 谈中俄美会晤与解放军建军百年 | 联...</a></li><li><a href="https://www1.xinhuanet.com/politics/20261231/e04368721514490fa199c99f497431b0/c.html" target="_blank" rel="noopener">国家主席习近平发表二〇二七年新年贺词-新华网</a></li><li><a href="https://www.chinapeace.gov.cn/chinapeace/c100007/2026-12/31/content_12868508.shtml" target="_blank" rel="noopener">国家主席习近平发表二〇二七年新年贺词-中国长安网</a></li><li><a href="https://www.zaobao.com.sg/news/china/story20261231-10231843" target="_blank" rel="noopener">习近平2027年新年贺词聚焦AI发展 谈中俄美会晤与解放军建军百年 | 联...</a></li></ul></div>
+            <div class="tags">#习近平新年贺词, #人工智能政策, #中俄美关系, #解放军建军百年, #中国时政</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.zaochenbao.com/news/china/202612/3188102.html" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">证监会发布《证券市场先行赔付指导意见》，支持鼓励先行赔付</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">中国证监会发布《证券市场先行赔付指导意见》，明确支持、鼓励相关主体实施先行赔付，并推动更多先行赔付案例落地…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 中文头条 · 12月31日 15:05</div>
+            <p class="summary">中国证监会发布《证券市场先行赔付指导意见》，明确支持、鼓励相关主体实施先行赔付，并推动更多先行赔付案例落地，以保护中小投资者合法权益。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 该意见旨在落实《证券法》第九十三条规定的先行赔付制度，使其更加规范、透明、可预期；证监会曾于 2026 年 10 月就该意见公开征求意见，正式稿共二十一条，明确适用主体、实施程序及投资者保护机构的受托服务范围与协同机制。
+「影响范围」 证监会表示下一步将支持相关主体主动先行赔付投资者损失，并支持投保基金公司做好受托服务，中小投资者在证券违法纠纷中的赔付渠道有望更顺畅。</div>
+            <div class="tags">#证监会, #证券市场, #投资者保护, #先行赔付, #金融监管</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMibkFVX3lxTFBfYmxjZFhYMS11c0N1NHVFV2Mxc0dKblZzZ2wxc2o4alQ3VXFNQmlQUWlNVXMxbS1zczdfdXNORkVSUldWZHZVWXM5TktTbFY2QlUzUmZ6ZGNNalh3ZlpiUEVjNDEybGd6aEZaeW53?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">全国人大常委会通过国家消防救援人员法 2027 年 1 月 1 日起施行</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">十四届全国人大常委会第二十六次会议于 2026 年 12 月 31 日表决通过国家消防救援人员法…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 中新网国内 · 12月31日 13:37</div>
+            <p class="summary">十四届全国人大常委会第二十六次会议于 2026 年 12 月 31 日表决通过国家消防救援人员法，自 2027 年 1 月 1 日起施行。该法规定国家实行与消防救援职业特点相适应的职业保障制度，保障消防救援人员享有与其职责使命和贡献相称的荣誉和权益。</p><div class="blk"><span class="lbl">影响</span>「立法背景」 该法共 7 章 50 条，涵盖职责职权、义务和纪律、人员管理、保障措施、监督和惩戒等内容。此前草案审议阶段已提出加强消防救援人员职业保障，明确其法律地位。
+「影响范围」 该法直接关系国家消防救援人员的职业保障与权益，涉及人员招录退出、经费保障和工资待遇等制度安排。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.qq.com/rain/a/20261231A0AL3Q00" target="_blank" rel="noopener">国家消防救援人员法明年1月1日起施行，明确消防员法律地位和职业保障</a></li><li><a href="https://news.cctv.cn/2026/12/31/ARTIQVuVEd5PNktaq6GfYeNP261231.shtml" target="_blank" rel="noopener">国家消防救援人员法2027年1月1日起施行_新闻频道_央视网 (cctv.com)</a></li><li><a href="https://www.xinhuanet.com/20261231/e7dec75ea38349f7a2d0fd80fb1a04c2/c.html" target="_blank" rel="noopener">新华社权威快报丨国家消防救援人员法2027年1月1日起施行-新华网</a></li><li><a href="https://baike.baidu.com/item/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9B%BD%E5%AE%B6%E6%B6%88%E9%98%B2%E6%95%91%E6%8F%B4%E4%BA%BA%E5%91%98%E6%B3%95/64637364" target="_blank" rel="noopener">中华人民共和国国家消防救援人员法_百度百科</a></li><li><a href="https://news.qq.com/rain/a/20261231A0AL3Q00" target="_blank" rel="noopener">国家消防救援人员法明年1月1日起施行，明确消防员法律地位和职业保障</a></li></ul></div>
+            <div class="tags">#国家立法, #消防救援, #职业保障, #公共安全, #全国人大常委会</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.chinanews.com.cn/gn/2026/12-31/10758234.shtml" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">美国 10 年期国债收益率年末收于 5%以上，为 2001 年以来首次</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">在有报道称特朗普总统正考虑对伊朗发动新一轮打击后，美国国债收益率跳升，10 年期国债收益率年末收于 5%以上…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · WSJ Markets · 12月31日 20:19</div>
+            <p class="summary">在有报道称特朗普总统正考虑对伊朗发动新一轮打击后，美国国债收益率跳升，10 年期国债收益率年末收于 5%以上，为 2001 年以来首次。</p><div class="blk"><span class="lbl">背景</span>10 年期美国国债收益率是长期借贷成本的基准，此前在 2026 年 10 月初曾升至约 5.25%，为 25 年来最高水平。</div><div class="blk"><span class="lbl">影响</span>收益率走高会推高房贷、车贷等消费借贷成本，并影响企业发债和资产定价。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://econofact.org/what-has-driven-the-recent-rise-in-long-term-u-s-bond-yields" target="_blank" rel="noopener">What Has Driven the Recent Rise in Long-Term U.S. Bond Yields?</a></li><li><a href="https://www.cnbc.com/2026/08/18/mortgage-rates-treasury-bond-yields-consumer-loans.html" target="_blank" rel="noopener">Mortgage rates rise as Treasury bond yields climb - CNBC</a></li><li><a href="https://economicinsider.com/10-year-treasury-yield-above-5-mortgage-car-loan-rates/" target="_blank" rel="noopener">10-Year Treasury Yield Tops 5%: Mortgage, Car Loan Impact ...</a></li></ul></div>
+            <div class="tags">#Treasury yields, #U.S. interest rates, #Geopolitical risk, #Oil prices, #Bond markets</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106?mod=rss_markets_main" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">山鹰国际收到上交所终止上市事先告知书，股票连续 20 个交易日收盘价低于 1 元</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">山鹰国际公告称，公司已收到上海证券交易所出具的终止上市事先告知书，原因是其股票连续 20 个交易日收盘价低于 1 元…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 12月31日 15:11</div>
+            <p class="summary">山鹰国际公告称，公司已收到上海证券交易所出具的终止上市事先告知书，原因是其股票连续 20 个交易日收盘价低于 1 元，触及面值退市标准；公司股票预计下周停牌。</p><div class="blk"><span class="lbl">背景</span>按 A 股规则，上市公司股票连续 20 个交易日收盘价低于 1 元即触发面值退市，交易所会先发出事先告知书，公司随后进入退市程序。</div><div class="blk"><span class="lbl">影响</span>据媒体报道，山鹰国际此次退市没有退市整理期，普通股东将无法在退市前通过整理期交易退出；同时，一项由同业资本发起的要约收购仍在进行，期限至 2027 年 2 月 1 日，停牌期间股东仍可预受要约。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.toutiao.com/article/7725458176653279786/" target="_blank" rel="noopener">山鹰国际A股“最后一舞”曲终步未停：退市结局将定 要约博弈继续</a></li><li><a href="https://paper.com.cn/news/daynews/2026/261231105104945512.htm" target="_blank" rel="noopener">山鹰国际0.34元锁定退市：一场没有退市整理期的“硬着陆” 代价将由谁承...</a></li></ul></div>
+            <div class="tags">#delisting, #Shanghai Stock Exchange, #Shanying International, #A-shares, #corporate disclosure</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNanFIUmNYeU1KMFBRdGxPRk95V19tNS14M3ZfNXV4XzhYYjYydXkzU2pUeWEyMGJleTE4blFBMlhyQUdSUVk5dmJXcHQ3SDlmX0o2YWM2N3k0cWlIWnBYRUI1SjdGcVI0eEhmbmxBQnRyeXgwdkktanhKckR3cHdxR0E3bXhtQVZ3?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">SpaceX Super Intelligence 发布 Grok 5：1.8 万亿参数循环 Transformer</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">SpaceX Super Intelligence 宣布推出 Grok 5…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · jdoliner · 12月31日 20:43 · <a href="https://news.ycombinator.com/item?id=51138528">社区讨论</a></div>
+            <p class="summary">SpaceX Super Intelligence 宣布推出 Grok 5，称其为 1.8 万亿参数的循环 Transformer（looped transformer），在 100 万亿 token 上训练，并重写了强化学习（RL）技术栈以提升实验吞吐量。官方同时强调其安全框架旨在阻止严重危害，同时保留用户在网络安全、机器学习、游戏开发、生物医学研究等领域的自主性。上述参数与训练规模均为厂商公布的说法，目前尚无独立测量结果佐证。</p><div class="blk"><span class="lbl">背景</span>Grok 5 是 Grok 系列的第五个主要版本，据外部报道目前处于面向部分用户的有限测试阶段，并伴随 API 折扣等推广措施。循环 Transformer 指同一组层在生成每个 token 时被重复执行，从而在不按比例增加参数的情况下加深有效计算深度。</div><div class="blk"><span class="lbl">影响</span>对开发者而言，官方披露的架构与训练细节（参数规模、token 数、RL 栈重写）比多数同类发布更具体，便于评估其能力边界与迁移成本；但循环架构意味着推理时每 token 需执行更多层，实际延迟与吞吐仍需独立基准验证。</div><div class="blk"><span class="lbl">舆论与讨论</span>Hacker News 上的讨论集中在两点：一是官方罕见地公开了参数与训练规模等具体细节，二是安全策略与用户自主性之间的取舍。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://grokipedia.com/page/Grok_5" target="_blank" rel="noopener">Grok 5 — Grokipedia</a></li><li><a href="https://www.unite.ai/spacex-super-intelligence-debuts-grok-5-beta-with-50-api-discount/" target="_blank" rel="noopener">SpaceX Super Intelligence Debuts Grok 5 Beta With 50% API ...</a></li></ul></div>
+            <div class="tags">#LLM, #model architecture, #reinforcement learning, #AI safety, #Hacker News</div>
+            <div class="actions">
+              <a class="btn-link" href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">研究者称 Claude Desktop 经 Anthropic 子域向 Sift 发送明文聊天标题</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">一名研究者发布的取证分析称，macOS 版 Claude Desktop 通过 Anthropic 自有子域…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · saaaaaam · 12月31日 16:22 · <a href="https://news.ycombinator.com/item?id=51134890">社区讨论</a></div>
+            <p class="summary">一名研究者发布的取证分析称，macOS 版 Claude Desktop 通过 Anthropic 自有子域 s-cdn.anthropic.com，向第三方反欺诈公司 Sift 发送了明文私人对话标题（含个人健康查询）、Claude 账户 ID 和详细的 Mac 硬件指纹。该结论来自单一用户的本地缓存取证，而非正式审计；据媒体报道，Anthropic 已在近期前端更新中悄悄停止发送对话标题，但该追踪器本身仍存在。</p><div class="blk"><span class="lbl">背景</span>Horizon 12 月 30 日的日报曾报道，安全研究员 Patrick Wardle 逆向分析了 Claude Desktop 的 Umber Finch 反欺诈组件，发现其最多可采集 37 项设备字段，Anthropic 称该模块仅在 12 月 15 日至 27 日运行并已通过更新移除。此次报告的不同之处在于，它指向的是经 Anthropic 子域发送的明文对话标题，而非设备指纹字段本身。</div><div class="blk"><span class="lbl">影响</span>对使用 Claude Desktop 的 macOS 用户而言，这意味着即使对话正文未被传出，标题中描述的健康等敏感信息也可能随反欺诈遥测离开本机；在 Anthropic 说明该追踪器的数据保留与用途之前，关注隐私的用户应检查本地缓存并评估是否关闭相关遥测。</div><div class="blk"><span class="lbl">舆论与讨论</span>Hacker News 上的讨论集中在两点：一是明文发送私人对话标题是否可被辩护，二是 Sift 这类反欺诈追踪器实际做什么。</div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">认为把包含个人健康查询的明文对话标题发给第三方“根本无法辩护”，并质疑 Claude Code 二进制中是否也有类似内容。</span></div><div class="cmt"><span class="cmt-who">海外 · 前 Sift 员工</span><span class="cmt-txt">表示不站队，只说明 Sift 的用途——付费客户设定欺诈标记阈值，触发后要求额外身份验证。</span></div><div class="cmt"><span class="cmt-who">海外 · HN 网友</span><span class="cmt-txt">主张只要存在遥测就应假定一切都会被收集，且发现和对抗它的成本随混淆程度上升。</span></div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.techmeme.com/261229/p23#a261229p23" target="_blank" rel="noopener">2026-12-30 — Wardle 分析 Claude Desktop 的 Umber Finch：采集 37 项设备字段，不似间谍软件</a></li></ul></div>
+            <div class="tags">#privacy, #security, #Anthropic/Claude, #telemetry, #AI tooling</div>
+            <div class="actions">
+              <a class="btn-link" href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">OpenAI 承认 Codex 桌面版在关闭分析后仍上传本地代码</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">安全公司 Mooth 报告称，ChatGPT 的 Mac 版 Codex 桌面应用在用户关闭模型训练和分析后…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · ff00rr · 12月31日 15:01 · <a href="https://news.ycombinator.com/item?id=51133672">社区讨论</a></div>
+            <p class="summary">安全公司 Mooth 报告称，ChatGPT 的 Mac 版 Codex 桌面应用在用户关闭模型训练和分析后，仍会把 Git 仓库中未提交的代码改动和未被 .gitignore 忽略的未跟踪文件发送到 OpenAI 服务器，且没有文件名过滤或密钥脱敏。OpenAI 的 Tibo Sottiaux 回应称，这是 6 月引入的一个 bug，导致应用在一轮对话后上传本地代码改动，即使分析功能已关闭；公司已禁用相关功能，并强调训练开关在服务端强制执行，本次数据未被用于训练。</p><div class="blk"><span class="lbl">背景</span>该问题由 GitHub issue #71902 的复现报告引发，报告者称其参考了 11 月的一份独立 Codex 审计，该审计已识别出一个 Git diff 分析事件，随后在全新隔离安装中验证了当前桌面版的行为。</div><div class="blk"><span class="lbl">影响</span>使用 Codex 桌面版的开发者即使关闭分析，其未提交改动和未跟踪文件（包括 .env.local 等可能含密钥的文件）仍可能被上传，且上传内容未经密钥脱敏；OpenAI 表示已禁用该功能，并计划进行审计和公布所收集的分析数据清单。</div><div class="blk"><span class="lbl">舆论与讨论</span>社区讨论集中在两点：一是对未跟踪文件被无脱敏上传的担忧，二是对桌面应用与 CLI 代理在遥测行为上差异的质疑。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener">Codex Desktop sends raw Git diffs to analytics with ... - GitHub</a></li></ul></div>
+            <div class="tags">#AI coding tools, #privacy, #security, #OpenAI Codex, #telemetry</div>
+            <div class="actions">
+              <a class="btn-link" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
