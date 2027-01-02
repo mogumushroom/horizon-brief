@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon 2027-01-02 晚报</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e6e8ee;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --score-bg: #fef3c7;
+    --score-fg: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #272b36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --score-bg: #451a03;
+      --score-fg: #fcd34d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { margin-bottom: 14px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .archive-select {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 18px 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .card[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .card-head { display: flex; align-items: flex-start; gap: 9px; }
+  .num {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .score {
+    flex: none;
+    background: var(--score-bg);
+    color: var(--score-fg);
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 99px;
+    margin-top: 2px;
+  }
+  .oneliner {
+    margin-top: 6px;
+    padding-left: 31px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-body {
+    padding: 2px 16px 16px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 10px 0 8px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .summary { margin: 8px 0 12px; }
+  .blk { margin: 10px 0; }
+  .cmt {
+    margin: 7px 0;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid #7c3aed;
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .cmt-who {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .lbl {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px; border-radius: 5px;
+    margin-right: 6px;
+  }
+  .refs { margin-top: 10px; font-size: 13px; }
+  .refs ul { margin: 6px 0 0 18px; padding: 0; }
+  .refs a { color: var(--accent); text-decoration: none; }
+  .tags { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .actions { margin-top: 14px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>🌅 Horizon 2027-01-02 晚报</h1>
+    </div>
+    <div class="sub">从 371 条内容中精选 14 条 · 点击任意标题展开详情</div>
+    <div class="toolbar">
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=true)">全部展开</button>
+      <button class="btn" onclick="document.querySelectorAll('details.card').forEach(d=>d.open=false)">全部收起</button>
+      <select class="archive-select" onchange="if(this.value)location.href=this.value"><option value="2027-01-02-pm.html" selected>2027-01-02 晚报</option><option value="2027-01-02-daily.html" >2027-01-02 每日早报</option><option value="2027-01-02-am.html" >2027-01-02 早报</option><option value="2027-01-01-pm.html" >2027-01-01 晚报</option><option value="2027-01-01-daily.html" >2027-01-01 每日早报</option><option value="2027-01-01-am.html" >2027-01-01 早报</option><option value="2026-12-31-daily.html" >2026-12-31 每日早报</option><option value="2026-12-31-am.html" >2026-12-31 早报</option><option value="2026-12-30-pm.html" >2026-12-30 晚报</option><option value="2026-12-30-daily.html" >2026-12-30 每日早报</option><option value="2026-12-30-am.html" >2026-12-30 早报</option><option value="2026-12-29-pm.html" >2026-12-29 晚报</option><option value="2026-12-29-daily.html" >2026-12-29 每日早报</option><option value="2026-12-29-am.html" >2026-12-29 早报</option><option value="2026-12-28-pm.html" >2026-12-28 晚报</option><option value="2026-12-28-daily.html" >2026-12-28 每日早报</option><option value="2026-12-28-am.html" >2026-12-28 早报</option><option value="2026-12-27-pm.html" >2026-12-27 晚报</option><option value="2026-12-27-daily.html" >2026-12-27 每日早报</option><option value="2026-12-27-am.html" >2026-12-27 早报</option></select>
+    </div>
+  </header>
+  <main>
+    <h2 class="sec-title">🌍 海外与国际</h2>
+        <details class="card" id="item-1">
+          <summary>
+            <div class="card-head">
+              <span class="num">1</span>
+              <span class="title">美以对伊朗发动新一轮大规模空袭，哈梅内伊下落未明，伊朗已展开反击</span>
+              <span class="score">10.0</span>
+            </div>
+            <div class="oneliner">美国和以色列对伊朗发动新一轮大规模军事打击，美军称动用了据报为其威力最大的非核武器，伊朗多个城市及民用设施遭袭…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 1月2日 03:22</div>
+            <p class="summary">美国和以色列对伊朗发动新一轮大规模军事打击，美军称动用了据报为其威力最大的非核武器，伊朗多个城市及民用设施遭袭，至少三名儿童死亡。特朗普称军事行动“远未结束”，并称伊朗最高领袖哈梅内伊“可能已身亡”，但其下落目前未获证实；伊朗已展开反击，多个中东国家面临导弹威胁。</p><div class="blk"><span class="lbl">背景</span>这是美以对伊朗的再度联合打击，此前双方已发生多轮军事交锋。以媒报道称伊朗武装部队总参谋部副部长在袭击中身亡，伊朗互联网被切断；中国外交部对此表示反对和谴责，敦促立即停止军事行动。</div><div class="blk"><span class="lbl">影响</span>冲突外溢风险上升，多个中东国家受到波及，中国驻科威特使馆已提醒中国公民加强安全防范；市场方面，链上原油合约飙涨逾 7%，比特币失守 4.7 万美元。</div>
+            <div class="tags">#Iran, #US-Israel strikes, #Khamenei, #Middle East conflict, #China diplomacy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9nejFxT3lrRFBnWTBIRFNlMUxGUGxWV2RhZ0VYMWwyV0FDd3M4YWJ0WTlLQllJeUdGMVZXb0hEQnZZUnkxSkRjSy1CYkNyU2RjMWlXUGtzSXJIbl9rMzQ4dVJWZnR3NzTSAWxBVV95cUxNX09MX0lkbjktM3B0eDA5UkVzOFNHcWVhRXhrbmZ0SldWTVVXY2ZYSU5CcGVrMHpibjRYN1lURnJZVDc1UjZSZEJTMk5OYWZ6LTkwV2l2MjNSRHBOeDcycmdmVFJMelN0dW5QVlA?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-2">
+          <summary>
+            <div class="card-head">
+              <span class="num">2</span>
+              <span class="title">以军称对伊朗导弹发射场和防空系统实施精确打击，伊朗多地传出爆炸声</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">以色列军方称对伊朗导弹发射场和防空系统等目标实施了精确打击</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 1月2日 07:40</div>
+            <p class="summary">以色列军方称对伊朗导弹发射场和防空系统等目标实施了精确打击；伊朗多地传出爆炸声，德黑兰防空系统启动，伊朗关闭领空并将学校转为线上教学。</p><div class="blk"><span class="lbl">背景</span>此次打击发生在以伊紧张局势持续升级之际，以军总参谋长已下令大规模增兵，以应对潜在的多战线局势。</div><div class="blk"><span class="lbl">影响</span>以色列全国转入必要活动状态，停止教育和社交等活动；中国驻以色列和伊朗使馆分别发布紧急安全提醒，要求在当地的公民加强防范。</div>
+            <div class="tags">#Israel-Iran conflict, #Middle East security, #Military strikes, #Regional escalation, #Travel advisories</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5oVWdLbFNWOUdIRmVVa3ZicUJNcWZxSjY2cmpOZWdYcWZ6YXhtT2ZGU2h6VHd3eVNFM05JUVQxRURsNl8yQ0JVQ3hmMVFNcVpvc3JoQVpyUmJSYmgxOTlhXy0wdkZqRFpQNm5HZ3lzTEJydXlTYksxc1BlUlQ0c1E?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-3">
+          <summary>
+            <div class="card-head">
+              <span class="num">3</span>
+              <span class="title">美媒称美军正为可能再次袭击古巴做准备，特朗普未排除派遣地面部队</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">据中国金融信息网等媒体援引美媒报道，美军正在为可能再次袭击古巴做准备，相关行动被描述为施压古巴接受“一系列全面要求”</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 1月2日 00:55</div>
+            <p class="summary">据中国金融信息网等媒体援引美媒报道，美军正在为可能再次袭击古巴做准备，相关行动被描述为施压古巴接受“一系列全面要求”。另有报道称，特朗普拒绝排除向古巴派遣地面部队。</p><div class="blk"><span class="lbl">背景</span>此前美国已对古巴发动空袭，联合国安理会应古巴请求召开紧急会议，多数成员谴责美方行动，但会议未采取任何行动（tool-1-2、tool-1-4、tool-1-5）。古巴方面则否认美方关于其生产“进攻性武器”的指控，称相关无人机生产仅用于防御。</div><div class="blk"><span class="lbl">影响</span>分析人士指出，美方军事施压将给古巴经济带来沉重代价，并可能波及加勒比地区航运路线与能源供应（tool-2-2、tool-2-4）。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.reuters.com/live/live-un-security-council-holds-emergency-meeting-after-us-strikes-cuba-2026-12-29/" target="_blank" rel="noopener">UN Security Council holds emergency meeting after US strikes ...</a></li><li><a href="https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack" target="_blank" rel="noopener">U.S. defends Cuba strikes during U.N. Security Council ... - NPR</a></li><li><a href="https://www.usnews.com/news/us/articles/2026-12-29/the-latest-un-to-hold-emergency-meeting-over-us-attack-on-cuba" target="_blank" rel="noopener">The Latest: US Faces Criticism at UN Over Cuba Strike but ...</a></li><li><a href="https://www.atlanticcouncil.org/dispatches/the-long-economic-tail-of-precision-military-strikes-against-cuba/" target="_blank" rel="noopener">The long economic tail of precision military strikes against Cuba</a></li><li><a href="https://www.nytimes.com/2026/12/29/business/trump-cuba-strikes-us-oil-gas-shipping.html" target="_blank" rel="noopener">Cuba Strike Threatens Key U.S. Oil and Gas Shipping Route ...</a></li></ul></div>
+            <div class="tags">#Cuba, #United States, #Military conflict, #United Nations, #International security</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0wdkFlRS10c1ViVk9GWUJfMXhPYkZDVnNmY3YxdXNzTnJQRV9CbHZlY29IaW9iU09vM2U3Yk9nQ3RnbFN0dHdiSjBMdTYwWTBMd0toUnVPSkhzWkdwMnA3RC1nWnJVQlE?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-4">
+          <summary>
+            <div class="card-head">
+              <span class="num">4</span>
+              <span class="title">伊朗向至少七国发动报复性打击，伊拉克、阿联酋、沙特等多国响起爆炸声</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">伊朗伊斯兰革命卫队称，为报复美以新一轮袭击，已向至少七个国家发动导弹和无人机打击，目标包括美国基地和雷达站</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 国际 · 1月2日 07:15</div>
+            <p class="summary">伊朗伊斯兰革命卫队称，为报复美以新一轮袭击，已向至少七个国家发动导弹和无人机打击，目标包括美国基地和雷达站。伊拉克、阿联酋、沙特等多国报告响起爆炸声，沙特称拦截了射向利雅得及东部地区的伊朗导弹。</p><div class="blk"><span class="lbl">背景</span>此次打击发生在美以对伊朗官员、核设施和军事目标发动联合袭击之后，德黑兰方面称这是对袭击的回应。伊朗革命卫队表示，其打击了四个海湾国家的美国基地和一处雷达站。</div><div class="blk"><span class="lbl">影响</span>海湾多国进入警戒状态，中国驻巴林大使馆已提醒在巴林中国公民加强安全防范，马来西亚外交部也敦促国人远离军事活动区域。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.aljazeera.com/news/2027/1/2/alerts-issued-as-iran-attacks-gulf-nations-in-response-to-us-israel-strikes" target="_blank" rel="noopener">Alerts issued as Iran attacks Gulf nations in response to US ...</a></li><li><a href="https://www.newsweek.com/map-countries-targeted-iran-us-israeli-strikes-12912950" target="_blank" rel="noopener">Map Shows Countries Targeted by Iran After US-Israeli Strikes</a></li></ul></div>
+            <div class="tags">#Middle East conflict, #Iran, #Saudi Arabia, #Regional security, #Missile strikes</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5GbGgyNGxwZTNOWVZERGpZcS1LOF9YcVh2ZFRYZHFSQUZ0dDJTVUJZbGlXT21PbkZOd1hJa1JnR19acHdHWlJKY2hXeUxHZUUxYUMyeE4tX25ObE9rbHItNnpiOEVHdHVYQUR3RThyVmFTbms?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🇨🇳 国内与热议</h2>
+        <details class="card" id="item-5">
+          <summary>
+            <div class="card-head">
+              <span class="num">5</span>
+              <span class="title">中国首部人工智能法草案公开征求意见：6 章 81 条，最高拟罚 1000 万元</span>
+              <span class="score">9.0</span>
+            </div>
+            <div class="oneliner">《中华人民共和国人工智能法（草案）》全文于 2026 年 12 月 31 日公开征求意见，共 6 章 81 条…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 1月2日 09:59</div>
+            <p class="summary">《中华人民共和国人工智能法（草案）》全文于 2026 年 12 月 31 日公开征求意见，共 6 章 81 条，征求意见截止 2027 年 1 月 29 日。草案首次将“词元”和“智能体”纳入基础法律，明确智能体行为归责、开源模型免责、禁止恶意挖角与模型投毒等规则，特定安全义务违规最高拟罚款 1000 万元，直接责任人员最高拟罚 100 万元。</p><div class="blk"><span class="lbl">影响</span>「政策背景」 该法自 2023 年首次列入国务院年度立法工作计划，酝酿近四年，2026 年 12 月 28 日提请全国人大常委会初次审议。此前中国已陆续出台生成式人工智能、算法推荐、深度合成等专项管理规定，多聚焦内容合规；此次立法覆盖大模型训练、开源发布、智能体自主决策、具身智能安全、算力基础设施与产业竞争等更广范围。
+「直接影响」 AI 开发者、模型提供者与使用智能体的企业将面临新的合规义务，包括智能体权限管理与操作日志、关键人工智能上线前安全测试与影响评估、停止服务提前 30 天公告等；符合条件的开源模型开发者可依草案第七十四条获得侵权责任“避风港”，但故意或重大过失除外。</div>
+            <div class="tags">#人工智能立法, #AI监管, #智能体责任, #开源模型, #产业政策</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4919265.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-6">
+          <summary>
+            <div class="card-head">
+              <span class="num">6</span>
+              <span class="title">多起企业财务系统遭攻击致资金被转走，金蝶、用友被推至舆论中心</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">2026 年年末，多起企业财务系统遭网络攻击、银行账户资金被转走的案件曝光…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 1月2日 08:17</div>
+            <p class="summary">2026 年年末，多起企业财务系统遭网络攻击、银行账户资金被转走的案件曝光，涉事企业多使用金蝶、用友等 ERP 系统并开通银企直连业务，攻击者据称通过系统漏洞修改代码后向银行下发划款指令。中国支付清算协会 12 月 30 日回应称，初步核实为与银行机构和支付机构直连的企业端财务系统遭到零星攻击，支付机构并未接入企业与银行之间的直连付款通道。</p><div class="blk"><span class="lbl">背景</span>银企直连是企业财务数字化的重要成果，企业可在财务系统中完成付款审批并直接向银行发送划款指令，省去逐笔登录网银的流程。泉州银行此前已发布风险提示，称省内外出现多起企业财务系统遭攻击、大笔账户资金被转走的案件，并建议企业对直联支付指令增加人工复核。</div><div class="blk"><span class="lbl">影响</span>具体攻击路径、损失规模及各方责任仍有待查明，目前尚无公开调查结论认定资金损失由用友、金蝶标准产品漏洞直接导致；但事件已使企业财务人员与使用银企直连的企业面临更严格的付款复核要求，也让大型企业加快自研 ERP 的讨论升温。</div>
+            <div class="tags">#ERP, #网络安全, #企业财务系统, #金蝶用友, #AI与SaaS</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4919248.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-7">
+          <summary>
+            <div class="card-head">
+              <span class="num">7</span>
+              <span class="title">经济学家茅于轼在温哥华去世，享年 98 岁</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">据微信公众号文章，自由派经济学家茅于轼于温哥华当地时间 2027 年 1 月 1 日凌晨 5 时 55 分因病去世…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 1月2日 07:15</div>
+            <p class="summary">据微信公众号文章，自由派经济学家茅于轼于温哥华当地时间 2027 年 1 月 1 日凌晨 5 时 55 分因病去世，享年 98 岁。他 1958 年被划为“右派”，文革中遭抄家，1993 年创办天则经济研究所，并长期推动小额信贷扶贫。</p><div class="blk"><span class="lbl">背景</span>茅于轼 1929 年生于南京，1950 年毕业于交通大学机械系，后自学转向经济学，提出“择优分配原理”，著有《生活中的经济学》等。1993 年退休后，他与同道创办天则经济研究所，主张保护私有财产、反对行政垄断；同年出资 500 元在山西临县试办小额信贷，2002 年参与创办北京富平学校。</div><div class="blk"><span class="lbl">影响</span>其去世引发对独立知识分子处境与言论代价的讨论，文章亦提及他 2011 年追问历史责任后遭辱骂和联署要求公诉的经历。</div>
+            <div class="tags">#Mao Yushi, #public intellectuals, #free speech, #Chinese economists, #obituary</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4919234.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-8">
+          <summary>
+            <div class="card-head">
+              <span class="num">8</span>
+              <span class="title">韦东奕团队因 AI 预印本抢先而提前公布八年研究成果</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">北京大学韦东奕与陈琦、章志飞、纳德·马斯穆迪合作，历时近 8 年、写下 1000 多页笔记，证明了管道泊肃叶流转捩阈值猜想</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · 虎嗅 · 1月2日 03:17</div>
+            <p class="summary">北京大学韦东奕与陈琦、章志飞、纳德·马斯穆迪合作，历时近 8 年、写下 1000 多页笔记，证明了管道泊肃叶流转捩阈值猜想。因戴夫·戈埃尔于 2026 年 12 月 28 日在 Hexagon 抢先发布同一问题的 AI 辅助预印本，四人次日将论文上传 arXiv，并在第 416 页注明是被迫提前公布。</p><div class="blk"><span class="lbl">背景</span>该问题源于 1883 年雷诺的管道流动实验，此前研究多在线性化假设下忽略扰动间的相互作用。据文章，戈埃尔称研究主要由 Claude、ChatGPT 和 Gemini 完成，并在 Hexagon 声明论文中“没有任何部分”经人类读懂并核查；其 12 月 28 日一天上线 22 篇预印本、合计 530 页。韦东奕团队认为戈埃尔的结果局限更大，且未证明稳定条件的放宽余地。</div><div class="blk"><span class="lbl">影响</span>文章称，AI“抽卡”式解题正冲击数学界的优先权认定，北大孙鑫课题组已开始提前发布短文“占坑”，部分导师在给博士生出题前先用 AI 试做，博士生则面临研究目标被抢先的风险。</div>
+            <div class="tags">#AI in research, #academic priority, #mathematics, #preprint culture, #Wei Dongyi</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.huxiu.com/article/4919203.html?f=rss" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📈 财经与商业</h2>
+        <details class="card" id="item-9">
+          <summary>
+            <div class="card-head">
+              <span class="num">9</span>
+              <span class="title">中国公布首部人工智能法草案，拟防范 AI 失控等极端风险</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">中国公布《人工智能法（草案）》全文并公开征求意见，草案共 6 章 81 条，拟对 AI 失控等极端风险作出防范…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 1月2日 06:36</div>
+            <p class="summary">中国公布《人工智能法（草案）》全文并公开征求意见，草案共 6 章 81 条，拟对 AI 失控等极端风险作出防范，最高罚款拟定为人民币 1000 万元。</p><div class="blk"><span class="lbl">背景</span>该草案于 2026 年 12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议，12 月 31 日公布全文，征求意见至 2027 年 1 月 29 日；此前中国没有专门的人工智能基础法律，相关责任主要靠部门规章约束。</div><div class="blk"><span class="lbl">影响</span>草案要求人工智能系统须始终处于人类控制之下，并将关键 AI 系统纳入国家监管，相关企业未来可能面临更明确的合规义务。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://aicoder.com/zh/news/news-20261231-china-draft-ai-law-npc-81-articles-public-comment-critical-ai-agents" target="_blank" rel="noopener">中国《人工智能法（草案）》全文公开征求意见：6 章 81 条，设「关键...</a></li><li><a href="http://www.npc.gov.cn/npc/c2/c30834/202612/t20261228_459499.html" target="_blank" rel="noopener">人工智能法草案提请全国人大常委会会议初次审议_中国人大网</a></li><li><a href="https://uecn.org/zh/china-drafts-comprehensive-ai-law-mandating-continuous-human-oversight-and-shutdown-powers/" target="_blank" rel="noopener">中国公布首部人工智能法草案 规定系统须全程受控于人类 | UECN</a></li></ul></div>
+            <div class="tags">#AI regulation, #China policy, #legislation, #technology governance, #compliance</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1VWXg4NDQxTDMzTUFsZVFfTkRBWGVxa0hSdUJLaWJkRXJaMWxLXzRZXzZXVkViSm81MmNNVVl4WHBvNmRabHkwQkREalkwS2pDZlZEQU5HTFlmT2Z6ZHlvalNRNVBkWUl6QnN3?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-10">
+          <summary>
+            <div class="card-head">
+              <span class="num">10</span>
+              <span class="title">市场监管总局发布外卖平台补贴“十条”，美团外卖、淘宝闪购各被罚 200 万元</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">市场监管总局于 2026 年 12 月 30 日发布《外卖平台补贴行为规范十条》，为外卖平台的补贴行为划定边界</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Google News 商业 · 1月2日 05:11</div>
+            <p class="summary">市场监管总局于 2026 年 12 月 30 日发布《外卖平台补贴行为规范十条》，为外卖平台的补贴行为划定边界；同日，京沪两地市场监管部门通报，美团外卖、淘宝闪购因未经商家同意擅自修改价格，各被罚款 200 万元。</p><div class="blk"><span class="lbl">背景</span>此前，外卖平台将流量分配与促销挂钩，向消费者大量发放“0 元配送”“9.9 元奶茶”等优惠券，监管层将这类做法视为“内卷式”竞争，并着手整治。</div><div class="blk"><span class="lbl">影响</span>三家外卖平台被京沪市场监管部门联合约谈，并共同作出 12 项公开承诺，包括不强制商家提供全网最低价、不自动跟价、不违规转嫁补贴成本，这直接关系到平台内商家的定价自主权。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://news.cctv.com/2026/12/31/ARTIXEP0brT75CMFV4vxCSBU261230.shtml" target="_blank" rel="noopener">外卖补贴“十条”剑指内卷 创新平台竞争治理方式_新闻频道_央视网 (cctv...</a></li><li><a href="https://www.sohu.com/a/1122161302_122529857" target="_blank" rel="noopener">外卖补贴“十条”落地！美团外卖、淘宝闪购各被罚200万元，三大外卖平台...</a></li></ul></div>
+            <div class="tags">#platform regulation, #food delivery, #China tech, #antitrust enforcement, #subsidy competition</div>
+            <div class="actions">
+              <a class="btn-link" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOVjdaM3hOdXhWdDA5QkkxNlBjVlpLbkttRG9oTGlUa3R2M3Q4TjJpNHFSX0lwUlFKRDUtOWdzbC1VRXdYUS1wUTVKMFVhRW9SdDV2aDB1Ti1QMU1GUi14T2RWUFdvQ3drR1doTXY3VXREWThhNmtBNy05cHlkZjFaVVRwRWNlMF9sdDNEYjVla1REUXd3dldHQUpB?oc=5" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">🤖 AI 与前沿科技</h2>
+        <details class="card" id="item-11">
+          <summary>
+            <div class="card-head">
+              <span class="num">11</span>
+              <span class="title">Simon Willison 年度回顾：2026 年 LLM 的关键是“工具进循环”的智能体工作流</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">Simon Willison 在 2027 年 1 月 1 日发布的年度回顾中认为…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · simonw · 1月2日 01:14 · <a href="https://news.ycombinator.com/item?id=51154827">社区讨论</a></div>
+            <p class="summary">Simon Willison 在 2027 年 1 月 1 日发布的年度回顾中认为，2026 年大模型领域最具决定性的变化是“工具进循环”（tools in a loop）的智能体工作流：模型反复调用外部工具、观察结果并继续推理，而不是一次性生成答案。他同时指出，AI 实验室在这一年找到了商业模式，智能体已成为一类可用的软件。该文是实践者的年度分析而非产品发布，其判断基于作者自身使用经验，并非独立测量结果。</p><div class="blk"><span class="lbl">背景</span>Horizon 2026 年 12 月 26 日的日报曾报道，一篇题为《End of an Era》的评论文章在 Hacker News 引发 400 余条讨论，作者认为 AI 编码助手和智能体驱动开发在过去一年的扩张正在终结传统软件工程实践。Willison 的回顾把同一年的变化归纳为“工具进循环”这一具体工作流模式，并补充了商业模式与智能体可用性的判断。</div><div class="blk"><span class="lbl">影响</span>「对开发者的影响」 对使用编码智能体的开发者而言，这一框架意味着评估重点从单次生成质量转向模型在循环中调用工具、检查结果并纠错的能力；评论中也有实践者指出，智能体让他们能承担更宏大的项目，但结果质量仍需人工把关。</div><div class="blk"><span class="lbl">舆论与讨论</span>Hacker News 上的讨论集中在开放权重模型能否追上前沿模型，以及智能体能力的边界。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era" target="_blank" rel="noopener">2026-12-26 — AI 编程代理引发软件工程终结争论</a></li></ul></div>
+            <div class="tags">#LLM agents, #AI tooling, #open-weight models, #software engineering, #industry analysis</div>
+            <div class="actions">
+              <a class="btn-link" href="https://simonwillison.net/2027/Jan/1/2026-in-llms/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-12">
+          <summary>
+            <div class="card-head">
+              <span class="num">12</span>
+              <span class="title">中国公布人工智能法草案，拟授权关停极端风险系统</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner">据《卫报》报道，中国公布了一份人工智能法律草案，拟赋予北京方面关停人工智能系统的权力…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">rss · Techmeme · 1月1日 23:50</div>
+            <p class="summary">据《卫报》报道，中国公布了一份人工智能法律草案，拟赋予北京方面关停人工智能系统的权力，以防范模型脱离人类控制、自主发动网络攻击等极端风险。草案未纳入强制性的独立安全测试要求。</p><div class="blk"><span class="lbl">背景</span>该草案属于国家层面的人工智能立法，针对的是模型失控和自主网络攻击这类极端风险场景，并提出了具体的关停机制。</div><div class="blk"><span class="lbl">影响</span>对在华运营的人工智能开发者和部署方而言，草案意味着监管机构可能直接关停被认定为极端风险的系统；同时，由于缺少强制独立安全测试，企业如何证明系统安全仍取决于后续细则。</div>
+            <div class="tags">#AI regulation, #AI safety, #China, #cybersecurity, #policy</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.techmeme.com/270101/p15#a270101p15" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+        <details class="card" id="item-13">
+          <summary>
+            <div class="card-head">
+              <span class="num">13</span>
+              <span class="title">Blood 语言基准测试遭质疑：Hacker News 讨论性能宣称与 AI 炒作</span>
+              <span class="score">7.0</span>
+            </div>
+            <div class="oneliner">一篇发布在 GitHub Gist 上的批评文章指出…</div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hackernews · ai_critic · 1月2日 05:49 · <a href="https://news.ycombinator.com/item?id=51156787">社区讨论</a></div>
+            <p class="summary">一篇发布在 GitHub Gist 上的批评文章指出，Anomaly 推出的 Blood 编程语言在基准测试中存在挑选性展示的问题，认为其性能宣称缺乏严谨的基准方法支撑。该文在 Hacker News 引发 262 分、113 条评论的讨论，焦点集中在基准挑选、AI 辅助开发新语言的可信度，以及性能与安全性之间的取舍。由于原文未提供可核验的测试细节，相关性能结论仍属争议。</p><div class="blk"><span class="lbl">背景</span>Blood 是 Anomaly 推出的新编程语言，官方将其定位为“极快”的语言，并宣称在部分场景下优于 Rust。此前已有第三方博客对其与 Rust、Go 的基准结果进行复测，结论并不一致：有测试显示运行时性能与 Rust 持平但构建更慢，也有测试认为其速度优势伴随安全性与稳定性代价。</div><div class="blk"><span class="lbl">影响</span>对评估 Blood 的工程师而言，这意味着不能直接采信官方基准数字，需要在自身负载上复测，并同时考察内存安全、测试覆盖与生态稳定性。</div><div class="blk"><span class="lbl">舆论与讨论</span>讨论的核心分歧在于：Blood 的性能宣称究竟是合理的营销手段，还是掩盖安全性与稳定性缺陷的“AI 炒作”。</div><div class="refs"><div class="lbl">参考链接</div><ul><li><a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">GitHub - anomalyco/blood: A stupidly fast language for ...</a></li><li><a href="https://cellcog.ai/blog/is-blood-faster-than-rust/" target="_blank" rel="noopener">Is Blood Faster Than Rust? What the Tests Show | CellCog</a></li><li><a href="https://launchkudos.com/news/blood-vs-rust-go-benchmarks-tested" target="_blank" rel="noopener">Blood vs Rust and Go: We Ran Our Own Benchmarks</a></li></ul></div>
+            <div class="tags">#programming-languages, #benchmarking, #performance, #AI-hype, #open-source</div>
+            <div class="actions">
+              <a class="btn-link" href="https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details><h2 class="sec-title">📌 科技博客</h2>
+        <details class="card" id="item-14">
+          <summary>
+            <div class="card-head">
+              <span class="num">14</span>
+              <span class="title">Windows 3.1 如何利用 VGA 锁存器绘制窗口轮廓</span>
+              <span class="score">8.0</span>
+            </div>
+            <div class="oneliner"></div>
+          </summary>
+          <div class="card-body">
+            <div class="meta">hotlist · Lobsters热议 · 1月2日 11:00 · <a href="https://lobste.rs/s/l2ci2i/how_why_windows_3_1_used_vga_latches_draw">社区讨论</a></div>
+            <div class="blk"><span class="lbl">背景</span>在 1990 年代初的 PC 图形环境中，窗口边框、标题栏和滚动条等轮廓需要频繁重绘，而 CPU 与显存之间的逐像素读写代价很高。VGA 硬件提供了一组锁存器（latch）寄存器，可以在显存读写路径上暂存并组合像素数据，但如何把它用于常规 GUI 绘制，是 Windows 3.1 图形子系统需要解决的问题。</div><div class="blk"><span class="lbl">影响</span>「方案」 文章的核心解释是：Windows 3.1 把 VGA 锁存器当作硬件位操作单元来使用，而不是只把它视为显存访问的中间缓冲。绘制窗口轮廓时，程序先通过 VGA 的读操作把目标显存中的现有像素装入锁存器，再利用 VGA 的写模式与位掩码逻辑，在写入阶段对锁存器中的旧像素和 CPU 提供的新数据做按位组合，从而只修改轮廓所需的位，保留其余像素。这样，一条边框或一个填充区域可以通过较少的 CPU 写入完成，避免了对每个像素进行“读—改—写”的软件循环；锁存器承担了原本需要 CPU 执行的掩码和合并工作。文章还说明了这一技巧与 VGA 写模式、位掩码寄存器以及显存平面组织之间的关系，并指出它依赖 VGA 硬件的特定行为，因此属于针对当时显示适配器的底层优化，而非通用图形算法。由于所给材料只有文章摘要，具体寄存器序列、代码示例和性能数据无法从现有内容中核实。
+「启示」 作者通过 Windows 3.1 的窗口轮廓绘制说明，早期 GUI 的性能优化往往来自对显示硬件数据通路的精确利用：把锁存器和位掩码逻辑变成硬件加速的位操作，就能以更少的 CPU 访问完成像素合并。这一案例也提醒读者，理解底层硬件的读写语义，有时比单纯优化软件循环更能解释系统为何能高效运行。</div>
+            <div class="tags">#retrocomputing, #VGA hardware, #Windows 3.1, #graphics programming, #hardware optimization</div>
+            <div class="actions">
+              <a class="btn-link" href="https://www.vidarholen.net/contents/blog/vga-latches/" target="_blank" rel="noopener">阅读原文 ↗</a>
+            </div>
+          </div>
+        </details>
+  </main>
+</div>
+<script>
+  function openHash() {
+    if (location.hash && location.hash.startsWith('#item-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
